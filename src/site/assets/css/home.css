@@ -176,6 +176,8 @@
 .hx--static .hx__steps li:not(:first-child):not(:nth-child(2)) { display: none; }
 .hx__meter { display: none; }
 .hx__cue { display: none; }
+.hx--scrub .hx__stage.is-live { cursor: grab; touch-action: pan-y; }
+.hx--scrub .hx__stage.is-drag { cursor: grabbing; }
 
 @media (min-width: 1024px) {
   .hx__grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem; }
@@ -197,6 +199,12 @@
 }
 
 /* ===== hot in, cold out ===== */
+/* once drawn, water keeps moving down each line: short dashes travelling from machine inlet to outlet */
+@keyframes x-run { to { background-position: 0 28px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .motion .x-st.is-in .x-st__in, .motion .x-st.is-in .x-st__out { background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 6px, transparent 6px 28px); background-size: 4px 28px; animation: x-run 1.1s linear 2.6s infinite; }
+}
+
 .x-flow { padding: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 0 clamp(3rem, 2rem + 3vw, 4.5rem); border-bottom: 1px solid var(--x-line); }
 .x-flow__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .x-flow__head h2 span { color: var(--x-cold); }
