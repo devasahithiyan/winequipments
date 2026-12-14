@@ -1,5 +1,5 @@
 /* ===== chiller viewer: real photo poster, WebGL model (chiller3d.js) that rotates and opens ===== */
-.c3 { padding-block: var(--section); background: linear-gradient(180deg, var(--paper), var(--surface)); border-top: 1px solid var(--rule); overflow: hidden; overflow: clip; }
+.c3 { padding-block: var(--section); background: var(--paper); border-top: 1px solid var(--rule); overflow: hidden; overflow: clip; }
 .c3__eyebrow { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--fs-small); font-weight: 650; color: var(--brand-ink); }
 .c3__eyebrow span { display: inline-grid; place-items: center; height: 26px; padding: 0 10px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 0.8125rem; letter-spacing: 0.02em; }
 .c3__grid { display: grid; gap: var(--s-8); }
@@ -12,7 +12,7 @@
 .c3__stage {
   --s: clamp(150px, 50vw, 290px);
   position: relative; height: clamp(360px, 108vw, 560px); touch-action: pan-y; user-select: none; -webkit-user-select: none; border-radius: var(--r-3); outline: none;
-  background: radial-gradient(ellipse 60% 52% at 50% 58%, #fff 0%, rgba(255, 255, 255, 0) 78%);
+  background: transparent;
 }
 @media (min-width: 1024px) { .c3__stage { --s: clamp(220px, 20vw, 290px); height: clamp(440px, 62vh, 600px); } }
 .c3__stage.is-3d { cursor: grab; }
@@ -124,7 +124,7 @@ html:not(.js) .c3__part > ul { display: block; }
 }
 
 /* ===== multi-angle photo viewer ===== */
-.spin { padding-block: var(--section); border-top: 1px solid var(--rule); background: linear-gradient(180deg, var(--paper), var(--surface)); }
+.spin { padding-block: var(--section); border-top: 1px solid var(--rule); background: var(--paper); }
 .spin__viewer { max-width: 860px; margin-inline: auto; }
 .spin__stage { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-3); overflow: hidden; background: #e7ecf1; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; box-shadow: var(--shadow-1); }
 .spin__stage:active { cursor: grabbing; }

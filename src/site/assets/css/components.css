@@ -9,7 +9,7 @@
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn--primary { background: var(--brand); color: var(--on-brand); }
 .btn--primary:hover { background: var(--brand-press); color: var(--on-brand); text-decoration: none; }
-.btn--primary:active { background: #0f4470; }
+.btn--primary:active { background: #00550a; }
 .btn--secondary { background: var(--surface); color: var(--ink); border-color: var(--rule-strong); }
 .btn--secondary:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
 .btn--ghost { background: transparent; color: var(--ink); border-color: transparent; padding-inline: var(--s-3); }
@@ -274,11 +274,8 @@
 /* motion: content is visible by default; only enhanced when JS confirms motion is welcome */
 @keyframes fadeup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes rise { from { opacity: 0; transform: translateY(0.55em); } to { opacity: 1; transform: none; } }
-.motion [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out); transition-delay: calc(var(--d, 0) * 90ms); }
-.motion [data-reveal].is-in { opacity: 1; transform: none; }
-.motion [data-intro] { animation: fadeup 0.9s var(--ease-out) both; animation-delay: calc(var(--d, 0) * 110ms + 250ms); }
-.motion [data-split] .w { display: inline-block; animation: riseT 0.8s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }
-@keyframes riseT { from { transform: translateY(0.38em); } }
+/* content is never hidden waiting for scroll: [data-reveal] only marks where the chart drawing waits for view */
+/* intro fades removed: content shows at once */
 
 /* ===== photo rail ===== */
 .rail { min-width: 0; }

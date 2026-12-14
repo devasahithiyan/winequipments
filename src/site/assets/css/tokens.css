@@ -19,24 +19,24 @@
 
 :root {
   /* ground and ink: cool, water-toned neutrals */
-  --paper: #f5f8fa;
-  --paper-2: #ebf0f4;
+  --paper: #f6f6f1;
+  --paper-2: #ecede6;
   --surface: #ffffff;
-  --ink: #122030;
-  --ink-2: #2f3e4e;
-  --muted: #526273;
-  --rule: #d2dbe3;
-  --rule-strong: #96a5b4;
-  --chart-minor: #e1e8ee;
-  --chart-major: #c3cfda;
+  --ink: #151a16;
+  --ink-2: #343c36;
+  --muted: #59625b;
+  --rule: #d9dbd2;
+  --rule-strong: #979e95;
+  --chart-minor: #e7e8e0;
+  --chart-major: #cdd0c5;
 
   /* brand: the blue our machines are painted */
-  --brand: #1f6aa8;
-  --brand-press: #17558a;
-  --brand-ink: #165084;
-  --brand-wash: #e8f1f9;
-  --brand-tint: #f1f6fb;
-  --brand-on-dark: #8cc6f2;
+  --brand: #00800f;
+  --brand-press: #006a0c;
+  --brand-ink: #00650b;
+  --brand-wash: #e7f1e4;
+  --brand-tint: #f1f6ef;
+  --brand-on-dark: #8fe0a0;
   --on-brand: #ffffff;
   --on-brand-2: #ffffff;
   --blue: #1d4e89;
@@ -50,8 +50,8 @@
   --save-on-dark: #8fe0a0;
   /* one accent: Win Blue. The old blue-to-green gradient is retired; --flow now resolves to the solid accent */
   --flow: var(--brand);
-  --navy: #0b1b2c;
-  --navy-2: #12304d;
+  --navy: #151a16;
+  --navy-2: #262d28;
   --star: #e8a317;
   /* Shared navy information surface. */
   --band-dark: var(--navy);
@@ -61,7 +61,7 @@
   --error-wash: #fdeceb;
   --warning: #8a5a00;
   --success: var(--save-ink);
-  --focus: #0f3d66;
+  --focus: #0b4d12;
 
   /* type */
   --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

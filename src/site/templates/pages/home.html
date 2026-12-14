@@ -6,13 +6,6 @@
   {"q": "How do I get a quotation?", "a": "Send your requirement through the enquiry form, WhatsApp +91 95972 28969 or email info@winequipments.com. Include your capacity (CFM, TR or water flow), operating pressure and plant conditions so our engineers can size the equipment."},
   {"q": "Which refrigerated dryer suits my compressor?", "a": "Start with the compressor's actual capacity in CFM and correct it for inlet temperature, ambient temperature, pressure and dew point using the factors on the refrigerated dryer page. The calculator there does this for you."}
 ] %}
-{% set shows = [
-  {"fam": families.air, "img": "images/Products/dessicantdryer.png", "alt": "WHD heatless desiccant air dryer", "feature": ["refrigerated-air-dryers", "desiccant-air-dryers", "compressed-air-filters", "air-receiver-tanks", "automatic-drain-valves"]},
-  {"fam": families.cooling, "img": "images/Products/electroplatingchiller.png", "alt": "Process chiller built by Win Equipments", "feature": ["industrial-process-chillers", "anodizing-chillers", "medical-scan-chillers", "acid-cooling-chillers", "ice-flake-machines"]},
-  {"fam": families.towers, "img": "images/Products/Squarecoolingtower1.png", "alt": "WCT square FRP cooling tower", "feature": ["round-cooling-towers", "square-cooling-towers", "closed-circuit-cooling-towers", "spare-parts-consumables"]}
-] %}
-{% set short = {"refrigerated-air-dryers": "Refrigerated dryers", "desiccant-air-dryers": "Desiccant dryers", "compressed-air-filters": "Air filters", "air-receiver-tanks": "Air receivers", "automatic-drain-valves": "Drain valves", "industrial-aftercoolers": "Aftercoolers", "industrial-process-chillers": "Process chillers", "anodizing-chillers": "Anodizing chillers", "medical-scan-chillers": "Scan chillers", "acid-cooling-chillers": "Acid chillers", "ice-flake-machines": "Ice flake machines", "round-cooling-towers": "FRP cooling towers", "square-cooling-towers": "FRP cooling towers", "closed-circuit-cooling-towers": "Coil cooling towers", "spare-parts-consumables": "Spares", "shell-and-tube-heat-exchangers": "Heat exchangers", "milk-chillers": "Milk chillers", "soda-chillers": "Soda chillers", "condensing-units": "Condensing units"} %}
-{% set steps = site.process %}
 {% block title %}Air Dryers, Chillers & Cooling Towers, Coimbatore | Win{% endblock %}
 {% block description %}Win Equipments manufactures refrigerated and desiccant air dryers, process chillers and FRP cooling towers in Coimbatore. ISO 9001:2015, since 2008.{% endblock %}
 {% block body_class %}has-action-bar page-home{% endblock %}
@@ -21,123 +14,130 @@
 {% endblock %}
 {% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
 {% block main %}
-{% set rating = site.indiamart_rating %}
 {% set years = year - site.founded %}
-{% set stations = [
-  {"label": "Refrigerated air dryer · WRD", "p": products['refrigerated-air-dryers'], "img": "images/Products/Refrigiratedairdryer1.png", "alt": "Win WRD refrigerated air dryer",
-   "in": "45 °C", "in_note": "saturated compressed air in", "out": "+3 °C", "out_note": "pressure dew point out", "fact": "92% of the water vapour removed"},
-  {"label": "Process chiller · WCP", "p": products['industrial-process-chillers'], "img": "images/Products/chiller.png", "alt": "Win WCP 100 process chiller",
-   "in": "20 °C", "in_note": "process water returning, 40 °C ambient", "out": "15 °C", "out_note": "held at set point", "fact": products['industrial-process-chillers'].range},
-  {"label": "FRP cooling tower · WCT", "p": products['round-cooling-towers'], "img": "images/Products/coolingtower.png", "alt": "Win WCT round FRP cooling tower",
-   "in": "to 55 °C", "in_note": "hot process water in (L fills)", "out": "WB + 4 °C", "out_note": "cooled water out", "fact": products['round-cooling-towers'].range}
+{% set lineup = [
+  {"p": products['refrigerated-air-dryers'], "img": "images/Products/Refrigiratedairdryer1.png", "alt": "Win WRD refrigerated air dryer", "tag": "WRD refrigerated air dryer"},
+  {"p": products['industrial-process-chillers'], "img": "images/Products/chiller.png", "alt": "Win WCP process chiller", "tag": "WCP process chiller"},
+  {"p": products['round-cooling-towers'], "img": "images/Products/coolingtower.png", "alt": "Win WCT round FRP cooling tower", "tag": "WCT FRP cooling tower"}
 ] %}
-<section class="x-hero" aria-labelledby="hero-title">
-  <div class="container x-hero__head">
-    <p class="x-kicker"><span class="x-led" aria-hidden="true"></span>Built at our works in Arasur, Coimbatore · Since {{ site.founded }}</p>
-    <h1 id="hero-title"><span class="x-hero__kw">Air dryers, process chillers &amp; cooling towers</span>
-      <span class="x-hero__line"><span class="x-w" style="--i:0">Hot</span> <span class="x-w" style="--i:1">and</span> <span class="x-w" style="--i:2">wet</span> <span class="x-w" style="--i:3">in.</span></span>
-      <span class="x-hero__line x-hero__line--cold"><span class="x-w" style="--i:5">Dry</span> <span class="x-w" style="--i:6">and</span> <span class="x-w" style="--i:7">cold</span> <span class="x-w" style="--i:8">out.</span></span></h1>
-    <p class="x-hero__lede">Win air dryers, process chillers and cooling towers take the heat and water out of your plant. Designed, built and tested at our own works, then serviced by the same team.</p>
-    <div class="x-btns">
-      <a class="x-btn x-btn--go" href="#quote" data-quote-link>Request a quote</a>
-      <a class="x-btn x-btn--line" href="#range">See all {{ product_count }} product lines</a>
+<section class="hm-hero" aria-labelledby="hero-title">
+  <div class="container hm-hero__grid">
+    <div class="hm-hero__text">
+      <h1 id="hero-title">Air dryers, process chillers and cooling towers, built in Coimbatore</h1>
+      <p class="hm-hero__lede">We take the water out of your compressed air and the heat out of your process water. Every unit is designed, built and tested at our works in Arasur, then serviced by the same team.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary btn--lg" href="#quote" data-quote-link>Request a quote</a>
+        <a class="btn btn--secondary btn--lg" href="#range">See the full range</a>
+      </div>
+      <dl class="hm-plate" aria-label="About Win Equipments">
+        <div><dt>Works</dt><dd>Arasur, Coimbatore</dd></div>
+        <div><dt>Building since</dt><dd>{{ site.founded }}</dd></div>
+        <div><dt>Installed</dt><dd>{{ site.installations }} units</dd></div>
+        <div><dt>Quality system</dt><dd><a href="/certifications.html">{{ site.certification }}</a></dd></div>
+      </dl>
     </div>
+    <figure class="hm-lineup">
+      <ul>
+        {% for s in lineup %}
+        <li>
+          <a href="{{ product_url(s.p.slug) }}">
+            <span class="hm-lineup__img">{{ picture(studio(s.img), s.alt, sizes='(min-width: 960px) 240px, 30vw', eager=true, max_w=560) }}</span>
+            <span class="hm-lineup__tag"><strong>{{ s.tag }}</strong><span>{{ s.p.range }}</span></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+      <figcaption>Three of our {{ product_count }} product lines, photographed at the works.</figcaption>
+    </figure>
   </div>
-  <ul class="container x-st" aria-label="What our equipment does">
-    {% for s in stations %}
-    <li class="x-st__card" style="--i:{{ loop.index0 }}">
-      <a href="{{ product_url(s.p.slug) }}">
-        <span class="x-st__label">{{ s.label }}</span>
-        <span class="x-st__t x-st__t--hot">{{ s.in }}</span>
-        <span class="x-st__note">{{ s.in_note }}</span>
-        <span class="x-pipe x-pipe--hot" aria-hidden="true"></span>
-        <span class="x-st__img">{{ picture(studio(s.img), s.alt, sizes='(min-width: 960px) 260px, 60vw', eager=loop.first, max_w=560) }}</span>
-        <span class="x-pipe x-pipe--cold" aria-hidden="true"></span>
-        <span class="x-st__t x-st__t--cold">{{ s.out }}</span>
-        <span class="x-st__note">{{ s.out_note }} · <strong>{{ s.fact }}</strong></span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="container x-hero__foot">Rating conditions from Win catalogues. 92% is calculated for 7 bar g. WB = wet bulb temperature.</p>
 </section>
 
-<section class="x-impact" aria-label="Win Equipments in numbers">
-  <dl class="container x-impact__grid">
-    <div><dt>Installations</dt><dd>{{ site.installations }}</dd></div>
-    <div><dt>Building since {{ site.founded }}</dt><dd>{{ years }} yrs</dd></div>
-    <div><dt>Product lines</dt><dd>{{ product_count }}</dd></div>
-    <div><dt><a href="{{ rating.url }}" rel="noopener" target="_blank">{{ rating.count }} IndiaMART reviews</a></dt><dd>{{ rating.value }} / 5</dd></div>
-    <div class="x-impact__iso"><dt><a href="/certifications.html">Quality system</a></dt><dd>{{ site.certification }}</dd></div>
-  </dl>
-</section>
-
-<section class="x-line" id="range" aria-labelledby="range-title">
-  <div class="container x-line__head">
-    <h2 id="range-title">Off our line,<br>into your plant.</h2>
-    <div>
-      <p>The full range rolls past like our assembly line. Hover or tap pause to stop it, then open any product.</p>
-      <button class="x-line__pause" type="button" data-belt-toggle aria-pressed="false">Pause</button>
+<section class="hm-range" id="range" aria-labelledby="range-title">
+  <div class="container">
+    <div class="hm-head">
+      <h2 id="range-title">The range</h2>
+      <p>Every product line we build, with its catalogue capacity. Where there is no standard datasheet the unit is engineered to order for your duty.</p>
     </div>
-  </div>
-  {% set ns = namespace(items=[], seen=[]) %}{% for f in [families.air, families.cooling, families.towers] %}{% for pr in f.products %}{% if pr.image and pr.image.endswith('.png') and pr.image not in ns.seen %}{% set ns.items = ns.items + [pr] %}{% set ns.seen = ns.seen + [pr.image] %}{% endif %}{% endfor %}{% endfor %}
-  <div class="x-belt" data-belt>
-    <ul class="x-belt__track">
-      {% for pr in ns.items %}<li><a href="{{ product_url(pr.slug) }}">{{ picture(studio(pr.image), '', sizes='200px', max_w=400) }}<strong>{{ pr.name }}</strong>{% if pr.range %}<span>{{ pr.range }}</span>{% endif %}</a></li>{% endfor %}
-    </ul>
-    <ul class="x-belt__track" aria-hidden="true">
-      {% for pr in ns.items %}<li><a href="{{ product_url(pr.slug) }}" tabindex="-1">{{ picture(studio(pr.image), '', sizes='200px', max_w=400) }}<strong>{{ pr.name }}</strong>{% if pr.range %}<span>{{ pr.range }}</span>{% endif %}</a></li>{% endfor %}
-    </ul>
-  </div>
-  <div class="x-belt__floor" aria-hidden="true"></div>
-  <ul class="container x-fams">
-    {% for f in [families.air, families.cooling, families.towers] %}
-    <li><a href="/products/{{ f.slug }}.html"><strong>{{ f.name }}</strong><span>{{ f.summary }}</span><em>All {{ f.products | length }} products →</em></a></li>
-    {% endfor %}
-  </ul>
-  <p class="container x-line__more"><a href="/engineering-tools/">Size your equipment</a> · <a href="/downloads.html">Download catalogues</a> · <a href="/industries/">Industries we supply</a> · <a href="/locations/coimbatore-industrial-chillers.html">Chiller manufacturers in Coimbatore</a></p>
-</section>
-
-<section class="x-build" aria-labelledby="build-title">
-  <div class="x-build__media" aria-hidden="true">
-    {{ picture('images/works/hero-shop-floor-fabrication.jpg', '', sizes='100vw', max_w=1280) }}
-    <video data-works-video muted loop playsinline preload="none">
-      <source data-src="/video/works-bg-960.webm" type="video/webm">
-      <source data-src="/video/works-bg-960.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="container x-build__inner">
-    <p class="x-kicker">Our works, Arasur</p>
-    <h2 id="build-title">One team. One works. No hand-offs.</h2>
-    <ol class="x-steps">
-      {% for title, text in site.process[:5] %}
-      <li><span aria-hidden="true">{{ '%02d' % loop.index }}</span><strong>{{ title }}</strong><p>{{ text }}</p></li>
+    <div class="hm-range__fams">
+      {% for f in [families.air, families.cooling, families.towers] %}
+      <section class="hm-fam" aria-labelledby="fam-{{ f.id }}">
+        <h3 id="fam-{{ f.id }}"><a href="/products/{{ f.slug }}.html">{{ f.name }}</a></h3>
+        <p>{{ f.summary }}</p>
+        <table class="hm-table">
+          <thead><tr><th scope="col">Product</th><th scope="col">Range</th></tr></thead>
+          <tbody>
+          {% for pr in f.products %}
+            <tr><th scope="row"><a href="{{ product_url(pr.slug) }}">{{ pr.name }}</a></th><td>{{ pr.range }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </section>
       {% endfor %}
-    </ol>
-    <p class="x-build__about">Founded by {{ site.founder }}. <a href="/about.html">Read our story</a> · <a href="{{ site.maps }}" rel="noopener" target="_blank">Visit our works, Mon–Sat {{ site.hours.opens }}–{{ site.hours.closes }}</a></p>
+    </div>
+    <p class="hm-range__more"><a href="/engineering-tools/">Size your equipment</a> · <a href="/downloads.html">Download catalogues</a> · <a href="/industries/">Industries we supply</a> · <a href="/locations/coimbatore-industrial-chillers.html">Chiller manufacturers in Coimbatore</a></p>
   </div>
 </section>
 
-<section class="x-clients" aria-labelledby="clients-title">
-  <div class="container x-clients__in">
-    <h2 id="clients-title" class="x-kicker x-kicker--dark">Supplying plants including</h2>
+<section class="hm-duty" aria-labelledby="duty-title">
+  <div class="container hm-duty__grid">
+    <div class="hm-duty__text">
+      <h2 id="duty-title">What the equipment does</h2>
+      <p>A refrigerated dryer chills saturated compressed air from 45 °C to a +3 °C pressure dew point. At 7 bar g that condenses 92% of the water vapour, which the separator drains before it reaches your tools.</p>
+      <table class="hm-table hm-table--rating">
+        <caption>Rating conditions, from Win catalogues</caption>
+        <thead><tr><th scope="col">Equipment</th><th scope="col">In</th><th scope="col">Out</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><a href="{{ product_url('refrigerated-air-dryers') }}">WRD air dryer</a></th><td>45 °C saturated air</td><td>+3 °C dew point</td></tr>
+          <tr><th scope="row"><a href="{{ product_url('industrial-process-chillers') }}">WCP process chiller</a></th><td>20 °C water</td><td>15 °C, at 40 °C ambient</td></tr>
+          <tr><th scope="row"><a href="{{ product_url('round-cooling-towers') }}">WCT cooling tower</a></th><td>Up to 55 °C water</td><td>Wet bulb + 4 °C</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="chart-plate hm-duty__chart" data-reveal>
+      {{ dew_chart('narrow') }}{{ dew_chart('wide') }}
+      <figcaption>Calculated for compressed air at 7 bar g. The green line is the WRD dryer: saturated air at 45 °C chilled to the +3 °C dew point.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="hm-works" aria-labelledby="works-title">
+  <div class="container hm-works__grid">
+    <figure class="hm-works__photo">
+      {{ picture('images/works/hero-shop-floor-fabrication.jpg', 'Fabrication on the shop floor at the Win Equipments works in Arasur', sizes='(min-width: 960px) 45vw, 100vw', max_w=1280) }}
+      <figcaption>The shop floor at Arasur.</figcaption>
+    </figure>
+    <div>
+      <h2 id="works-title">From your enquiry to a running plant</h2>
+      <ol class="hm-steps">
+        {% for title, text in site.process[:5] %}
+        <li><strong>{{ title }}</strong><p>{{ text }}</p></li>
+        {% endfor %}
+      </ol>
+      <p class="hm-works__about">Founded by {{ site.founder }} in {{ site.founded }}. <a href="/about.html">Read our story</a> · <a href="{{ site.maps }}" rel="noopener" target="_blank">Visit the works, Mon–Sat {{ site.hours.opens }}–{{ site.hours.closes }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="hm-clients" aria-labelledby="clients-title">
+  <div class="container">
+    <h2 id="clients-title">Plants we supply</h2>
     <ul>
       {% for c in site.clients %}{% set lg = logo_clean(c.file) %}<li style="--h: {{ lg[1] }}px">{{ picture(lg[0], c.name, sizes='140px') }}</li>{% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="x-svc" aria-labelledby="svc-title">
-  <div class="container x-svc__grid">
+<section class="hm-svc" aria-labelledby="svc-title">
+  <div class="container hm-svc__grid">
     <div>
       <h2 id="svc-title">Already running a chiller or tower? We service those too.</h2>
       <p>Breakdowns, servicing, fill replacement and spares, from the team that builds this equipment. Tell us what you see and we will tell you what it needs.</p>
-      <div class="x-btns">
-        <a class="x-btn x-btn--go" href="/services.html">Service &amp; repair</a>
-        <a class="x-btn x-btn--line" href="{{ whatsapp('Hello Win Equipments, I need service or repair. Equipment, model and fault: ') }}" data-track="whatsapp_click">Send a photo of the fault</a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/services.html">Service &amp; repair</a>
+        <a class="btn btn--secondary" href="{{ whatsapp('Hello Win Equipments, I need service or repair. Equipment, model and fault: ') }}" data-track="whatsapp_click">Send a photo of the fault</a>
       </div>
     </div>
-    <ul class="x-svc__list">
+    <ul class="hm-svc__list">
       <li><a href="/services.html#chillers"><strong>Process chillers</strong><span>Breakdown repair, gas charging, condenser cleaning, compressor and pump replacement</span></a></li>
       <li><a href="/services.html#towers"><strong>Cooling towers</strong><span>Fill and drift eliminator replacement, nozzles, fan and motor work, basin cleaning</span></a></li>
       <li><a href="/services.html#air"><strong>Air dryers</strong><span>Dew point problems, drain valves, filter elements and refrigerant checks</span></a></li>
@@ -146,8 +146,8 @@
   </div>
 </section>
 
-<section class="x-faq" aria-labelledby="faq-title">
-  <div class="container x-faq__grid">
+<section class="hm-faq" aria-labelledby="faq-title">
+  <div class="container hm-faq__grid">
     <div>
       <h2 id="faq-title">Common questions</h2>
       <p>Can't find your answer? <a href="{{ whatsapp('Hello Win Equipments, I have a question.') }}">Ask us on WhatsApp</a>.</p>
@@ -156,6 +156,5 @@
   </div>
 </section>
 
-{% set eyebrow = 'Get a quote' %}{% include "partials/enquiry.html" %}
+{% include "partials/enquiry.html" %}
 {% endblock %}
-{% block scripts %}<script src="/js/home.js?v={{ js_ver }}" defer></script>{% endblock %}

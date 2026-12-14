@@ -69,7 +69,7 @@
 .mega__head span:not(.mega__aside-h) { font-size: var(--fs-label); font-weight: 650; color: var(--muted); background: var(--paper); border-radius: 999px; padding: 2px 8px; }
 .mega__col ul { list-style: none; display: grid; gap: 2px; }
 .mega__item { display: grid; grid-template-columns: 44px minmax(0, 1fr) 16px; align-items: center; gap: var(--s-3); padding: 6px 8px 6px 4px; margin-inline: -4px; border-radius: var(--r-2); color: var(--ink); text-decoration: none; transition: background-color 0.2s; }
-.mega__thumb { width: 44px; height: 44px; border-radius: 8px; background: radial-gradient(circle at 50% 60%, #fff, var(--paper)); display: grid; place-items: center; overflow: hidden; }
+.mega__thumb { width: 44px; height: 44px; border-radius: 8px; background: #fff; display: grid; place-items: center; overflow: hidden; }
 .mega__thumb picture, .mega__thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .mega__thumb img { padding: 3px; transition: transform 0.35s var(--ease-out); }
 .mega__txt { display: grid; min-width: 0; line-height: 1.25; }

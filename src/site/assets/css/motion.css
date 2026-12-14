@@ -11,7 +11,7 @@
 /* buttons: a small lift and shadow on hover, a press on click */
 .btn { transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.25s var(--ease-out), box-shadow 0.25s; }
 @media (hover: hover) {
-  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(31, 106, 168, 0.25); }
+  .btn--primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0, 80, 10, 0.22); }
   .btn--secondary:hover { transform: translateY(-1px); }
 }
 .btn:active { transform: translateY(0); box-shadow: none; }
