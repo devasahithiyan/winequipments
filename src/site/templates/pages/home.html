@@ -130,20 +130,22 @@
 </section>
 
 <section class="x-build" aria-labelledby="build-title">
-  <div class="container x-build__grid">
-    <figure class="x-build__photo">
-      {{ picture('images/works/hero-shop-floor-fabrication.jpg', 'Fabrication on the shop floor at the Win works in Arasur', sizes='(min-width: 960px) 40vw, 92vw', max_w=1200) }}
-      <figcaption>Fabrication on our shop floor, Arasur</figcaption>
-    </figure>
-    <div class="x-build__body">
-      <h2 id="build-title">One team. One works. No hand-offs.</h2>
-      <ol class="x-steps" data-reveal>
-        {% for title, text in site.process[:5] %}
-        <li style="--i:{{ loop.index0 }}"><span class="x-steps__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><div><strong>{{ title }}</strong><p>{{ text }}</p></div></li>
-        {% endfor %}
-      </ol>
-      <p class="x-build__about">Founded by {{ site.founder }}. <a href="/about.html">Read our story</a> · <a href="{{ site.maps }}" rel="noopener" target="_blank">Visit our works, Mon–Sat {{ site.hours.opens }}–{{ site.hours.closes }}</a></p>
+  <div class="container">
+    <div class="x-build__top">
+      <div class="x-build__head">
+        <h2 id="build-title">One team. One works. No hand-offs.</h2>
+        <p class="x-build__about">Founded by {{ site.founder }}. <a href="/about.html">Read our story</a> · <a href="{{ site.maps }}" rel="noopener" target="_blank">Visit our works, Mon–Sat {{ site.hours.opens }}–{{ site.hours.closes }}</a></p>
+      </div>
+      <figure class="x-build__photo">
+        {{ picture('images/works/hero-shop-floor-fabrication.jpg', 'Fabrication on the shop floor at the Win works in Arasur', sizes='(min-width: 960px) 50vw, 92vw', max_w=1280) }}
+        <figcaption>Fabrication on our shop floor, Arasur</figcaption>
+      </figure>
     </div>
+    <ol class="x-steps" data-reveal>
+      {% for title, text in site.process[:5] %}
+      <li style="--i:{{ loop.index0 }}"><span class="x-steps__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><strong>{{ title }}</strong><p>{{ text }}</p></li>
+      {% endfor %}
+    </ol>
   </div>
 </section>
 
