@@ -2,165 +2,127 @@
 {% import "partials/macros.html" as m %}
 {% set crumbs = [('Home', '/'), ('About', '/about.html')] %}
 {% block title %}About Win Equipments | Coimbatore Manufacturer since 2008{% endblock %}
+{% block body_class %}has-action-bar page-home page-about{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
 {% block og_image %}{{ image_url('images/about_us_2.jpg') }}{% endblock %}
 {% block description %}Win Equipments has built air dryers, process chillers and FRP cooling towers at Arasur, Coimbatore since 2008. ISO 9001:2015, 1,200+ installations.{% endblock %}
 {% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs), {"@type": "AboutPage", "url": site.url ~ "/about.html", "about": {"@id": site.url ~ "/#org"}}]}) }}{% endblock %}
 {% block main %}
+{% set r = site.indiamart_rating %}
+<div class="au">
 {{ m.breadcrumb(crumbs) }}
-<section class="masthead ab-hero">
-  <div class="container ab-hero__grid">
-    <div class="ab-hero__copy">
-      <h1 data-split>Built in Coimbatore since {{ site.founded }}</h1>
-      <p class="lede" data-intro style="--d:2">Win Equipments designs, manufactures and commissions compressed air treatment equipment, process chillers and cooling towers. We are a manufacturer, supplier and exporter, founded by {{ site.founder }}.</p>
-      <div class="btn-row" data-intro style="--d:3">
-        <a class="btn btn--primary" href="#quote" data-quote-link>Talk to our engineers</a>
-        <a class="btn btn--secondary" href="#visit">Visit the works</a>
+<section class="au-top" aria-labelledby="about-title">
+  <div class="container au-top__grid">
+    <div class="au-top__copy">
+      <h1 id="about-title">Built at Arasur, Coimbatore</h1>
+      <p class="au-top__lede">Win Equipments designs, builds and commissions compressed air treatment equipment, process chillers and cooling towers. {{ site.founder }} founded the company, and the same team still sizes, builds, tests and services every machine at our own works.</p>
+      <div class="x-btns">
+        <a class="x-btn x-btn--go" href="#quote" data-quote-link>Talk to our engineers</a>
+        <a class="x-btn x-btn--line" href="#visit">Visit the works</a>
       </div>
-      <ul class="ab-social" data-intro style="--d:4">{% for so in site.social %}<li><a href="{{ so.url }}" target="_blank" rel="noopener me"><svg aria-hidden="true"><use href="#{{ so.icon }}"/></svg>{{ so.name }}</a></li>{% endfor %}</ul>
     </div>
-    <figure class="ab-hero__media" data-intro style="--d:1">
-      <div class="ab-hero__photo">{{ picture('images/about_us_2.jpg', 'The Win Equipments team at the Arasur works, Coimbatore', sizes='(min-width: 960px) 55vw, 100vw', eager=True, max_w=1280) }}</div>
+    <figure class="au-top__photo">
+      {{ picture('images/about_us_2.jpg', 'The Win Equipments team at the Arasur works, Coimbatore', sizes='(min-width: 960px) 55vw, 92vw', eager=True, max_w=1600) }}
       <figcaption>The team at our Arasur works</figcaption>
-      <div class="ab-badge ab-badge--a"><strong>{{ site.installations }}</strong><span>installations</span></div>
-      <div class="ab-badge ab-badge--b">{{ picture('images/iso.png', 'ISO', sizes='40px', max_w=320) }}<span>ISO 9001:2015<br>certified</span></div>
     </figure>
   </div>
-</section>
-
-<section class="h-numbers" aria-label="Win Equipments in numbers">
-  <div class="container h-numbers__row">
-    <div data-reveal><strong>{{ site.founded }}</strong><span>Established in Coimbatore</span></div>
-    <div data-reveal style="--d:1"><strong><span data-count="1200">1,200</span>+</strong><span>Installations across industry</span></div>
-    <div data-reveal style="--d:2"><strong><span data-count="{{ product_count }}">{{ product_count }}</span></strong><span>Product lines</span></div>
-    <div data-reveal style="--d:3"><strong>ISO 9001</strong><span>2015 certified quality system</span></div>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="who">
   <div class="container">
-    <div class="section-head" data-reveal><h2 id="who">What we do</h2><p>One team from the first enquiry to after-sales support.</p></div>
-    <ul class="pillars">
-      <li data-reveal><span class="pillars__ic"><svg aria-hidden="true"><use href="#i-ruler"/></svg></span><h3>Design and sizing</h3><p>Our engineers select the model from catalogue ratings and correction factors, or engineer a special unit around your duty.</p></li>
-      <li data-reveal style="--d:1"><span class="pillars__ic"><svg aria-hidden="true"><use href="#i-cog"/></svg></span><h3>Manufacturing</h3><p>Fabrication and assembly at our works in Arasur, Coimbatore. Chillers are factory tested; air receivers are hydrostatically tested.</p></li>
-      <li data-reveal style="--d:2"><span class="pillars__ic"><svg aria-hidden="true"><use href="#i-plug"/></svg></span><h3>Project consultancy</h3><p>We design, plan and commission the system around the equipment: piping, filtration, drains and controls.</p></li>
-      <li data-reveal style="--d:3"><span class="pillars__ic"><svg aria-hidden="true"><use href="#i-wrench"/></svg></span><h3>Service and spares</h3><p>After-sales service and spares for the equipment we supply, from cooling tower fills to refrigeration parts.</p></li>
-    </ul>
-  </div>
-</section>
-
-{% set r = site.indiamart_rating %}
-<section class="section section--rule" aria-labelledby="buyers">
-  <div class="container two-col">
-    <div class="stack" data-reveal>
-      <h2 id="buyers">Buyers in India and abroad</h2>
-      <p>Buyers rate us <strong>{{ r.value }} out of 5</strong> from {{ r.count }} ratings on <a href="{{ r.url }}" target="_blank" rel="noopener">our IndiaMART store</a> (as of {{ r.as_of | datefmt }}).</p>
-      <p>Rated by buyers in {{ r.buyer_places_india | join(', ') }}, and abroad in {{ r.buyer_countries | join(', ') }}. We hold an Import Export Code (IEC {{ site.iec }}) and ship equipment for export.</p>
-    </div>
-    <dl class="readout" data-reveal>
-      <div><dt>IndiaMART rating</dt><dd>{{ r.value }} / 5 ({{ r.count }} ratings)</dd></div>
-      <div><dt>GSTIN</dt><dd>{{ site.gstin }}</dd></div>
-      <div><dt>Import Export Code</dt><dd>{{ site.iec }}</dd></div>
+    <dl class="au-plate">
+      <div><dt>Building since</dt><dd>{{ site.founded }}</dd></div>
+      <div><dt>Installed</dt><dd>{{ site.installations }}</dd></div>
+      <div><dt>Product lines</dt><dd>{{ product_count }}</dd></div>
+      <div><dt>Quality system</dt><dd>ISO 9001:2015</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="section section--rule" aria-labelledby="works">
+<section class="au-do" aria-labelledby="who">
+  <div class="container au-do__grid">
+    <h2 id="who">What we do</h2>
+    <dl class="au-do__list">
+      <div><dt>Design and sizing</dt><dd>Our engineers select the model from catalogue ratings and correction factors, or engineer a special unit around your duty.</dd></div>
+      <div><dt>Manufacturing</dt><dd>Fabrication, assembly and wiring at our works in Arasur. Chillers are factory tested; air receivers are hydrostatically tested.</dd></div>
+      <div><dt>Project consultancy</dt><dd>We plan and commission the system around the equipment: piping, filtration, drains and controls.</dd></div>
+      <div><dt>Service and spares</dt><dd>After-sales service and spares for the equipment we supply, from cooling tower fills to refrigeration parts.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="au-works" aria-labelledby="works">
   <div class="container">
-    <div class="section-head" data-reveal><h2 id="works">Inside our works</h2><p>Fabrication, assembly, wiring and testing all happen under one roof at Arasur.</p></div>
-    {% set rail = photos | selectattr('works', 'defined') | sort(attribute='works') | list %}{% set rail_id = 'works' %}
-    <ul class="a-works" data-lightbox="works">
+    <div class="au-head"><h2 id="works">Inside our works</h2><p>Fabrication, assembly, wiring and testing, all under one roof at Arasur.</p></div>
+    {% set rail = photos | selectattr('works', 'defined') | sort(attribute='works') | list %}
+    <ul class="au-works__grid" data-lightbox="works">
       {% for ph in rail %}
-      <li class="a-works__item{% if loop.first %} a-works__item--wide{% endif %}" data-reveal style="--d:{{ loop.index0 }}"><a class="rail__link" href="{{ image_url(ph.path, 1600) | replace(site.url, '') }}" data-lb-caption="{{ ph.caption }}">{{ picture(ph.path, ph.caption, sizes='(min-width: 960px) 60vw, 100vw', max_w=1400) }}</a><p class="rail__cap"><span>{{ ph.caption }}</span></p></li>
+      <li><a href="{{ image_url(ph.path, 1600) | replace(site.url, '') }}" data-lb-caption="{{ ph.caption }}">{{ picture(ph.path, ph.caption, sizes='(min-width: 960px) 60vw, 92vw', max_w=1400) }}</a><p>{{ ph.caption }}</p></li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="section section--rule" aria-labelledby="families">
+<section class="x-build" aria-labelledby="process-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <h2 id="families">What we make</h2>
-      <p>{{ product_count_word }} product lines in three families.</p>
-    </div>
-    <ul class="a-fams">
-      {% for fam in families.values() %}
-      <li data-reveal style="--d:{{ loop.index0 }}"><a href="/products/{{ fam.slug }}.html">
-        <span class="a-fams__img">{{ picture(studio(fam.products[0].image), '', sizes='(min-width: 900px) 30vw, 90vw', max_w=640) }}</span>
-        <strong>{{ fam.name }}</strong><span>{{ fam.summary }}</span><em>{{ fam.products | length }} products</em>
-      </a></li>
-      {% endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section section--rule ab-clients" aria-labelledby="clients">
-  <div class="container">
-    <div class="section-head" data-reveal><h2 id="clients">Plants we supply</h2><p>A few of the manufacturers running Win Equipments.</p></div>
-    <ul class="logo-wall" data-reveal>{% for c in site.clients %}<li>{{ picture(c.file, c.name, sizes='160px') }}</li>{% endfor %}</ul>
-    <div class="ab-ind" data-reveal>
-      <p>Industries we serve</p>
-      <ul>{% for i in site.industries %}<li><a href="/industries/{{ i.slug }}.html">{{ i.name }}</a></li>{% endfor %}</ul>
-    </div>
-  </div>
-</section>
-
-<section class="h-process" id="installation" aria-labelledby="process-title">
-  <div class="container">
-    <div class="h-head" data-reveal>
-      <h2 id="process-title">Installation and service</h2>
-      <p>From the first enquiry to commissioning and after-sales support, one team at our Arasur works handles the job.</p>
-    </div>
-    <ol class="h-steps" data-steps>
-      {% for title, text in site.process %}
-      <li class="h-step" data-reveal style="--d:{{ loop.index0 }}"><span class="h-step__n">{{ loop.index }}</span><h3>{{ title }}</h3><p>{{ text }}</p></li>
+    <div class="au-head"><h2 id="process-title">One team, enquiry to service</h2><p>No hand-offs to other firms. The people who size your machine build it, test it and come back to service it.</p></div>
+    <ol class="x-steps" data-reveal>
+      {% for title, text in site.process[:5] %}
+      <li style="--i:{{ loop.index0 }}"><span class="x-steps__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><strong>{{ title }}</strong><p>{{ text }}</p></li>
       {% endfor %}
     </ol>
   </div>
 </section>
 
-<section class="section" aria-labelledby="builds">
+<section class="x-clients" aria-labelledby="clients-title">
+  <div class="container x-clients__in">
+    <h2 id="clients-title">Plants we supply</h2>
+    <ul>
+      {% for c in site.clients %}{% set lg = logo_clean(c.file) %}<li style="--h: {{ lg[1] }}px">{{ picture(lg[0], c.name, sizes='140px') }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="au-buyers" aria-labelledby="buyers">
+  <div class="container au-buyers__grid">
+    <div>
+      <h2 id="buyers">Buyers in India and abroad</h2>
+      <p class="au-rate"><strong>{{ r.value }}</strong><span>out of 5 from {{ r.count }} buyer ratings on <a href="{{ r.url }}" target="_blank" rel="noopener">our IndiaMART store</a>, as of {{ r.as_of | datefmt }}</span></p>
+    </div>
+    <div class="au-places">
+      <div><h3>Rated by buyers in India</h3><ul>{% for c in r.buyer_places_india %}<li>{{ c }}</li>{% endfor %}</ul></div>
+      <div><h3>And abroad</h3><ul>{% for c in r.buyer_countries %}<li>{{ c }}</li>{% endfor %}</ul></div>
+      <dl class="au-reg">
+        <div><dt>Import Export Code</dt><dd>{{ site.iec }}</dd></div>
+        <div><dt>GSTIN</dt><dd>{{ site.gstin }}</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="au-ind" aria-labelledby="ind-title">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <h2 id="builds">Recent builds</h2>
-      <p>Real photos of equipment from our works. Tap a photo to see it full size.</p>
-    </div>
-    {% set rail = home_photos %}{% set rail_id = 'about' %}{% set show_product = True %}
-    {% include "partials/photo_rail.html" %}
+    <h2 id="ind-title">Industries we serve</h2>
+    <ul>{% for i in site.industries %}<li><a href="/industries/{{ i.slug }}.html">{{ i.name }}</a></li>{% endfor %}</ul>
+    <p class="au-ind__more"><a href="/products/">See all {{ product_count }} product lines</a> · <a href="/certifications.html">Certifications</a></p>
   </div>
 </section>
 
-<section class="section section--rule" aria-labelledby="quality">
-  <div class="container a-split">
-    <div class="a-split__head" data-reveal>
-      <h2 id="quality">Quality</h2>
-      <p>Our quality management system is certified to ISO 9001:2015.</p>
-      <a class="link-arrow" href="/certifications.html">Certifications<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="a-badges" data-reveal style="--d:1">
-      {{ picture('images/iso.png', 'ISO', sizes='120px', max_w=320) }}
-      {{ picture('images/dac.png', 'DAC, Dubai Accreditation Center: ISO 9001:2015 certified', sizes='120px', max_w=320) }}
-      {{ picture('images/iaf.png', 'IAF, International Accreditation Forum', sizes='120px', max_w=320) }}
-    </div>
-  </div>
-</section>
-
-<section class="section section--rule" id="visit" aria-labelledby="visit-title">
-  <div class="container ab-visit">
-    <div class="ab-visit__info" data-reveal>
+<section class="au-visit" id="visit" aria-labelledby="visit-title">
+  <div class="container au-visit__grid">
+    <div>
       <h2 id="visit-title">Visit the works</h2>
-      <p>Visits to the works are welcome by appointment. Call or WhatsApp us to arrange one.</p>
+      <p>Visits are welcome by appointment. Call or WhatsApp us to arrange one.</p>
       <address>{{ site.address_lines | join('<br>' | safe) }}</address>
-      <div class="btn-row">
-        <a class="btn btn--secondary" href="{{ site.maps }}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
-        <a class="btn btn--secondary" href="tel:{{ site.phones[0].tel }}" data-track="call_click"><svg aria-hidden="true"><use href="#i-phone"/></svg>{{ site.phones[0].display }}</a>
+      <div class="x-btns">
+        <a class="x-btn x-btn--go" href="{{ site.maps }}" target="_blank" rel="noopener">Directions</a>
+        <a class="x-btn x-btn--line" href="tel:{{ site.phones[0].tel }}" data-track="call_click">{{ site.phones[0].display }}</a>
       </div>
-      <div class="ab-follow"><p>Follow our latest builds</p><ul>{% for so in site.social %}<li><a href="{{ so.url }}" target="_blank" rel="noopener me"><svg aria-hidden="true"><use href="#{{ so.icon }}"/></svg>{{ so.name }}</a></li>{% endfor %}</ul></div>
+      <ul class="au-social">{% for so in site.social %}<li><a href="{{ so.url }}" target="_blank" rel="noopener me">{{ so.name }}</a></li>{% endfor %}</ul>
     </div>
-    <div class="ab-map" data-reveal style="--d:1">
+    <div class="au-map">
       <iframe title="Map: Win Equipments, Arasur, Coimbatore" src="https://www.google.com/maps?q=Win+Equipments,+Kallangadu,+Nadu+Arasur,+Coimbatore+641407&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </div>
 </section>
+</div>
 
 {% include "partials/enquiry.html" %}
 {% endblock %}
