@@ -113,7 +113,7 @@
 <section class="x-line" id="range" aria-labelledby="range-title">
   <div class="container x-line__head">
     <h2 id="range-title">Off our line,<br>into your plant.</h2>
-    <p>{{ product_count }} product lines, all built at our works. Swipe or scroll the shelf, then open any product.</p>
+    <p>{{ product_count }} product lines, all built at our works. The shelf runs on its own. Hover or touch it to stop, then open any product.</p>
   </div>
   {% set ns = namespace(items=[], seen=[]) %}{% for f in [families.air, families.cooling, families.towers] %}{% for pr in f.products %}{% if pr.image and pr.image.endswith('.png') and pr.image not in ns.seen %}{% set ns.items = ns.items + [pr] %}{% set ns.seen = ns.seen + [pr.image] %}{% endif %}{% endfor %}{% endfor %}
   <div class="x-shelf" tabindex="0" role="region" aria-label="Product shelf, scrolls sideways">
@@ -130,17 +130,20 @@
 </section>
 
 <section class="x-build" aria-labelledby="build-title">
-  <div class="x-build__media" aria-hidden="true">
-    {{ picture('images/works/hero-shop-floor-fabrication.jpg', '', sizes='100vw', max_w=1280) }}
-  </div>
-  <div class="container x-build__inner">
-    <h2 id="build-title">One team. One works. No hand-offs.</h2>
-    <ol class="x-steps">
-      {% for title, text in site.process[:5] %}
-      <li><span aria-hidden="true">{{ '%02d' % loop.index }}</span><strong>{{ title }}</strong><p>{{ text }}</p></li>
-      {% endfor %}
-    </ol>
-    <p class="x-build__about">Founded by {{ site.founder }}. <a href="/about.html">Read our story</a> · <a href="{{ site.maps }}" rel="noopener" target="_blank">Visit our works, Mon–Sat {{ site.hours.opens }}–{{ site.hours.closes }}</a></p>
+  <div class="container x-build__grid">
+    <figure class="x-build__photo">
+      {{ picture('images/works/hero-shop-floor-fabrication.jpg', 'Fabrication on the shop floor at the Win works in Arasur', sizes='(min-width: 960px) 40vw, 92vw', max_w=1200) }}
+      <figcaption>Fabrication on our shop floor, Arasur</figcaption>
+    </figure>
+    <div class="x-build__body">
+      <h2 id="build-title">One team. One works. No hand-offs.</h2>
+      <ol class="x-steps" data-reveal>
+        {% for title, text in site.process[:5] %}
+        <li style="--i:{{ loop.index0 }}"><span class="x-steps__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><div><strong>{{ title }}</strong><p>{{ text }}</p></div></li>
+        {% endfor %}
+      </ol>
+      <p class="x-build__about">Founded by {{ site.founder }}. <a href="/about.html">Read our story</a> · <a href="{{ site.maps }}" rel="noopener" target="_blank">Visit our works, Mon–Sat {{ site.hours.opens }}–{{ site.hours.closes }}</a></p>
+    </div>
   </div>
 </section>
 

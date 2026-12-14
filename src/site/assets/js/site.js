@@ -634,3 +634,46 @@ if ('serviceWorker' in navigator) {
     });
   });
 })();
+
+/* home product shelf: runs right to left on its own, loops seamlessly, stops on hover, focus, touch or when off screen */
+(() => {
+  const shelf = document.querySelector('.x-shelf');
+  if (!shelf || matchMedia('(prefers-reduced-motion: reduce)').matches || location.search.includes('static')) return;
+  const track = shelf.querySelector('.x-shelf__track');
+  const items = Array.from(track.children);
+  if (items.length < 4) return;
+  items.forEach((li) => {
+    const c = li.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+    c.querySelectorAll('img').forEach((im) => { im.loading = 'lazy'; });
+    track.appendChild(c);
+  });
+  shelf.classList.add('is-auto');
+  const SPEED = 40; /* px per second */
+  let held = false, seen = false, last = 0, pos = shelf.scrollLeft, raf = 0, resume = 0;
+  const loopW = () => track.children[items.length].offsetLeft - items[0].offsetLeft;
+  const tick = (t) => {
+    raf = 0;
+    const dt = last ? Math.min(100, t - last) : 0;
+    last = t;
+    if (!held && t > resume) {
+      const w = loopW();
+      if (Math.abs(shelf.scrollLeft - pos) > 2) pos = shelf.scrollLeft; /* the visitor scrolled it: carry on from there */
+      pos += SPEED * dt / 1000;
+      if (pos >= w) pos -= w;
+      shelf.scrollLeft = pos;
+    }
+    if (seen) raf = requestAnimationFrame(tick);
+  };
+  const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  const hold = (v) => () => { held = v; if (!v) resume = performance.now() + 600; };
+  shelf.addEventListener('mouseenter', hold(true));
+  shelf.addEventListener('mouseleave', hold(false));
+  shelf.addEventListener('focusin', hold(true));
+  shelf.addEventListener('focusout', hold(false));
+  shelf.addEventListener('touchstart', () => { held = true; }, { passive: true });
+  shelf.addEventListener('touchend', () => { held = false; resume = performance.now() + 2500; }, { passive: true });
+  shelf.addEventListener('wheel', () => { resume = performance.now() + 2000; }, { passive: true });
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) run(); }).observe(shelf);
+})();
