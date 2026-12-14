@@ -320,7 +320,7 @@ def tower_chart(mode="wide"):
         return ml + (t - t0) / (t1 - t0) * (W - ml - mr)
 
     out = [f'<svg viewBox="0 0 {W} {H}" class="chart chart--{mode}" role="img" aria-label="FRP cooling towers take inlet water of 40 to 100 °C down to wet bulb plus 4 °C. Coil cooling towers take 75 to 90 °C water down to ambient plus 4 °C." font-size="{fs}">']
-    out.append('<defs><marker id="arr-' + mode + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" class="arrow"/></marker></defs>')
+    out.append('<defs><marker id="arr-' + mode + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" class="arrow"/></marker></defs>')
     rows = [("FRP towers", 40, 100, "to wet bulb + 4 °C"), ("Coil towers", 75, 90, "to ambient + 4 °C")]
     gap = 100 if narrow else 78
     for i, (name, a, b, to) in enumerate(rows):
@@ -466,6 +466,83 @@ def water_chart(me, mode="wide"):
     return Markup("".join(out))
 
 
+def grade_ladder(grades, mode="wide"):
+    """Filter grades on a log scale: the smallest particle each element stops, and the oil it lets through."""
+    import math
+    narrow = mode == "narrow"
+    W = 360 if narrow else 720
+    ml, mr = (14, 14) if narrow else (60, 30)
+    fs = 12 if narrow else 13
+
+    def um(v):
+        return float(str(v).split()[0])
+
+    def X(v, lo, hi):
+        return ml + (math.log10(v) - math.log10(lo)) / (math.log10(hi) - math.log10(lo)) * (W - ml - mr)
+
+    rows = [("Smallest particle removed, micron", [(g["code"], um(g["particle"])) for g in grades if g["particle"] != "—"], 0.005, 5),
+            ("Oil carry-over, mg/m³", [(g["code"], um(g["oil"])) for g in grades if g["oil"] != "—"], 0.002, 0.5)]
+    band = 120 if narrow else 104
+    H = 20 + band * len(rows)
+    lab = "; ".join(f"{g['code']}: {g['particle']} particles, oil {g['oil']}" for g in grades)
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart chart--{mode} gchart" role="img" aria-label="Filter grades. {lab}" font-size="{fs}">']
+    for r, (title, pts, lo, hi) in enumerate(rows):
+        y0 = 22 + r * band
+        ay = y0 + 56
+        out.append(f'<text x="{ml}" y="{y0}" class="axis">{title}</text>')
+        out.append(f'<line x1="{ml}" y1="{ay}" x2="{W-mr}" y2="{ay}" class="axis-line"/>')
+        dec = math.floor(math.log10(lo))
+        while 10 ** dec <= hi:
+            v = 10 ** dec
+            if v >= lo:
+                out.append(f'<line x1="{X(v,lo,hi):.1f}" y1="{ay-4}" x2="{X(v,lo,hi):.1f}" y2="{ay+4}" class="axis-line"/>')
+                out.append(f'<text x="{X(v,lo,hi):.1f}" y="{ay+20}" text-anchor="middle" class="tick">{v:g}</text>')
+            dec += 1
+        seen = {}
+        for code, v in pts:
+            x = X(v, lo, hi)
+            k = round(x)
+            stack = seen.get(k, 0)
+            seen[k] = stack + 1
+            ty = ay - 16 - stack * 16
+            out.append(f'<circle cx="{x:.1f}" cy="{ay}" r="6" class="pt pt-b gc-{code.lower()}"/>')
+            out.append(f'<text x="{x:.1f}" y="{ty}" text-anchor="middle" class="state">{code}</text>')
+    out.append(f'<text x="{W-mr}" y="{H-2}" text-anchor="end" class="note">log scale · finer to the left</text>')
+    out.append("</svg>")
+    return Markup("".join(out))
+
+
+def chiller_strip(mode="wide"):
+    """WCP rating point on one temperature scale: 40 °C ambient, 20 °C water back from the process, 15 °C out."""
+    narrow = mode == "narrow"
+    W, H = (360, 170) if narrow else (720, 150)
+    ml, mr = 16, 16
+    fs = 12 if narrow else 13
+    t0, t1 = 0, 45
+
+    def X(t):
+        return ml + (t - t0) / (t1 - t0) * (W - ml - mr)
+
+    ay = 92 if narrow else 84
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart chart--{mode}" role="img" aria-label="WCP chiller rating: process water returns at 20 °C and leaves at 15 °C, a 5 °C difference, with the plant at 40 °C ambient" font-size="{fs}">']
+    out.append('<defs><marker id="cs-arr-' + mode + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M10,0 L0,5 L10,10 z" class="arrow"/></marker></defs>')
+    out.append(f'<line x1="{ml}" y1="{ay}" x2="{W-mr}" y2="{ay}" class="axis-line"/>')
+    for t in range(0, 46, 5):
+        out.append(f'<line x1="{X(t):.1f}" y1="{ay-4}" x2="{X(t):.1f}" y2="{ay+4}" class="axis-line"/>')
+        if t % 10 == 0 or not narrow:
+            out.append(f'<text x="{X(t):.1f}" y="{ay+22}" text-anchor="middle" class="tick">{t}</text>')
+    out.append(f'<line x1="{X(20):.1f}" y1="{ay-20}" x2="{X(15)+2:.1f}" y2="{ay-20}" class="cs-line" marker-end="url(#cs-arr-{mode})"/>')
+    out.append(f'<text x="{X(17.5):.1f}" y="{ay-36}" text-anchor="middle" class="state">ΔT 5 °C</text>')
+    for t, cls, a, b in [(15, "pt-c", "15 °C out", "to process"), (20, "pt-a", "20 °C back", "from process"), (40, "pt-a", "40 °C ambient", "rating condition")]:
+        out.append(f'<circle cx="{X(t):.1f}" cy="{ay}" r="6" class="pt {cls}"/>')
+        anchor = "end" if t == 15 else ("start" if t == 20 else "middle")
+        out.append(f'<text x="{X(t):.1f}" y="{ay+42}" text-anchor="{anchor}" class="state">{a}</text>')
+        out.append(f'<text x="{X(t):.1f}" y="{ay+42+fs+3}" text-anchor="{anchor}" class="note">{b}</text>')
+    out.append(f'<text x="{W-mr}" y="{16}" text-anchor="end" class="axis">Temperature, °C</text>')
+    out.append("</svg>")
+    return Markup("".join(out))
+
+
 # ---------------------------------------------------------------- helpers
 def whatsapp(text):
     return f"https://wa.me/{site['whatsapp']}?text={quote(text)}"
@@ -499,7 +576,7 @@ env.globals.update(
     site=site, products=products, families=families, industries=industries, photos=photos, home_photos=home_photos,
     picture=picture, image_url=image_url, studio=studio, logo_clean=logo_clean, whatsapp=whatsapp, model_id=model_id,
     product_url=product_url, family_of=family_of, cell=cell, jsonld=jsonld,
-    dew_chart=dew_chart, dew_ladder=dew_ladder, tower_chart=tower_chart, model_chart=model_chart, factor_chart=factor_chart, water_chart=water_chart,
+    dew_chart=dew_chart, dew_ladder=dew_ladder, tower_chart=tower_chart, model_chart=model_chart, grade_ladder=grade_ladder, chiller_strip=chiller_strip, factor_chart=factor_chart, water_chart=water_chart,
     year=date.today().year, today=date.today().isoformat(),
     w_gkg=w_gkg, fmt_num=fmt_num,
 )

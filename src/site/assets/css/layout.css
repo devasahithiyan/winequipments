@@ -250,25 +250,31 @@ body.has-action-bar { padding-bottom: calc(var(--bar-h) + env(safe-area-inset-bo
 
 /* ===== dark chrome: header, util bar and footer share the home page's stage colour ===== */
 :root { --stage: #090e0b; --stage-line: #24312a; --stage-soft: #b9c6be; --stage-dim: #8d9c93; --stage-go: #00a01c; }
-.util-bar { background: #050806; color: var(--stage-dim); border-bottom: 1px solid var(--stage-line); }
-.util-bar a { color: #eaf0ec; }
-.util-bar__facts span + span::before { color: #3a4a40; }
-.site-header { background: var(--stage); border-bottom: 1px solid var(--stage-line); }
-.site-header.is-scrolled { border-bottom-color: var(--stage-line); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
-.site-header .brand__text { color: var(--stage-dim); }
-.site-header .nav-link, .site-header .nav-desktop button.nav-link { color: #eaf0ec; }
-.site-header .nav-link:hover, .site-header .nav-link[aria-expanded="true"], .site-header .nav-link[aria-current] { color: #fff; border-bottom-color: var(--stage-go); }
-.site-header .header-call { color: #fff; }
-.site-header .header-call:hover { color: #6fdc7f; }
-.site-header .btn--primary { background: var(--stage-go); color: #04130a; }
-.site-header .btn--primary:hover { background: #12b52e; color: #04130a; }
-.site-header .menu-toggle { background: transparent; color: #fff; border-color: #56665c; }
-.site-header .menu-toggle:hover { border-color: #fff; color: #fff; }
-.site-header a:focus-visible, .site-header button:focus-visible { outline-color: #62d6ff; }
-.site-footer { border-top: 1px solid var(--stage-line); border-image: none; background: var(--stage); color: var(--stage-soft); }
-.site-footer a { color: #eaf0ec; }
-.footer-base { border-top-color: var(--stage-line); color: var(--stage-dim); }
-.footer-areas { border-top-color: var(--stage-line); color: var(--stage-dim); }
-.footer-areas a { color: var(--stage-soft); }
+:root .util-bar { background: #050806; color: var(--stage-dim); border-bottom: 1px solid var(--stage-line); }
+:root .util-bar a { color: #eaf0ec; }
+:root .util-bar__facts span + span::before { color: #3a4a40; }
+:root .site-header { background: var(--stage); border-bottom: 1px solid var(--stage-line); }
+:root .site-header.is-scrolled { border-bottom-color: var(--stage-line); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); }
+:root .site-header .brand__text { color: var(--stage-dim); }
+:root .site-header .nav-link, :root .site-header .nav-desktop button.nav-link { color: #eaf0ec; }
+:root .site-header .nav-link:hover, :root .site-header .nav-link[aria-expanded="true"], :root .site-header .nav-link[aria-current] { color: #fff; border-bottom-color: var(--stage-go); }
+:root .site-header .header-call { color: #fff; }
+:root .site-header .header-call:hover { color: #6fdc7f; }
+:root .site-header .btn--primary { background: var(--stage-go); color: #04130a; }
+:root .site-header .btn--primary:hover { background: #12b52e; color: #04130a; }
+:root .site-header .menu-toggle { background: transparent; color: #fff; border-color: #56665c; }
+:root .site-header .menu-toggle:hover { border-color: #fff; color: #fff; }
+:root .site-header a:focus-visible, :root .site-header button:focus-visible { outline-color: #62d6ff; }
+:root .site-footer { border-top: 1px solid var(--stage-line); border-image: none; background: var(--stage); color: var(--stage-soft); }
+:root .site-footer a { color: #eaf0ec; }
+:root .footer-base { border-top-color: var(--stage-line); color: var(--stage-dim); }
+:root .footer-areas { border-top-color: var(--stage-line); color: var(--stage-dim); }
+:root .footer-areas a { color: var(--stage-soft); }
 /* the enquiry band above the footer uses the same stage */
-.enquiry { background: #0f1712; border-top: 1px solid var(--stage-line); }
+:root .enquiry { background: #0f1712; border-top: 1px solid var(--stage-line); }
+
+:root .site-header .nav-link[aria-current="location"] { color: #fff; border-bottom-color: var(--stage-go); }
+/* phone action bar joins the dark chrome */
+:root .action-bar { background: var(--stage); border-top: 1px solid var(--stage-line); box-shadow: none; }
+:root .action-bar .btn--primary { background: var(--stage-go); color: #04130a; }
+:root .action-bar .btn--secondary, :root .action-bar .btn--icon { background: transparent; color: #fff; border-color: #56665c; }

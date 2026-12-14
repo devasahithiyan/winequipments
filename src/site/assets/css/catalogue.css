@@ -5,8 +5,6 @@
   --section: clamp(2.75rem, 2.1rem + 3vw, 5rem);
 }
 
-.catalogue-site .site-header { background: var(--surface); border-bottom-color: var(--rule); }
-.catalogue-site .site-header.is-scrolled { box-shadow: none; }
 .nav-link[aria-current="location"] { color: var(--brand-ink); border-bottom-color: var(--brand); }
 .menu-link[aria-current] { color: var(--brand-ink); font-weight: 700; }
 .menu-family-label { margin: var(--s-5) 0 var(--s-2); color: var(--muted); font-size: var(--fs-small); font-weight: 650; }

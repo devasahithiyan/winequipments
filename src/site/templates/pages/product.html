@@ -41,7 +41,8 @@
       {% endif %}
     </div>
     <div class="p-hero__body">
-      {% if p.key_specs %}<div data-intro style="--d:3">{{ m.readout(p.key_specs) }}</div>{% endif %}
+      {% if p.key_specs %}<div>{{ m.readout(p.key_specs) }}</div>
+      {% else %}<div>{{ m.readout([{"label": "Capacity", "value": "Engineered to order"}, {"label": "Sized by", "value": "Our engineers, from your duty"}, {"label": "Built at", "value": "Arasur, Coimbatore"}, {"label": "Quality system", "value": site.certification}]) }}</div>{% endif %}
       <div class="btn-row p-hero__cta{% if not p.download %} p-hero__cta--nobrochure{% endif %}" data-intro style="--d:4">
         <a class="btn btn--primary btn--lg" href="#quote" data-quote-link>Request a quote</a>
         <a class="btn btn--secondary btn--lg btn--wa" href="{{ whatsapp(wa_text) }}" data-track="whatsapp_click"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -194,6 +195,11 @@
 <section class="p-section" aria-labelledby="grades">
   <div class="container">
     <div class="section-head" data-reveal><h2 id="grades">Filter grades</h2><p>Each WMF housing takes any of the four colour-coded elements. Install them in series to reach the air class your process needs.</p></div>
+    <figure class="chart-plate" style="margin:0 0 var(--s-6)" data-reveal>
+      <h3 class="mchart-plate__h">What each grade removes</h3>
+      {{ grade_ladder(p.grades, 'narrow') }}{{ grade_ladder(p.grades, 'wide') }}
+      <figcaption>From the WMF catalogue. Fit grades in series, coarse to fine, to reach the air class your process needs.</figcaption>
+    </figure>
     <table class="compare compare--grades">
       <thead><tr><th scope="col">Grade</th><th scope="col">Particle removal</th><th scope="col">Oil removal</th><th scope="col">Initial pressure drop</th><th scope="col">Media</th><th scope="col">Efficiency</th><th scope="col">ISO 8573-1</th></tr></thead>
       <tbody>
@@ -216,6 +222,19 @@
       <figure class="chart-plate" style="margin:var(--s-6) 0 0">
         {{ dew_chart('narrow') }}{{ dew_chart('wide') }}
         <figcaption>Calculated for compressed air at 7 bar g. Chilling saturated air from 45 °C to the +3 °C dew point condenses most of the water vapour, which the separator drains.</figcaption>
+      </figure>
+      {% endif %}
+      {% if p.slug == 'industrial-process-chillers' %}
+      <figure class="chart-plate chart-plate--col" style="margin:var(--s-6) 0 0" data-reveal>
+        <h3 class="mchart-plate__h">The WCP rating point</h3>
+        {{ chiller_strip('narrow') }}
+      </figure>
+      {% endif %}
+      {% if fam.id == 'towers' and p.spec %}
+      <figure class="chart-plate chart-plate--col" style="margin:var(--s-6) 0 0" data-reveal>
+        <h3 class="mchart-plate__h">How far each tower cools hot water</h3>
+        {{ tower_chart('narrow') }}
+        <figcaption>From the WCT and WCC catalogues.</figcaption>
       </figure>
       {% endif %}
       {% if p.moisture_example is defined %}

@@ -860,3 +860,12 @@ html.has-subnav { scroll-padding-top: calc(var(--header-h) + var(--subnav-h) + v
 .pcard > a, .pcard { border-radius: 8px; }
 .pcard__stage { background: #e9eeec !important; }
 .pcard h3, .pcard h2 { font-stretch: 75%; font-weight: 800; }
+.chart-plate--col .chart--narrow { display: block; }
+
+/* "what we need" reads as a numbered checklist */
+.need-list { gap: 0; border-top: 3px solid var(--brand); }
+.need-list li { padding: var(--s-4) 0 var(--s-4) var(--s-12); border-bottom: 1px solid var(--rule); font-size: 1.0625rem; font-weight: 550; }
+.need-list li::before { top: var(--s-4); width: 2rem; height: 2rem; background: var(--brand); color: #fff; font-size: var(--fs-small); font-weight: 800; }
+@media (min-width: 900px) { .need-list { grid-template-columns: 1fr 1fr; column-gap: var(--s-10); } }
+.chart .cs-line { stroke: var(--brand); stroke-width: 3; }
+.gchart.chart--wide { max-width: 760px; }
