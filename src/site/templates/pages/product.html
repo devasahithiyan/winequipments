@@ -14,6 +14,7 @@
 {% block html_attrs %} class="has-subnav"{% endblock %}
 {% block main %}
 <div class="read-progress" aria-hidden="true"></div>
+<div class="p-stage">
 {{ m.breadcrumb(crumbs) }}
 
 <section class="masthead p-hero">
@@ -64,6 +65,8 @@
   </div>
 </section>
 
+</div>
+
 {% set p_photos = photos | selectattr("product", "equalto", p.slug) | list %}
 <nav class="subnav" aria-label="On this page">
   <div class="container">
@@ -94,6 +97,14 @@
       <dl>{% for c in p.conditions %}<div{% if c.value | length > 22 %} class="is-wide"{% endif %}><dt>{{ c.label }}</dt><dd>{{ c.value }}</dd></div>{% endfor %}</dl>
     </div>
     {% endif %}
+    {% set mc_w = model_chart(p, 'wide') %}
+    {% if mc_w %}
+    <figure class="chart-plate mchart-plate">
+      <h3 class="mchart-plate__h">The {{ p.series }} range at a glance</h3>
+      {{ model_chart(p, 'narrow') }}{{ mc_w }}
+      <figcaption>Catalogue ratings at the conditions above, one bar per standard model. Full figures for every model are in the table below.</figcaption>
+    </figure>
+    {% endif %}
     <div class="selection-recap" data-selection-recap hidden><p data-selection-recap-text></p><a href="#quote" data-quote-link>Review your enquiry details</a></div>
     {% for tool in tools if tool.product == p.slug %}
     <p class="product-sizing-link"><a class="link-arrow" href="{{ tool.url }}">Estimate your duty with the {{ tool.name | lower }}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
@@ -112,7 +123,7 @@
     <div class="scroll-x">
       <table class="mini-table">
         <thead><tr><th scope="col">ΔT °C \ approach °C</th>{% for a in p.selection.approaches %}<th scope="col">{{ a }}</th>{% endfor %}</tr></thead>
-        <tbody>{% for d in p.selection.deltas %}<tr><th scope="row">{{ d }}</th>{% for v in p.selection.grid[loop.index0] %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+        <tbody>{% for d in p.selection.deltas %}<tr><th scope="row">{{ d }}</th>{% for v in p.selection.grid[loop.index0] %}<td class="heat" style="--k:{{ ((v - 6) / 10) | round(2) }}">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
       </table>
     </div>
     {% else %}
@@ -131,7 +142,13 @@
       <p class="finder__result" aria-live="polite" data-c-result>Enter the compressor capacity to calculate the dryer nominal capacity.</p>
     </div>
     {% endif %}
-    <details class="m-collapse" data-m-collapse open>
+    <div class="fcharts">
+      {% for t in p.selection.tables %}
+      <figure class="chart-plate fchart-plate"><h3>{{ t.name }}</h3>{{ factor_chart(t, loop.index) }}</figure>
+      {% endfor %}
+    </div>
+    <p class="fcharts__note">Above the ×1.0 line your conditions add capacity; below it the dryer must be larger. Multiply the factors together and divide your compressor capacity by the result.</p>
+    <details class="m-collapse" data-m-collapse>
     <summary class="m-collapse__sum">Show the {{ p.selection.tables | length }} correction factor tables<svg aria-hidden="true"><use href="#i-chev"/></svg></summary>
     <div class="corr-tables">
       {% for t in p.selection.tables %}
@@ -199,6 +216,13 @@
       <figure class="chart-plate" style="margin:var(--s-6) 0 0">
         {{ dew_chart('narrow') }}{{ dew_chart('wide') }}
         <figcaption>Calculated for compressed air at 7 bar g. Chilling saturated air from 45 °C to the +3 °C dew point condenses most of the water vapour, which the separator drains.</figcaption>
+      </figure>
+      {% endif %}
+      {% if p.moisture_example is defined %}
+      <figure class="chart-plate" style="margin:var(--s-6) 0 0">
+        <h3 class="mchart-plate__h">Water in 4000 CFM of compressed air</h3>
+        {{ water_chart(p.moisture_example, 'col') }}
+        <figcaption>{{ p.moisture_example.source }}. {{ p.moisture_example.note }}</figcaption>
       </figure>
       {% endif %}
       {% if p.slug == 'desiccant-air-dryers' %}

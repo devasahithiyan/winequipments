@@ -336,6 +336,136 @@ def tower_chart(mode="wide"):
     return Markup("".join(out))
 
 
+def _num(v):
+    try:
+        return float(str(v).replace(",", ""))
+    except (TypeError, ValueError):
+        return None
+
+
+def _fmt(v):
+    v = float(v)
+    return f"{v:,.0f}" if v >= 100 or v == int(v) else f"{v:g}"
+
+
+def model_chart(p, mode="wide"):
+    """Bar per catalogue model: the primary capacity, with the next primary figure (kW, HP, flow) beside it."""
+    spec = p.get("spec") or {}
+    rows, cols = spec.get("rows") or [], spec.get("columns") or []
+    key = (p.get("capacity") or {}).get("key")
+    vals = [(r.get("model"), _num(r.get(key))) for r in rows]
+    if not key or len(vals) < 3 or any(v is None for _, v in vals):
+        return ""
+    cap = next((c for c in cols if c["key"] == key), {})
+    unit = cap.get("unit", "")
+    second = next((c for c in cols if c.get("primary") and c["key"] != key and all(_num(r.get(c["key"])) is not None for r in rows)), None)
+    if second is None:
+        second = next((c for c in cols if c["key"] in ("kw", "hp", "m3hr") and c["key"] != key and all(_num(r.get(c["key"])) is not None for r in rows)), None)
+    narrow = mode == "narrow"
+    W = 360 if narrow else 760
+    lw = 96 if narrow else 120
+    rw = 64 if (second and narrow) else (110 if second else 0)
+    rh = 26 if narrow else 24
+    top = 30
+    fs = 12 if narrow else 13
+    bx, bw = lw, W - lw - rw - 70
+    vmax = max(v for _, v in vals)
+    H = top + rh * len(vals) + 10
+    title = f"{p['series']}: {cap.get('label', 'capacity').lower()} of each standard model"
+    desc = "; ".join(f"{m} {_fmt(v)} {unit}" + (f", {_fmt(_num(r.get(second['key'])))} {second.get('unit','')}" if second else "") for (m, v), r in zip(vals, rows))
+    uid = p["slug"] + "-" + mode
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart chart--{mode} mchart" role="img" aria-labelledby="mc-t-{uid} mc-d-{uid}" font-size="{fs}">',
+           f'<title id="mc-t-{uid}">{title}</title><desc id="mc-d-{uid}">{desc}</desc>']
+    out.append(f'<text x="{bx}" y="{top-12}" class="axis">{cap.get("label", "Capacity")}, {unit}</text>')
+    if second:
+        out.append(f'<text x="{W}" y="{top-12}" text-anchor="end" class="axis">{second["label"]}, {second.get("unit", "")}</text>')
+    for i, ((m, v), r) in enumerate(zip(vals, rows)):
+        y = top + i * rh
+        w = max(2.0, v / vmax * bw)
+        out.append(f'<text x="{lw-10}" y="{y+rh/2+4:.1f}" text-anchor="end" class="mc-model">{m}</text>')
+        out.append(f'<rect x="{bx}" y="{y+5}" width="{w:.1f}" height="{rh-10}" rx="2" class="mc-bar"/>')
+        out.append(f'<text x="{bx+w+6:.1f}" y="{y+rh/2+4:.1f}" class="mc-val">{_fmt(v)}</text>')
+        if second:
+            out.append(f'<text x="{W}" y="{y+rh/2+4:.1f}" text-anchor="end" class="tick">{_fmt(_num(r.get(second["key"])))}</text>')
+    out.append(f'<line x1="{bx}" y1="{top-2}" x2="{bx}" y2="{H-8}" class="axis-line"/>')
+    out.append("</svg>")
+    return Markup("".join(out))
+
+
+def factor_chart(t, idx=0):
+    """One correction-factor table as a line: factor against the condition, with the 1.0 rating line."""
+    pts = [(float(a), float(b)) for a, b in t["points"]]
+    if len(pts) < 3:
+        return ""
+    W, H, ml, mr, mt, mb, fs = 320, 190, 40, 16, 18, 40, 12
+    pw, ph = W - ml - mr, H - mt - mb
+    x0, x1 = pts[0][0], pts[-1][0]
+    ys = [b for _, b in pts] + [1.0]
+    y0, y1 = min(ys) - 0.1, max(ys) + 0.08
+
+    def X(v):
+        return ml + (v - x0) / (x1 - x0) * pw
+
+    def Y(v):
+        return mt + ph - (v - y0) / (y1 - y0) * ph
+
+    uid = f"fc{idx}"
+    desc = ", ".join(f"{_fmt(a)} {t['unit']}: ×{b:g}" for a, b in pts)
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart fchart" role="img" aria-labelledby="{uid}-t {uid}-d" font-size="{fs}">',
+           f'<title id="{uid}-t">{t["name"]}</title><desc id="{uid}-d">{desc}</desc>']
+    out.append(f'<line x1="{ml}" y1="{Y(1):.1f}" x2="{ml+pw}" y2="{Y(1):.1f}" class="fc-base"/>')
+    out.append(f'<text x="{ml-6}" y="{Y(1)+4:.1f}" text-anchor="end" class="tick">×1.0</text>')
+    out.append(f'<line x1="{ml}" y1="{mt+ph}" x2="{ml+pw}" y2="{mt+ph}" class="axis-line"/>')
+    last_x = -99
+    for a, b in pts:
+        if X(a) - last_x >= 28:
+            out.append(f'<text x="{X(a):.1f}" y="{mt+ph+16}" text-anchor="middle" class="tick">{_fmt(a)}</text>')
+            last_x = X(a)
+    out.append(f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts)}" class="fc-line"/>')
+    for i, (a, b) in enumerate(pts):
+        out.append(f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="3.5" class="fc-pt{" fc-pt--one" if b == 1.0 else ""}"/>')
+    lo, hi = min(pts, key=lambda q: q[1]), max(pts, key=lambda q: q[1])
+    for a, b in (lo, hi):
+        if b == 1.0:
+            continue
+        anchor = "start" if X(a) < ml + pw / 2 else "end"
+        dx = 6 if anchor == "start" else -6
+        dy = -9
+        out.append(f'<text x="{X(a)+dx:.1f}" y="{Y(b)+dy:.1f}" text-anchor="{anchor}" class="mc-val">×{b:g}</text>')
+    out.append(f'<text x="{ml+pw}" y="{H-4}" text-anchor="end" class="axis">{t["unit"]}</text>')
+    out.append("</svg>")
+    return Markup("".join(out))
+
+
+def water_chart(me, mode="wide"):
+    """Catalogue moisture example: litres of water a day carried by the air at each stage."""
+    steps = me["steps"]
+    narrow = mode in ("narrow", "col")
+    W = 360 if narrow else 720
+    lw = 0 if narrow else 190
+    rh = 58 if narrow else 44
+    fs = 12 if narrow else 13
+    vmax = max(s["litres_per_day"] for s in steps)
+    bw = W - lw - 90
+    H = 14 + rh * len(steps)
+    desc = "; ".join(f"{s['stage']}: {s['litres_per_day']:,} litres a day" for s in steps)
+    out = [f'<svg viewBox="0 0 {W} {H}" class="chart chart--{mode} wchart" role="img" aria-label="Water carried by 4000 CFM of compressed air. {desc}" font-size="{fs}">']
+    for i, s in enumerate(steps):
+        v = s["litres_per_day"]
+        y = 8 + i * rh
+        w = max(3.0, v / vmax * bw)
+        if narrow:
+            out.append(f'<text x="0" y="{y+12}" class="state">{s["stage"]}</text>')
+            by = y + 20
+        else:
+            out.append(f'<text x="{lw-12}" y="{y+rh/2+2:.1f}" text-anchor="end" class="state">{s["stage"]}</text>')
+            by = y + rh / 2 - 11
+        out.append(f'<rect x="{lw}" y="{by:.1f}" width="{w:.1f}" height="22" rx="2" class="{"wc-bar--dry" if i == len(steps) - 1 else "wc-bar"}"/>')
+        out.append(f'<text x="{lw+w+8:.1f}" y="{by+16:.1f}" class="note-strong">{v:,} L/day</text>')
+    out.append("</svg>")
+    return Markup("".join(out))
+
+
 # ---------------------------------------------------------------- helpers
 def whatsapp(text):
     return f"https://wa.me/{site['whatsapp']}?text={quote(text)}"
@@ -369,7 +499,7 @@ env.globals.update(
     site=site, products=products, families=families, industries=industries, photos=photos, home_photos=home_photos,
     picture=picture, image_url=image_url, studio=studio, logo_clean=logo_clean, whatsapp=whatsapp, model_id=model_id,
     product_url=product_url, family_of=family_of, cell=cell, jsonld=jsonld,
-    dew_chart=dew_chart, dew_ladder=dew_ladder, tower_chart=tower_chart,
+    dew_chart=dew_chart, dew_ladder=dew_ladder, tower_chart=tower_chart, model_chart=model_chart, factor_chart=factor_chart, water_chart=water_chart,
     year=date.today().year, today=date.today().isoformat(),
     w_gkg=w_gkg, fmt_num=fmt_num,
 )
