@@ -1,5 +1,7 @@
 /* Home page: "hot and wet in, dry and cold out".
-   Dark stage, real machine cut-outs, real rating temperatures. No decorative motion. */
+   Dark stage, real machine cut-outs, real rating temperatures.
+   One authored motion: on load, hot water runs into each machine and cold water runs out,
+   dryer, then chiller, then tower. Only the flow lines move; all text is static. */
 
 .page-home {
   --x-bg: #090e0b;
@@ -148,3 +150,18 @@
   .x-svc__list { grid-template-columns: minmax(0, 1fr); }
   .x-hero .x-btns .x-btn { flex: 1 1 100%; justify-content: center; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .x-st__in, .x-st__out { transform-origin: top center; animation: x-run .7s cubic-bezier(.4, 0, .2, 1) both; }
+  .x-st__in { animation-delay: calc(.35s + var(--n, 0) * .55s); }
+  .x-st__out { animation-delay: calc(.85s + var(--n, 0) * .55s); }
+  .x-st__out::after { animation: x-tip .25s ease-out both; animation-delay: calc(1.5s + var(--n, 0) * .55s); }
+  .x-st__card:nth-child(2) { --n: 1; }
+  .x-st__card:nth-child(3) { --n: 2; }
+  .x-st__t--cold { animation: x-chill .6s ease-out both; animation-delay: calc(1.4s + var(--n, 0) * .55s); }
+  .x-shelf__track a { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+  .x-shelf__track a:hover { transform: translateY(-6px); }
+}
+@keyframes x-run { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes x-tip { from { opacity: 0; } to { opacity: 1; } }
+@keyframes x-chill { from { color: #fff; } to { color: var(--x-cold); } }

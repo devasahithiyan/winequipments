@@ -10,12 +10,13 @@
 {% endblock %}
 {% block html_attrs %} class="has-subnav"{% endblock %}
 {% block main %}
+<div class="p-stage">
 {{ m.breadcrumb(crumbs) }}
 <section class="masthead f-hero">
   <div class="container f-hero__grid">
     <div class="f-hero__copy">
 
-      <h1 data-split>{{ fam.name }}</h1>
+      <h1>{{ fam.name }}</h1>
       <p class="lede" data-intro style="--d:2">{{ fam.lede }}</p>
       <div class="btn-row" data-intro style="--d:3">
         <a class="btn btn--primary btn--lg" href="#range">Browse the range</a>
@@ -27,6 +28,8 @@
     </div>
   </div>
 </section>
+
+</div>
 
 <nav class="subnav" aria-label="On this page">
   <div class="container">

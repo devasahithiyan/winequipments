@@ -383,7 +383,7 @@ def model_chart(p, mode="wide"):
         y = top + i * rh
         w = max(2.0, v / vmax * bw)
         out.append(f'<text x="{lw-10}" y="{y+rh/2+4:.1f}" text-anchor="end" class="mc-model">{m}</text>')
-        out.append(f'<rect x="{bx}" y="{y+5}" width="{w:.1f}" height="{rh-10}" rx="2" class="mc-bar"/>')
+        out.append(f'<rect x="{bx}" y="{y+5}" width="{w:.1f}" height="{rh-10}" rx="2" class="mc-bar" style="--i:{i}"/>')
         out.append(f'<text x="{bx+w+6:.1f}" y="{y+rh/2+4:.1f}" class="mc-val">{_fmt(v)}</text>')
         if second:
             out.append(f'<text x="{W}" y="{y+rh/2+4:.1f}" text-anchor="end" class="tick">{_fmt(_num(r.get(second["key"])))}</text>')
@@ -421,7 +421,7 @@ def factor_chart(t, idx=0):
         if X(a) - last_x >= 28:
             out.append(f'<text x="{X(a):.1f}" y="{mt+ph+16}" text-anchor="middle" class="tick">{_fmt(a)}</text>')
             last_x = X(a)
-    out.append(f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts)}" class="fc-line"/>')
+    out.append(f'<polyline points="{" ".join(f"{X(a):.1f},{Y(b):.1f}" for a, b in pts)}" class="fc-line" pathLength="1"/>')
     for i, (a, b) in enumerate(pts):
         out.append(f'<circle cx="{X(a):.1f}" cy="{Y(b):.1f}" r="3.5" class="fc-pt{" fc-pt--one" if b == 1.0 else ""}"/>')
     lo, hi = min(pts, key=lambda q: q[1]), max(pts, key=lambda q: q[1])
@@ -460,7 +460,7 @@ def water_chart(me, mode="wide"):
         else:
             out.append(f'<text x="{lw-12}" y="{y+rh/2+2:.1f}" text-anchor="end" class="state">{s["stage"]}</text>')
             by = y + rh / 2 - 11
-        out.append(f'<rect x="{lw}" y="{by:.1f}" width="{w:.1f}" height="22" rx="2" class="{"wc-bar--dry" if i == len(steps) - 1 else "wc-bar"}"/>')
+        out.append(f'<rect x="{lw}" y="{by:.1f}" width="{w:.1f}" height="22" rx="2" class="{"wc-bar--dry" if i == len(steps) - 1 else "wc-bar"}" style="--i:{i}"/>')
         out.append(f'<text x="{lw+w+8:.1f}" y="{by+16:.1f}" class="note-strong">{v:,} L/day</text>')
     out.append("</svg>")
     return Markup("".join(out))

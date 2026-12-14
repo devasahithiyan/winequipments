@@ -99,7 +99,7 @@
     {% endif %}
     {% set mc_w = model_chart(p, 'wide') %}
     {% if mc_w %}
-    <figure class="chart-plate mchart-plate">
+    <figure class="chart-plate mchart-plate" data-reveal>
       <h3 class="mchart-plate__h">The {{ p.series }} range at a glance</h3>
       {{ model_chart(p, 'narrow') }}{{ mc_w }}
       <figcaption>Catalogue ratings at the conditions above, one bar per standard model. Full figures for every model are in the table below.</figcaption>
@@ -144,7 +144,7 @@
     {% endif %}
     <div class="fcharts">
       {% for t in p.selection.tables %}
-      <figure class="chart-plate fchart-plate"><h3>{{ t.name }}</h3>{{ factor_chart(t, loop.index) }}</figure>
+      <figure class="chart-plate fchart-plate" data-reveal><h3>{{ t.name }}</h3>{{ factor_chart(t, loop.index) }}</figure>
       {% endfor %}
     </div>
     <p class="fcharts__note">Above the ×1.0 line your conditions add capacity; below it the dryer must be larger. Multiply the factors together and divide your compressor capacity by the result.</p>
@@ -219,7 +219,7 @@
       </figure>
       {% endif %}
       {% if p.moisture_example is defined %}
-      <figure class="chart-plate" style="margin:var(--s-6) 0 0">
+      <figure class="chart-plate" style="margin:var(--s-6) 0 0" data-reveal>
         <h3 class="mchart-plate__h">Water in 4000 CFM of compressed air</h3>
         {{ water_chart(p.moisture_example, 'col') }}
         <figcaption>{{ p.moisture_example.source }}. {{ p.moisture_example.note }}</figcaption>
