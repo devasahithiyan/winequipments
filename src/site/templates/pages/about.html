@@ -27,11 +27,11 @@
     </figure>
   </div>
   <div class="container">
-    <dl class="au-plate">
-      <div><dt>Building since</dt><dd>{{ site.founded }}</dd></div>
-      <div><dt>Installed</dt><dd>{{ site.installations }}</dd></div>
-      <div><dt>Product lines</dt><dd>{{ product_count }}</dd></div>
-      <div><dt>Quality system</dt><dd>ISO 9001:2015</dd></div>
+    <dl class="au-plate" data-reveal>
+      <div style="--i:0"><dt>Building since</dt><dd>{{ site.founded }}</dd></div>
+      <div style="--i:1"><dt>Installed</dt><dd>{{ site.installations }}</dd></div>
+      <div style="--i:2"><dt>Product lines</dt><dd>{{ product_count }}</dd></div>
+      <div style="--i:3"><dt>Quality system</dt><dd>ISO 9001:2015</dd></div>
     </dl>
   </div>
 </section>
@@ -39,11 +39,11 @@
 <section class="au-do" aria-labelledby="who">
   <div class="container au-do__grid">
     <h2 id="who">What we do</h2>
-    <dl class="au-do__list">
-      <div><dt>Design and sizing</dt><dd>Our engineers select the model from catalogue ratings and correction factors, or engineer a special unit around your duty.</dd></div>
-      <div><dt>Manufacturing</dt><dd>Fabrication, assembly and wiring at our works in Arasur. Chillers are factory tested; air receivers are hydrostatically tested.</dd></div>
-      <div><dt>Project consultancy</dt><dd>We plan and commission the system around the equipment: piping, filtration, drains and controls.</dd></div>
-      <div><dt>Service and spares</dt><dd>After-sales service and spares for the equipment we supply, from cooling tower fills to refrigeration parts.</dd></div>
+    <dl class="au-do__list" data-reveal>
+      <div style="--i:0"><dt>Design and sizing</dt><dd>Our engineers select the model from catalogue ratings and correction factors, or engineer a special unit around your duty.</dd></div>
+      <div style="--i:1"><dt>Manufacturing</dt><dd>Fabrication, assembly and wiring at our works in Arasur. Chillers are factory tested; air receivers are hydrostatically tested.</dd></div>
+      <div style="--i:2"><dt>Project consultancy</dt><dd>We plan and commission the system around the equipment: piping, filtration, drains and controls.</dd></div>
+      <div style="--i:3"><dt>Service and spares</dt><dd>After-sales service and spares for the equipment we supply, from cooling tower fills to refrigeration parts.</dd></div>
     </dl>
   </div>
 </section>
@@ -52,9 +52,9 @@
   <div class="container">
     <div class="au-head"><h2 id="works">Inside our works</h2><p>Fabrication, assembly, wiring and testing, all under one roof at Arasur.</p></div>
     {% set rail = photos | selectattr('works', 'defined') | sort(attribute='works') | list %}
-    <ul class="au-works__grid" data-lightbox="works">
+    <ul class="au-works__grid" data-lightbox="works" data-reveal>
       {% for ph in rail %}
-      <li><a href="{{ image_url(ph.path, 1600) | replace(site.url, '') }}" data-lb-caption="{{ ph.caption }}">{{ picture(ph.path, ph.caption, sizes='(min-width: 960px) 60vw, 92vw', max_w=1400) }}</a><p>{{ ph.caption }}</p></li>
+      <li style="--i:{{ loop.index0 }}"><a href="{{ image_url(ph.path, 1600) | replace(site.url, '') }}" data-lb-caption="{{ ph.caption }}">{{ picture(ph.path, ph.caption, sizes='(min-width: 960px) 60vw, 92vw', max_w=1400) }}</a><p>{{ ph.caption }}</p></li>
       {% endfor %}
     </ul>
   </div>
@@ -84,11 +84,11 @@
   <div class="container au-buyers__grid">
     <div>
       <h2 id="buyers">Buyers in India and abroad</h2>
-      <p class="au-rate"><strong>{{ r.value }}</strong><span>out of 5 from {{ r.count }} buyer ratings on <a href="{{ r.url }}" target="_blank" rel="noopener">our IndiaMART store</a>, as of {{ r.as_of | datefmt }}</span></p>
+      <p class="au-rate" data-reveal style="--v:{{ r.value }}"><strong>{{ r.value }}</strong><span class="au-rate__meter" aria-hidden="true"><i></i></span><span>out of 5 from {{ r.count }} buyer ratings on <a href="{{ r.url }}" target="_blank" rel="noopener">our IndiaMART store</a>, as of {{ r.as_of | datefmt }}</span></p>
     </div>
-    <div class="au-places">
-      <div><h3>Rated by buyers in India</h3><ul>{% for c in r.buyer_places_india %}<li>{{ c }}</li>{% endfor %}</ul></div>
-      <div><h3>And abroad</h3><ul>{% for c in r.buyer_countries %}<li>{{ c }}</li>{% endfor %}</ul></div>
+    <div class="au-places" data-reveal>
+      <div><h3>Rated by buyers in India</h3><ul>{% for c in r.buyer_places_india %}<li style="--i:{{ loop.index0 }}">{{ c }}</li>{% endfor %}</ul></div>
+      <div><h3>And abroad</h3><ul>{% for c in r.buyer_countries %}<li style="--i:{{ loop.index0 + 5 }}">{{ c }}</li>{% endfor %}</ul></div>
       <dl class="au-reg">
         <div><dt>Import Export Code</dt><dd>{{ site.iec }}</dd></div>
         <div><dt>GSTIN</dt><dd>{{ site.gstin }}</dd></div>
@@ -100,7 +100,7 @@
 <section class="au-ind" aria-labelledby="ind-title">
   <div class="container">
     <h2 id="ind-title">Industries we serve</h2>
-    <ul>{% for i in site.industries %}<li><a href="/industries/{{ i.slug }}.html">{{ i.name }}</a></li>{% endfor %}</ul>
+    <ul data-reveal>{% for i in site.industries %}<li style="--i:{{ loop.index0 }}"><a href="/industries/{{ i.slug }}.html">{{ i.name }}</a></li>{% endfor %}</ul>
     <p class="au-ind__more"><a href="/products/">See all {{ product_count }} product lines</a> · <a href="/certifications.html">Certifications</a></p>
   </div>
 </section>
