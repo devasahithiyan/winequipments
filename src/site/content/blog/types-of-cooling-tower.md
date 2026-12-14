@@ -1,7 +1,7 @@
 ---
 title: Types of cooling tower and which one fits your plant
-seo_title: Types of Cooling Tower: Round, Square, Coil Explained
-description: The main cooling tower types, and the three that Win Equipments builds: round and square FRP towers and coil (dry cooler) towers, with how to choose.
+seo_title: "Types of Cooling Tower: Round, Square, Coil & More"
+description: "Types of cooling tower by shape, airflow and water contact: round and square FRP, coil (dry) towers, natural and mechanical draft, cross and counter flow."
 date: 2026-10-05
 updated: 2026-10-05
 products: round-cooling-towers, square-cooling-towers, closed-circuit-cooling-towers, fanless-cooling-towers

@@ -1,7 +1,7 @@
 ---
 title: Compressed air dryers: types, dew point and how to choose
-seo_title: Compressed Air Dryer Guide: Types, Dew Point, Sizing
-description: A plain guide to compressed air dryers for compressors: refrigerated and desiccant types, pressure dew point, ISO 8573-1 classes and sizing corrections.
+seo_title: "Compressed Air Dryer Types: Refrigerated vs Desiccant"
+description: "Types of compressed air dryer compared: refrigerated (+3 °C) and heatless desiccant (−20 or −40 °C) dryers, dew point, ISO 8573-1 and how to choose."
 date: 2026-10-05
 updated: 2026-10-05
 products: refrigerated-air-dryers, desiccant-air-dryers, compressed-air-filters, industrial-aftercoolers

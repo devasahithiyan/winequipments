@@ -1,7 +1,7 @@
 ---
 title: Shell and tube heat exchangers: types, selection and design inputs
-seo_title: Shell and Tube Heat Exchanger Types & Design Basics
-description: The main heat exchanger types, how a shell and tube heat exchanger works, what design information is needed, and what Win Equipments builds to order.
+seo_title: "Shell and Tube Heat Exchanger: Working, Types, Design"
+description: How a shell and tube heat exchanger works, the main heat exchanger types, design inputs for sizing, materials, and what Win Equipments builds to order.
 date: 2026-10-05
 updated: 2026-10-05
 products: shell-and-tube-heat-exchangers, industrial-process-chillers, round-cooling-towers, industrial-aftercoolers

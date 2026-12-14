@@ -7,7 +7,7 @@
   ('Service & repair', '/services.html', url == '/services.html'),
   ('About', '/about.html', url == '/about.html')
 ] %}
-{% set quote_href = '/contactus.html#quote' if url in ('/404.html', '/thank-you.html', '/sitemap.html') else '#quote' %}
+{% set quote_href = '/contactus.html#quote' if url in ('/404.html', '/thank-you.html', '/sitemap.html', '/privacy-policy.html') else '#quote' %}
 {% set quote_label = 'Request a document' if document_request | default(false) else ('Request service' if url == '/services.html' else 'Request a quote') %}
 <div class="util-bar" aria-label="Contact and company">
   <div class="container util-bar__row">

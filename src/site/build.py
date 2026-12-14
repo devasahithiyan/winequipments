@@ -395,8 +395,8 @@ tools = [
               {"q": "When do I need a desiccant dryer instead?", "a": "When the process needs a pressure dew point below freezing, such as −20 °C or −40 °C. Refrigerated dryers deliver +3 °C."}]},
     {"id": "chiller", "url": "/engineering-tools/chiller-tonnage-calculator.html", "product": "industrial-process-chillers",
      "name": "Chiller tonnage calculator", "card": "Water flow and temperature rise to TR and a WCP model.",
-     "title": "Chiller TR Calculation Formula | Win Equipments",
-     "description": "Work out the chiller capacity in TR from water flow and temperature rise, corrected for outlet and ambient temperature, and find the matching WCP model.",
+     "title": "TR Calculation Formula for Chillers + Free Calculator",
+     "description": "Chiller TR formula: TR = water flow (LPM) × temperature rise (°C) ÷ 50.4, and 1 TR = 3.517 kW. Enter flow and rise to get TR and a matching WCP chiller.",
      "h1": "Chiller tonnage calculator",
      "lede": "The chiller TR calculation formula is heat load (TR) = water flow (LPM) × temperature rise (°C) ÷ 50.4. Enter the process water flow and how much it heats up. The calculator works out the heat load, applies the WCP catalogue factors for outlet and ambient temperature, and picks a model.",
      "method": ["Heat load (TR) = water flow (LPM) × ΔT (°C) ÷ 50.4, because 1 TR = 3,024 kcal/hr and water carries 1 kcal per kg per °C. A known load in kW converts at 1 TR = 3.517 kW.",
@@ -407,10 +407,10 @@ tools = [
               {"q": "What if I need more than 20 TR?", "a": "WCP standard models go up to 20 TR. Send us your duty and our engineers will propose a larger or multiple-unit solution."}]},
     {"id": "tower", "url": "/engineering-tools/cooling-tower-calculator.html", "product": "round-cooling-towers",
      "name": "Cooling tower calculator", "card": "Flow and temperatures to heat load, a WCT model and water loss.",
-     "title": "Cooling Tower Calculator: TR & Evaporation | Win",
-     "description": "Calculate cooling tower heat load in TR, check the approach to wet bulb, choose the fill type and estimate evaporation loss, then find a WCT tower.",
+     "title": "Cooling Tower TR Calculation: Formula & Calculator",
+     "description": "Cooling tower TR = flow (m³/hr) × range (°C) × 1,000 ÷ 3,024. Get heat load, approach to wet bulb, fill type and evaporation loss, then a WCT tower.",
      "h1": "Cooling tower calculator",
-     "lede": "Enter the water flow, hot and cold water temperatures and your site wet bulb. The calculator gives the heat load, checks it against our WCT ratings and estimates the water lost to evaporation.",
+     "lede": "The cooling tower TR calculation is heat load (TR) = water flow (m³/hr) × range (°C) × 1,000 ÷ 3,024, where range is hot minus cold water temperature and 1 TR = 3,024 kcal/hr. Enter the water flow, hot and cold water temperatures and your site wet bulb. The calculator gives the heat load, checks it against our WCT ratings and estimates the water lost to evaporation.",
      "method": ["Heat load (TR) = flow (m³/hr) × range (°C) × 1,000 ÷ 3,024, where range is hot minus cold water temperature.",
                 "WCT towers are rated for cold water at wet bulb + 4 °C, with 0.6 m³/hr of water per TR (a 5 °C range). A preliminary match is shown only for a 5 °C range, at least 4 °C approach and L-fill inlet temperatures up to 55 °C. Other duties retain the heat-load estimate and require engineering selection; the calculator does not extrapolate correction tables.",
                 "Fill type follows the hot water temperature: L fills up to 55 °C, H fills from 55 to 85 °C, polypropylene rings (P) above that. Evaporation loss = 0.00085 × 1.8 × flow (m³/hr) × range (°C)."],
@@ -758,7 +758,7 @@ def build_llms():
             f"- [About {site['name']}]({u}/about.html)", f"- [Service and repair]({u}/services.html): breakdown repair, servicing and spares for chillers, cooling towers and air dryers", f"- [Certifications]({u}/certifications.html)",
             f"- [Contact and request a quote]({u}/contactus.html)", f"- [Downloads and catalogues]({u}/downloads.html)",
             f"- [All products]({u}/products/)", f"- [All articles]({u}/blog.html)", f"- [All sizing tools]({u}/engineering-tools/)",
-            f"- [Industries served]({u}/industries/)", f"- [Locations]({u}/locations/)", f"- [Site map]({u}/sitemap.html)",
+            f"- [Industries served]({u}/industries/)", f"- [Locations]({u}/locations/)", f"- [Site map]({u}/sitemap.html)", f"- [Privacy policy]({u}/privacy-policy.html)",
             f"- [Full facts in plain text]({u}/llms-full.txt): product ranges, model tables and article answers", ""]
     (OUT / "llms.txt").write_text("\n".join(idx))
 
@@ -896,6 +896,7 @@ def main():
     for t in tools:
         render("pages/tool.html", t["url"], tool=t)
     render("pages/certifications.html", "/certifications.html")
+    render("pages/privacy.html", "/privacy-policy.html")
     render("pages/thanks.html", "/thank-you.html")
     render("pages/404.html", "/404.html")
 

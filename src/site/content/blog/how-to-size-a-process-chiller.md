@@ -1,7 +1,7 @@
 ---
 title: How to size an industrial process chiller (TR calculation)
-seo_title: How to Size a Process Chiller: Worked Example
-description: Work out process chiller capacity in TR from water flow and temperature rise, then correct it for outlet and ambient temperature, with a worked example.
+seo_title: "Chiller Capacity in TR: Formula & Worked Example"
+description: Chiller capacity in TR = water flow (LPM) × temperature rise (°C) ÷ 50.4, and 1 TR = 3.517 kW. Then correct for outlet and ambient, with a worked example.
 date: 2026-10-04
 updated: 2026-10-05
 products: industrial-process-chillers, round-cooling-towers, acid-cooling-chillers, anodizing-chillers, medical-scan-chillers, milk-chillers

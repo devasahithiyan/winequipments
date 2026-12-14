@@ -1,7 +1,7 @@
 ---
 title: "Cooling tower basics: range, approach and wet bulb"
-seo_title: "Cooling Tower Range, Approach & Wet Bulb Explained | Win"
-description: What range, approach and wet bulb mean for a cooling tower, how to calculate heat load in TR, choose the fill and estimate evaporation loss.
+seo_title: "Cooling Tower Range and Approach: Formula & Wet Bulb"
+description: Range = hot water in − cold water out. Approach = cold water out − wet bulb. How they set tower capacity, heat load in TR, fill choice and water loss.
 date: 2026-10-04
 updated: 2026-10-05
 products: round-cooling-towers, square-cooling-towers, spare-parts-consumables

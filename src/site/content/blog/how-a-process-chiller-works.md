@@ -1,7 +1,7 @@
 ---
 title: Chiller working principle: how a process chiller works
-seo_title: Chiller Working Principle, Parts & 3D Diagram | Win
-description: How a process chiller works, with a labelled 3D diagram and video: the water and refrigeration circuits, compressor, condenser, tank, pump and controls.
+seo_title: Chiller Working Principle with Diagram | Win
+description: "Chiller working principle with a labelled diagram: the water circuit (tank and pump) and the refrigeration cycle (compressor, condenser, evaporator)."
 date: 2026-10-04
 updated: 2026-10-06
 viewer: chiller

@@ -1,7 +1,7 @@
 ---
 title: How a heatless desiccant air dryer works
-seo_title: Desiccant Air Dryer Working Principle & 3D Diagram | Win
-description: How a heatless desiccant air dryer works, with a labelled 3D diagram and video: twin towers, adsorption, purge, repressurise and the timer swap.
+seo_title: Desiccant Air Dryer Working Principle, with Diagram
+description: "Desiccant air dryer working principle: twin towers, adsorption on alumina or molecular sieve, purge regeneration and tower changeover, with a 3D diagram."
 date: 2026-10-07
 updated: 2026-10-07
 viewer: dryer

@@ -1,7 +1,7 @@
 ---
 title: Moisture separators for air compressors: what they do and where they go
-seo_title: Moisture Separator for Air Compressor: Where It Goes
-description: Moisture separator for an air compressor: what it removes, where it sits after the aftercooler, and what to send us to have one engineered.
+seo_title: "Moisture Separator for Air Compressor: How It Works"
+description: How a compressed air moisture separator works, where it fits after the aftercooler, why its drain matters, separator vs filter and what to send for sizing.
 date: 2026-10-05
 updated: 2026-10-05
 products: moisture-separators, industrial-aftercoolers, automatic-drain-valves, refrigerated-air-dryers, compressed-air-filters

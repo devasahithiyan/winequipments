@@ -1,7 +1,7 @@
 ---
 title: How to size a refrigerated air dryer for your compressor
-seo_title: How to Size an Air Dryer: Correction Factors Guide
-description: Why a 100 CFM compressor rarely needs just a 100 CFM dryer: how inlet temperature, ambient, pressure and dew point change dryer capacity.
+seo_title: "Air Dryer Sizing: Correction Factors & Worked Example"
+description: "How to size a compressed air dryer: why a 100 CFM compressor rarely needs just a 100 CFM dryer, the four correction factors and a worked example."
 date: 2026-09-16
 updated: 2026-10-05
 products: refrigerated-air-dryers, compressed-air-filters

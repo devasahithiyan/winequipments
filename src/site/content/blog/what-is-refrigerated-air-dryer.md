@@ -1,7 +1,7 @@
 ---
 title: What is a refrigerated air dryer and how does it work?
-seo_title: What Is a Refrigerated Air Dryer? How It Works | Win
-description: How a refrigerated air dryer removes water from compressed air: pre-cooling, chilling to a +3 °C dew point, separating condensate and re-heating.
+seo_title: "Refrigerated Air Dryer: Working Principle Explained"
+description: "What a refrigerated air dryer is and how it works: pre-cooling, chilling compressed air to a +3 °C pressure dew point, draining condensate and re-heating."
 date: 2026-09-16
 updated: 2026-10-05
 products: refrigerated-air-dryers, automatic-drain-valves, compressed-air-filters

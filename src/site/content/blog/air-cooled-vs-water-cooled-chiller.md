@@ -1,7 +1,7 @@
 ---
 title: Air-cooled vs water-cooled process chillers
-seo_title: Air-Cooled vs Water-Cooled Chiller: Which to Choose | Win
-description: How air-cooled and water-cooled process chillers reject heat, how site ambient, an existing cooling tower, space and water decide which to buy.
+seo_title: "Air-Cooled vs Water-Cooled Chiller: Which to Choose"
+description: "Air-cooled vs water-cooled process chiller: how each condenser rejects heat, and how ambient, a cooling tower, water and space decide which to buy."
 date: 2026-10-05
 updated: 2026-10-05
 products: industrial-process-chillers, round-cooling-towers, square-cooling-towers, air-cooled-chillers

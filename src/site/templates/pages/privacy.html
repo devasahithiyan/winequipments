@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% import "partials/macros.html" as m %}
+{# Describes only what the site's code does: send_rfq.php (enquiry form), api_chat.php + chat.js (assistant),
+   base.html (GA4), selection.js (sessionStorage), the Maps embeds on about/contact. Update this page when any of those change. #}
+{% set updated = "2026-12-14" %}
+{% set crumbs = [('Home', '/'), ('Privacy policy', '/privacy-policy.html')] %}
+{% block title %}Privacy Policy | Win Equipments{% endblock %}
+{% block description %}What the Win Equipments website collects when you send an enquiry, use the equipment assistant or browse, why we collect it and how to contact us.{% endblock %}
+{% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs), {"@type": "WebPage", "name": "Privacy policy", "url": site.url ~ "/privacy-policy.html", "dateModified": updated, "publisher": {"@id": site.url ~ "/#org"}}]}) }}{% endblock %}
+{% block main %}
+{{ m.breadcrumb(crumbs) }}
+<section class="masthead page-head">
+  <div class="container">
+    <h1 data-split>Privacy policy</h1>
+    <p class="lede">This page explains what information the {{ site.name }} website collects, why, and who it is shared with. Last updated <time datetime="{{ updated }}">{{ updated | datefmt }}</time>.</p>
+  </div>
+</section>
+
+<section class="section section--rule">
+  <div class="container">
+    <div class="prose">
+      <h2>Who we are</h2>
+      <p>{{ site.name }} manufactures compressed air treatment equipment, process chillers, cooling towers and heat exchangers at {{ site.address_lines | join(', ') }}. For any question about your information, email <a href="mailto:{{ site.email }}">{{ site.email }}</a> or call {% for ph in site.phones %}<a href="tel:{{ ph.tel }}">{{ ph.display }}</a>{% if not loop.last %} or {% endif %}{% endfor %}.</p>
+
+      <h2>Enquiry and quotation forms</h2>
+      <p>When you send an enquiry, we receive what you type into the form:</p>
+      <ul>
+        <li>your name and mobile or WhatsApp number (required)</li>
+        <li>your company name and email address, if you give them</li>
+        <li>the product, model, requirement, operating pressure or location you enter</li>
+        <li>a drawing or photo, if you attach one</li>
+      </ul>
+      <p>With it we record the date and time, the page you sent it from, a reference number and your device's IP address. The enquiry is emailed to our team and kept in an enquiry record on our web server. An attached file is stored on our web server under a randomly generated name, and the email to our team contains a link to it.</p>
+      <p>We use these details to reply to your enquiry: to understand your requirement, prepare a recommendation or quotation, and contact you by phone, WhatsApp or email about it. We do not sell your details or pass them to other companies for their marketing.</p>
+
+      <h2>Equipment assistant (chat)</h2>
+      <p>If you use the "Ask the equipment assistant" chat, your message, the last few messages of the conversation and the page you are on are sent to our server. To write the reply, our server sends them to Google's Gemini language model service. Please do not type personal or confidential information into the chat. To limit misuse, our server keeps a short-lived count of messages per IP address for about ten minutes.</p>
+      <p>Your browser keeps the conversation in its session storage so it survives moving between pages; it is cleared when you close the tab.</p>
+
+      <h2>Sizing tools</h2>
+      <p>The sizing calculators run in your browser. If you choose to carry a selection into the enquiry form, the details are held in your browser's session storage until you close the tab, and are only sent to us if you submit the form.</p>
+
+      <h2>Analytics and cookies</h2>
+      <p>We use Google Analytics 4 to understand how the site is used: which pages are visited, how visitors arrive, the type of device and browser, approximate location, and clicks on our phone, WhatsApp and email links. Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_…</code>) to tell visits apart. We use this only in aggregate, to improve the site. You can block or delete cookies in your browser settings, or use Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Analytics opt-out add-on</a>.</p>
+      <p>The About and Contact pages show an embedded Google Map. Google may set its own cookies when the map loads. Google's use of this information is covered by <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's privacy policy</a>.</p>
+
+      <h2>WhatsApp, phone and email</h2>
+      <p>If you contact us through WhatsApp, a phone call or email, that conversation is handled by those services under their own terms, and we keep it as part of our correspondence with you.</p>
+
+      <h2>Who can see your information</h2>
+      <p>Your enquiry is seen by the {{ site.name }} team handling it. It also passes through the services that run the site: our web hosting provider, our email service, and Google for analytics, maps and the chat assistant.</p>
+
+      <h2>How long we keep it</h2>
+      <p>We keep enquiry records as part of our business correspondence, so that we can follow up on your requirement and support the equipment we supply. You can ask us to delete your enquiry details at any time.</p>
+
+      <h2>Your choices</h2>
+      <p>You can ask to see, correct or delete the information we hold about you by emailing <a href="mailto:{{ site.email }}">{{ site.email }}</a>. The enquiry form only needs your name and a contact number; everything else is optional.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If the site starts collecting something new, we will update this page and the date at the top.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
