@@ -601,3 +601,36 @@ if ('serviceWorker' in navigator) {
     img.addEventListener('error', done, { once: true });
   });
 })();
+
+/* Model explorer on product pages: one row per catalogue model; choosing a row shows that model's full figures.
+   Typing a requirement in the finder selects the smallest model that covers it. */
+(() => {
+  document.querySelectorAll('[data-mx]').forEach((mx) => {
+    const rows = Array.from(mx.querySelectorAll('[data-mx-i]'));
+    const cards = Array.from(mx.querySelectorAll('[data-mx-card]'));
+    const pick = (i) => {
+      rows.forEach((r, k) => { const on = k === i; r.classList.toggle('is-on', on); r.setAttribute('aria-pressed', String(on)); });
+      cards.forEach((c, k) => { c.hidden = k !== i; });
+    };
+    rows.forEach((r, i) => {
+      r.addEventListener('click', () => pick(i));
+      r.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        const n = Math.max(0, Math.min(rows.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1)));
+        rows[n].focus(); pick(n);
+      });
+    });
+    const section = mx.closest('section');
+    const duty = section && section.querySelector('[data-duty]');
+    if (duty) duty.addEventListener('input', () => {
+      const v = parseFloat(duty.value);
+      rows.forEach((r) => r.classList.remove('is-fit'));
+      if (!(v > 0)) return;
+      const i = rows.findIndex((r) => parseFloat(r.dataset.cap) >= v);
+      if (i < 0) return;
+      rows[i].classList.add('is-fit');
+      pick(i);
+    });
+  });
+})();

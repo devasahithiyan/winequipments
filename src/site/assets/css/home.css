@@ -55,10 +55,10 @@
 .x-st__img picture { display: block; height: 100%; }
 .x-st__img img { display: block; margin: 0 auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 /* static flow marks: a hot rule into the machine, a cold arrow out */
-.x-st__in, .x-st__out { display: block; width: 2px; height: 40px; margin-top: .6rem; }
+.x-st__in, .x-st__out { display: block; width: 4px; height: 56px; margin-top: .6rem; border-radius: 2px; }
 .x-st__in { background: var(--x-hot); }
 .x-st__out { position: relative; margin-top: 0; margin-bottom: 8px; background: var(--x-cold); }
-.x-st__out::after { content: ""; position: absolute; left: 50%; bottom: -8px; translate: -50% 0; border: 6px solid transparent; border-top: 8px solid var(--x-cold); border-bottom: 0; }
+.x-st__out::after { content: ""; position: absolute; left: 50%; bottom: -10px; translate: -50% 0; border: 8px solid transparent; border-top: 11px solid var(--x-cold); border-bottom: 0; }
 .x-hero__foot { margin-top: 1rem; text-align: center; font-size: .8125rem; color: #7d8c83; }
 
 /* impact: a green rating plate, ruled, read left to right */
@@ -151,17 +151,74 @@
   .x-hero .x-btns .x-btn { flex: 1 1 100%; justify-content: center; }
 }
 
+
+/* ===== banner: the real 3D chiller ===== */
+.hx { position: relative; background: var(--x-bg); border-bottom: 1px solid var(--x-line); }
+.hx__pin { position: relative; padding: clamp(2rem, 1rem + 3vw, 3.5rem) 0 clamp(2rem, 1rem + 3vw, 3rem); }
+.hx__grid { display: grid; gap: 2rem; align-items: center; }
+.hx h1 { margin: 0; color: #fff; font-weight: 850; font-stretch: 66%; text-transform: uppercase; letter-spacing: -.025em; line-height: .88; font-size: clamp(2.6rem, 1.2rem + 4.2vw, 4.75rem); max-width: 12ch; }
+.hx__lede { margin: 1.4rem 0 0; max-width: 44ch; font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); color: var(--x-soft); }
+.hx .x-btns { margin-top: 1.8rem; }
+.hx__plate { margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: start; border-top: 3px solid var(--x-go); max-width: 34rem; }
+.hx__plate div { padding: .8rem 1.5rem .2rem 0; margin-right: 1.5rem; border-right: 1px solid var(--x-line); }
+.hx__plate div:last-child { border-right: 0; margin-right: 0; }
+.hx__plate dt { font-size: .875rem; color: var(--x-dim); }
+.hx__plate dd { margin: .15rem 0 0; font-size: 1.5rem; font-weight: 850; font-stretch: 75%; color: #fff; font-variant-numeric: tabular-nums; }
+.hx__stage { position: relative; margin: 0; min-height: 0; }
+.hx__poster picture, .hx__poster img { display: block; width: 100%; height: auto; }
+.hx__stage .c3__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .4s ease; }
+.hx__stage.is-live .c3__canvas { opacity: 1; }
+.hx__stage.is-live .hx__poster { opacity: 0; transition: opacity .4s ease .1s; }
+.hx__cap { position: relative; z-index: 3; margin-top: .5rem; }
+.hx__steps { list-style: none; margin: 0; padding: 0; color: var(--x-soft); font-size: 1rem; line-height: 1.45; }
+.hx__steps strong { color: #fff; margin-right: .35rem; }
+.hx--static .hx__steps li { padding: .5rem 0; border-top: 1px solid var(--x-line); }
+.hx--static .hx__steps li:not(:first-child):not(:nth-child(2)) { display: none; }
+.hx__meter { display: none; }
+.hx__cue { display: none; }
+
+@media (min-width: 1024px) {
+  .hx__grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem; }
+  /* scroll-scrubbed: the banner pins while the chiller opens and runs */
+  .hx--scrub .hx__scroll { height: 330vh; }
+  .hx--scrub .hx__pin { position: sticky; top: var(--header-h, 72px); height: calc(100vh - var(--header-h, 72px)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .hx--scrub .hx__stage { height: min(68vh, 640px); }
+  .hx--scrub .hx__poster { position: absolute; inset: 0 0 7rem; display: flex; align-items: center; justify-content: center; }
+  .hx--scrub .hx__poster picture { height: 100%; }
+  .hx--scrub .hx__poster img { height: 100%; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
+  .hx--scrub .hx__stage .c3__canvas { bottom: 7rem; height: calc(100% - 7rem); }
+  .hx--scrub .hx__cap { position: absolute; left: 0; right: 0; bottom: 0; height: 6.5rem; margin: 0; }
+  .hx--scrub .hx__steps li { position: absolute; inset: 0 0 auto; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; max-width: 52ch; }
+  .hx--scrub .hx__steps li.is-on { opacity: 1; transform: none; }
+  .hx--scrub .hx__steps strong { display: block; font-size: 1.5rem; font-stretch: 75%; font-weight: 850; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: .2rem; color: #fff; }
+  .hx--scrub .hx__meter { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--x-line); }
+  .hx--scrub .hx__meter span { display: block; height: 100%; background: var(--x-go); transform-origin: left; transform: scaleX(0); }
+  .hx--scrub .hx__cue { display: block; position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; margin: 0; font-size: .875rem; color: var(--x-dim); }
+}
+
+/* ===== hot in, cold out ===== */
+.x-flow { padding: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 0 clamp(3rem, 2rem + 3vw, 4.5rem); border-bottom: 1px solid var(--x-line); }
+.x-flow__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.x-flow__head h2 span { color: var(--x-cold); }
+.x-flow__head p { margin: 0 0 .5rem; max-width: 38ch; color: var(--x-soft); }
+.x-flow .x-st { margin-top: 2.5rem; }
+/* the flow lines run when the cards scroll into view: hot water into each machine, cold out, one machine after another */
 @media (prefers-reduced-motion: no-preference) {
-  .x-st__in, .x-st__out { transform-origin: top center; animation: x-run .7s cubic-bezier(.4, 0, .2, 1) both; }
-  .x-st__in { animation-delay: calc(.35s + var(--n, 0) * .55s); }
-  .x-st__out { animation-delay: calc(.85s + var(--n, 0) * .55s); }
-  .x-st__out::after { animation: x-tip .25s ease-out both; animation-delay: calc(1.5s + var(--n, 0) * .55s); }
-  .x-st__card:nth-child(2) { --n: 1; }
-  .x-st__card:nth-child(3) { --n: 2; }
-  .x-st__t--cold { animation: x-chill .6s ease-out both; animation-delay: calc(1.4s + var(--n, 0) * .55s); }
+  .motion .x-st .x-st__in, .motion .x-st .x-st__out { transform-origin: top center; transform: scaleY(0); transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+  .motion .x-st .x-st__out::after { opacity: 0; transition: opacity .25s ease; }
+  .motion .x-st .x-st__t--cold { color: #fff; transition: color .6s ease; }
+  .motion .x-st.is-in .x-st__in, .motion .x-st.is-in .x-st__out { transform: none; }
+  .motion .x-st.is-in .x-st__out::after { opacity: 1; }
+  .motion .x-st.is-in .x-st__t--cold { color: var(--x-cold); }
+  .motion .x-st.is-in .x-st__card:nth-child(1) .x-st__in { transition-delay: .1s; }
+  .motion .x-st.is-in .x-st__card:nth-child(1) .x-st__out { transition-delay: .7s; }
+  .motion .x-st.is-in .x-st__card:nth-child(2) .x-st__in { transition-delay: .6s; }
+  .motion .x-st.is-in .x-st__card:nth-child(2) .x-st__out { transition-delay: 1.2s; }
+  .motion .x-st.is-in .x-st__card:nth-child(2) .x-st__t--cold { transition-delay: 1.8s; }
+  .motion .x-st.is-in .x-st__card:nth-child(3) .x-st__in { transition-delay: 1.1s; }
+  .motion .x-st.is-in .x-st__card:nth-child(3) .x-st__out { transition-delay: 1.7s; }
+  .motion .x-st.is-in .x-st__card:nth-child(3) .x-st__t--cold { transition-delay: 2.3s; }
+  .motion .x-st.is-in .x-st__card:nth-child(1) .x-st__t--cold { transition-delay: 1.3s; }
   .x-shelf__track a { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
   .x-shelf__track a:hover { transform: translateY(-6px); }
 }
-@keyframes x-run { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes x-tip { from { opacity: 0; } to { opacity: 1; } }
-@keyframes x-chill { from { color: #fff; } to { color: var(--x-cold); } }

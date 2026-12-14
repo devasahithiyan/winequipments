@@ -98,13 +98,36 @@
       <dl>{% for c in p.conditions %}<div{% if c.value | length > 22 %} class="is-wide"{% endif %}><dt>{{ c.label }}</dt><dd>{{ c.value }}</dd></div>{% endfor %}</dl>
     </div>
     {% endif %}
-    {% set mc_w = model_chart(p, 'wide') %}
-    {% if mc_w %}
-    <figure class="chart-plate mchart-plate" data-reveal>
-      <h3 class="mchart-plate__h">The {{ p.series }} range at a glance</h3>
-      {{ model_chart(p, 'narrow') }}{{ mc_w }}
-      <figcaption>Catalogue ratings at the conditions above, one bar per standard model. Full figures for every model are in the table below.</figcaption>
-    </figure>
+    {% set mx = model_rows(p) %}
+    {% if mx %}
+    {% set start = (mx.rows | length) // 2 %}
+    <div class="mx" data-mx data-reveal>
+      <div class="mx__list">
+        <p class="mx__head"><span>Model</span><span>{{ mx.cap.label }}, {{ mx.cap.unit }}</span>{% if mx.second %}<span>{{ mx.second.label }}{% if mx.second.unit is defined %}, {{ mx.second.unit }}{% endif %}</span>{% endif %}</p>
+        {% for r in mx.rows %}
+        <button type="button" class="mx__row{% if loop.index0 == start %} is-on{% endif %}" data-mx-i="{{ loop.index0 }}" data-cap="{{ r.capv }}" aria-pressed="{{ 'true' if loop.index0 == start else 'false' }}" aria-controls="mx-card-{{ loop.index0 }}" style="--w:{{ r.pct }}%;--i:{{ loop.index0 }}">
+          <span class="mx__name">{{ r.model }}</span>
+          <span class="mx__track" aria-hidden="true"><span class="mx__bar"></span></span>
+          <span class="mx__val">{{ r.cap }}</span>
+          {% if mx.second %}<span class="mx__sec">{{ cell(r.row, mx.second.key) }}</span>{% endif %}
+        </button>
+        {% endfor %}
+      </div>
+      <div class="mx__cards" aria-live="polite">
+        {% for r in mx.rows %}
+        <article class="mx__card" id="mx-card-{{ loop.index0 }}" data-mx-card="{{ loop.index0 }}"{% if loop.index0 != start %} hidden{% endif %}>
+          <p class="mx__series">{{ p.series }}</p>
+          <h3 class="mx__model">{{ r.model }}</h3>
+          <p class="mx__big"><strong>{{ r.cap }}</strong> {{ mx.cap.unit }}<span>{{ mx.cap.label | lower }}</span></p>
+          <dl class="mx__spec">
+            {% for c in mx.cols[1:] if c.key != (p.capacity.key) %}<div><dt>{{ c.label }}{% if c.unit is defined %} <small>{{ c.unit }}</small>{% endif %}</dt><dd>{{ cell(r.row, c.key) }}</dd></div>{% endfor %}
+          </dl>
+          <a class="btn btn--primary btn--block" href="#quote" data-quote-model="{{ r.model }}">Quote {{ r.model }}</a>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="mx__note">Tap a model to see every catalogue figure. Ratings are at the conditions below.</p>
+    </div>
     {% endif %}
     <div class="selection-recap" data-selection-recap hidden><p data-selection-recap-text></p><a href="#quote" data-quote-link>Review your enquiry details</a></div>
     {% for tool in tools if tool.product == p.slug %}

@@ -392,6 +392,29 @@ def model_chart(p, mode="wide"):
     return Markup("".join(out))
 
 
+def model_rows(p):
+    """Rows for the model explorer: each model's capacity as a share of the largest, plus the next primary figure."""
+    spec = p.get("spec") or {}
+    rows, cols = spec.get("rows") or [], spec.get("columns") or []
+    key = (p.get("capacity") or {}).get("key")
+    if not key or len(rows) < 3 or any(_num(r.get(key)) is None for r in rows):
+        return None
+    capm = p.get("capacity") or {}
+    cap = dict(next((c for c in cols if c["key"] == key), {}))
+    cap.setdefault("label", capm.get("label", "Capacity"))
+    cap.setdefault("unit", capm.get("unit", ""))
+    second = next((c for c in cols if c.get("primary") and c["key"] != key and all(_num(r.get(c["key"])) is not None for r in rows)), None)
+    if second is None:
+        second = next((c for c in cols if c["key"] in ("kw", "hp", "m3hr") and c["key"] != key and all(_num(r.get(c["key"])) is not None for r in rows)), None)
+    vmax = max(_num(r[key]) for r in rows)
+    out = []
+    for r in rows:
+        v = _num(r[key])
+        out.append({"model": r["model"], "cap": _fmt(v), "capv": v, "pct": round(max(1.5, v / vmax * 100), 2),
+                    "sec": (r.get(second["key"]) if second else None), "row": r})
+    return {"rows": out, "cap": cap, "second": second, "cols": cols}
+
+
 def factor_chart(t, idx=0):
     """One correction-factor table as a line: factor against the condition, with the 1.0 rating line."""
     pts = [(float(a), float(b)) for a, b in t["points"]]
@@ -576,7 +599,7 @@ env.globals.update(
     site=site, products=products, families=families, industries=industries, photos=photos, home_photos=home_photos,
     picture=picture, image_url=image_url, studio=studio, logo_clean=logo_clean, whatsapp=whatsapp, model_id=model_id,
     product_url=product_url, family_of=family_of, cell=cell, jsonld=jsonld,
-    dew_chart=dew_chart, dew_ladder=dew_ladder, tower_chart=tower_chart, model_chart=model_chart, grade_ladder=grade_ladder, chiller_strip=chiller_strip, factor_chart=factor_chart, water_chart=water_chart,
+    dew_chart=dew_chart, dew_ladder=dew_ladder, tower_chart=tower_chart, model_chart=model_chart, model_rows=model_rows, grade_ladder=grade_ladder, chiller_strip=chiller_strip, factor_chart=factor_chart, water_chart=water_chart,
     year=date.today().year, today=date.today().isoformat(),
     w_gkg=w_gkg, fmt_num=fmt_num,
 )
