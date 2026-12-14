@@ -82,7 +82,9 @@
 .x-build__about { margin: 1.4rem 0 0; color: var(--x-soft); font-size: .9375rem; max-width: 44ch; }
 .x-build__about a { color: #fff; }
 .x-build__photo { margin: 0; }
-.x-build__photo picture, .x-build__photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.x-build__photo picture { display: block; overflow: hidden; border-radius: 4px; }
+/* the still has a thin blue band on its top and bottom edges: zoom just enough to hide it */
+.x-build__photo img { display: block; width: 100%; height: auto; transform: scale(1.025); }
 .x-build__photo figcaption { margin-top: .6rem; font-size: .8125rem; color: var(--x-dim); }
 /* five steps on one line; a green rule runs through the numbers from left to right */
 .x-steps { position: relative; list-style: none; margin: 3.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
