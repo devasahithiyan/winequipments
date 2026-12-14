@@ -41,24 +41,7 @@
 .x-hero__lede { margin: 1.6rem auto 0; max-width: 56ch; font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); color: var(--x-soft); }
 .x-hero .x-btns { justify-content: center; margin-top: 1.9rem; }
 
-.x-st { list-style: none; margin: 3.5rem auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.x-st__card a { display: flex; flex-direction: column; align-items: center; height: 100%; box-sizing: border-box; padding: 22px 18px 24px; text-align: center; text-decoration: none; color: var(--x-soft); background: var(--x-card); border: 1px solid var(--x-line); border-radius: 16px; transition: border-color .25s, transform .25s; }
-.x-st__card a:hover { border-color: #5a7466; color: var(--x-soft); }
-.x-st__card a:hover .x-st__label { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
-.x-st__label { font-size: .9375rem; font-weight: 700; color: var(--x-soft); }
-.x-st__t { margin-top: .8rem; font-size: clamp(2.2rem, 1.6rem + 1.6vw, 2.9rem); font-weight: 850; font-stretch: 70%; line-height: 1; font-variant-numeric: tabular-nums; }
-.x-st__t--hot { color: var(--x-hot); }
-.x-st__t--cold { color: var(--x-cold); margin-top: .6rem; }
-.x-st__note { font-size: .875rem; }
-.x-st__note strong { color: #fff; }
-.x-st__img { display: block; height: 210px; margin: 2px 0; }
-.x-st__img picture { display: block; height: 100%; }
-.x-st__img img { display: block; margin: 0 auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 /* static flow marks: a hot rule into the machine, a cold arrow out */
-.x-st__in, .x-st__out { display: block; width: 4px; height: 56px; margin-top: .6rem; border-radius: 2px; }
-.x-st__in { background: var(--x-hot); }
-.x-st__out { position: relative; margin-top: 0; margin-bottom: 8px; background: var(--x-cold); }
-.x-st__out::after { content: ""; position: absolute; left: 50%; bottom: -10px; translate: -50% 0; border: 8px solid transparent; border-top: 11px solid var(--x-cold); border-bottom: 0; }
 .x-hero__foot { margin-top: 1rem; text-align: center; font-size: .8125rem; color: #7d8c83; }
 
 /* impact: a green rating plate, ruled, read left to right */
@@ -98,11 +81,6 @@
 .x-build__media img { opacity: .28; }
 .x-build__inner { position: relative; }
 .x-build h2 { max-width: 14ch; }
-.x-steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
-.x-steps li { border-top: 3px solid var(--x-go); padding-top: 14px; }
-.x-steps span { display: block; font-size: 2.5rem; line-height: 1; font-weight: 850; font-stretch: 66%; color: var(--x-go); }
-.x-steps strong { display: block; margin-top: .4rem; font-size: 1.125rem; color: #fff; }
-.x-steps p { margin: .3rem 0 0; font-size: .9375rem; color: #c3cec7; }
 .x-build__about { margin-top: 2.5rem; color: var(--x-soft); }
 .x-build__about a { color: #fff; }
 
@@ -137,11 +115,8 @@
 .page-home .enquiry { background: #0f1712; border-top: 1px solid var(--x-line); }
 
 @media (max-width: 960px) {
-  .x-st { grid-template-columns: minmax(0, 1fr); max-width: 480px; }
-  .x-st__img { height: 180px; }
   .x-impact__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .x-fams, .x-svc__grid, .x-faq__grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .x-steps { grid-template-columns: minmax(0, 1fr); }
   .x-shelf__track a { width: 170px; height: 240px; }
   .x-impact__grid { gap: 1rem 0; }
   .x-impact__grid div:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -199,34 +174,57 @@
 }
 
 /* ===== hot in, cold out ===== */
-/* once drawn, water keeps moving down each line: short dashes travelling from machine inlet to outlet */
-@keyframes x-run { to { background-position: 0 28px; } }
-@media (prefers-reduced-motion: no-preference) {
-  .motion .x-st.is-in .x-st__in, .motion .x-st.is-in .x-st__out { background-image: repeating-linear-gradient(180deg, rgba(255,255,255,.55) 0 6px, transparent 6px 28px); background-size: 4px 28px; animation: x-run 1.1s linear 2.6s infinite; }
-}
+
 
 .x-flow { padding: clamp(3.5rem, 2.5rem + 4vw, 5.5rem) 0 clamp(3rem, 2rem + 3vw, 4.5rem); border-bottom: 1px solid var(--x-line); }
 .x-flow__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 .x-flow__head h2 span { color: var(--x-cold); }
 .x-flow__head p { margin: 0 0 .5rem; max-width: 38ch; color: var(--x-soft); }
-.x-flow .x-st { margin-top: 2.5rem; }
-/* the flow lines run when the cards scroll into view: hot water into each machine, cold out, one machine after another */
+
+/* ===== hot in, cold out: one temperature ruler, every machine on the same °C scale ===== */
+.x-ru { margin-top: 3rem; --lab: 21rem; --pad: 3.5rem; }
+.x-ru__axis, .x-ru__row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); gap: 2rem; }
+.x-ru__scale { position: relative; height: 1.5rem; margin: 0 var(--pad); border-bottom: 1px solid var(--x-line); font-size: .8125rem; color: var(--x-dim); font-variant-numeric: tabular-nums; }
+.x-ru__scale i { position: absolute; left: calc(var(--t) * 100% / 60); bottom: .35rem; translate: -50% 0; font-style: normal; }
+.x-ru__scale i::after { content: ""; position: absolute; left: 50%; top: calc(100% + .35rem); width: 1px; height: 6px; background: var(--x-line); }
+.x-ru__scale em { position: absolute; right: calc(-1 * var(--pad)); bottom: .35rem; font-style: normal; }
+.x-ru__list { list-style: none; margin: 0; padding: 0; }
+.x-ru__row { align-items: center; padding: 1.6rem 0; border-bottom: 1px solid var(--x-line); }
+.x-ru__id { display: grid; grid-template-columns: 7rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 1rem; align-items: center; text-decoration: none; color: var(--x-soft); }
+.x-ru__img { grid-row: 1 / 3; display: block; height: 7rem; }
+.x-ru__img picture, .x-ru__img img { display: block; height: 100%; width: 100%; object-fit: contain; }
+.x-ru__name { align-self: end; font-weight: 800; color: #fff; line-height: 1.25; }
+.x-ru__fact { align-self: start; font-size: .875rem; margin-top: .2rem; }
+.x-ru__id:hover .x-ru__name { text-decoration: underline; text-underline-offset: 3px; }
+.x-ru__track { position: relative; margin: 0 var(--pad); display: grid; grid-template-rows: auto 12px auto; row-gap: .55rem; }
+.x-ru__in, .x-ru__out { position: relative; width: max-content; max-width: 14rem; font-size: .8125rem; line-height: 1.3; color: var(--x-soft); text-align: center; translate: -50% 0; }
+.x-ru__in { left: calc(var(--a) * 100% / 60); }
+.x-ru__out { left: calc(var(--b) * 100% / 60); }
+.x-ru__in b, .x-ru__out b { display: block; font-size: clamp(1.9rem, 1.4rem + 1.3vw, 2.6rem); font-weight: 850; font-stretch: 70%; line-height: 1; font-variant-numeric: tabular-nums; }
+.x-ru__in b { color: var(--x-hot); }
+.x-ru__out b { color: var(--x-cold); }
+.x-ru__out { order: 3; }
+.x-ru__rail { position: relative; display: block; height: 12px; border-radius: 6px; background: #141e19; }
+.x-ru__bar { position: absolute; top: 0; bottom: 0; left: calc(var(--b) * 100% / 60); width: calc((var(--a) - var(--b)) * 100% / 60); border-radius: 6px; background: linear-gradient(90deg, var(--x-cold), var(--x-hot)); }
+.x-ru__row--wb .x-ru__bar { background: linear-gradient(90deg, rgba(98, 214, 255, 0) 0, var(--x-cold) 35%, var(--x-hot)); }
+.x-ru__row--wb .x-ru__out b { color: var(--x-cold); }
+.x-ru__amb { position: absolute; left: calc(var(--t) * 100% / 60); top: -6px; bottom: -6px; width: 2px; background: var(--x-dim); }
+.x-ru__amb span { position: absolute; top: calc(100% + .3rem); left: 50%; translate: -50% 0; white-space: nowrap; font-size: .75rem; color: var(--x-dim); }
+.x-ru__foot { margin-top: 1rem; font-size: .8125rem; color: #7d8c83; }
+
+/* motion: each bar runs from the inlet temperature down to the outlet, one machine after another; the outlet reading lands at the end */
 @media (prefers-reduced-motion: no-preference) {
-  .motion .x-st .x-st__in, .motion .x-st .x-st__out { transform-origin: top center; transform: scaleY(0); transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
-  .motion .x-st .x-st__out::after { opacity: 0; transition: opacity .25s ease; }
-  .motion .x-st .x-st__t--cold { color: #fff; transition: color .6s ease; }
-  .motion .x-st.is-in .x-st__in, .motion .x-st.is-in .x-st__out { transform: none; }
-  .motion .x-st.is-in .x-st__out::after { opacity: 1; }
-  .motion .x-st.is-in .x-st__t--cold { color: var(--x-cold); }
-  .motion .x-st.is-in .x-st__card:nth-child(1) .x-st__in { transition-delay: .1s; }
-  .motion .x-st.is-in .x-st__card:nth-child(1) .x-st__out { transition-delay: .7s; }
-  .motion .x-st.is-in .x-st__card:nth-child(2) .x-st__in { transition-delay: .6s; }
-  .motion .x-st.is-in .x-st__card:nth-child(2) .x-st__out { transition-delay: 1.2s; }
-  .motion .x-st.is-in .x-st__card:nth-child(2) .x-st__t--cold { transition-delay: 1.8s; }
-  .motion .x-st.is-in .x-st__card:nth-child(3) .x-st__in { transition-delay: 1.1s; }
-  .motion .x-st.is-in .x-st__card:nth-child(3) .x-st__out { transition-delay: 1.7s; }
-  .motion .x-st.is-in .x-st__card:nth-child(3) .x-st__t--cold { transition-delay: 2.3s; }
-  .motion .x-st.is-in .x-st__card:nth-child(1) .x-st__t--cold { transition-delay: 1.3s; }
-  .x-shelf__track a { transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
-  .x-shelf__track a:hover { transform: translateY(-6px); }
+  .motion .x-ru .x-ru__bar { transform-origin: right center; transform: scaleX(0); transition: transform 1.1s cubic-bezier(.6, 0, .25, 1); transition-delay: calc(var(--i) * .35s + .15s); }
+  .motion .x-ru .x-ru__out { opacity: 0; transform: translateY(-6px); transition: opacity .4s ease, transform .4s ease; transition-delay: calc(var(--i) * .35s + 1.1s); }
+  .motion .x-ru.is-in .x-ru__bar { transform: none; }
+  .motion .x-ru.is-in .x-ru__out { opacity: 1; transform: none; }
+}
+
+@media (max-width: 860px) {
+  .x-ru { --pad: 2.25rem; }
+  .x-ru__axis, .x-ru__row { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .x-ru__axis > span { display: none; }
+  .x-ru__in, .x-ru__out { max-width: 8.5rem; }
+  .x-ru__img { height: 5.5rem; }
+  .x-ru__id { grid-template-columns: 5.5rem minmax(0, 1fr); }
 }

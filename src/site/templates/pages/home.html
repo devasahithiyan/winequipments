@@ -25,11 +25,11 @@
 {% set years = year - site.founded %}
 {% set stations = [
   {"label": "Refrigerated air dryer · WRD", "p": products['refrigerated-air-dryers'], "img": "images/Products/Refrigiratedairdryer1.png", "alt": "Win WRD refrigerated air dryer",
-   "in": "45 °C", "in_note": "saturated compressed air in", "out": "+3 °C", "out_note": "pressure dew point out", "fact": "92% of the water vapour removed"},
+   "a": 45, "b": 3, "in": "45 °C", "in_note": "saturated air in", "out": "+3 °C", "out_note": "dew point out", "fact": "92% of the water vapour removed"},
   {"label": "Process chiller · WCP", "p": products['industrial-process-chillers'], "img": "images/Products/chiller.png", "alt": "Win WCP 100 process chiller",
-   "in": "20 °C", "in_note": "process water returning, 40 °C ambient", "out": "15 °C", "out_note": "held at set point", "fact": products['industrial-process-chillers'].range},
+   "a": 20, "b": 15, "amb": 40, "in": "20 °C", "in_note": "water back from process", "out": "15 °C", "out_note": "set point out", "fact": products['industrial-process-chillers'].range},
   {"label": "FRP cooling tower · WCT", "p": products['round-cooling-towers'], "img": "images/Products/coolingtower.png", "alt": "Win WCT round FRP cooling tower",
-   "in": "to 55 °C", "in_note": "hot process water in (L fills)", "out": "WB + 4 °C", "out_note": "cooled water out", "fact": products['round-cooling-towers'].range}
+   "a": 55, "b": 24, "wb": true, "in": "55 °C", "in_note": "hot water in, max", "out": "WB + 4 °C", "out_note": "cooled water out", "fact": products['round-cooling-towers'].range}
 ] %}
 {% set hx_steps = [
   {"t": "WCP process chiller", "d": "Built, wired and tested at our works in Arasur. Scroll to look inside.", "ry": 35, "open": 0},
@@ -78,23 +78,26 @@
     <h2 id="flow-title">Hot and wet in.<br><span>Dry and cold out.</span></h2>
     <p>What each of our three main machines does to your air and water, at catalogue rating conditions.</p>
   </div>
-  <ul class="container x-st" aria-label="What our equipment does" data-reveal>
-    {% for s in stations %}
-    <li class="x-st__card">
-      <a href="{{ product_url(s.p.slug) }}">
-        <span class="x-st__label">{{ s.label }}</span>
-        <span class="x-st__t x-st__t--hot">{{ s.in }}</span>
-        <span class="x-st__note">{{ s.in_note }}</span>
-        <span class="x-st__in" aria-hidden="true"></span>
-        <span class="x-st__img">{{ picture(studio(s.img), s.alt, sizes='(min-width: 960px) 260px, 60vw', eager=loop.first, max_w=560) }}</span>
-        <span class="x-st__out" aria-hidden="true"></span>
-        <span class="x-st__t x-st__t--cold">{{ s.out }}</span>
-        <span class="x-st__note">{{ s.out_note }} · <strong>{{ s.fact }}</strong></span>
-      </a>
-    </li>
-    {% endfor %}
-  </ul>
-  <p class="container x-hero__foot">Rating conditions from Win catalogues. 92% is calculated for 7 bar g. WB = wet bulb temperature.</p>
+  <div class="container x-ru" data-reveal>
+    <div class="x-ru__axis" aria-hidden="true"><span></span><div class="x-ru__scale">{% for t in [0,10,20,30,40,50,60] %}<i style="--t:{{ t }}">{{ t }}</i>{% endfor %}<em>°C</em></div></div>
+    <ul class="x-ru__list" aria-label="Temperatures in and out of each machine">
+      {% for s in stations %}
+      <li class="x-ru__row{% if s.get('wb') %} x-ru__row--wb{% endif %}" style="--a:{{ s.a }};--b:{{ s.b }};--i:{{ loop.index0 }}">
+        <a class="x-ru__id" href="{{ product_url(s.p.slug) }}">
+          <span class="x-ru__img">{{ picture(studio(s.img), s.alt, sizes='120px', max_w=280) }}</span>
+          <span class="x-ru__name">{{ s.label }}</span>
+          <span class="x-ru__fact">{{ s.fact }}</span>
+        </a>
+        <div class="x-ru__track">
+          <span class="x-ru__in"><b>{{ s.in }}</b> {{ s.in_note }}</span>
+          <span class="x-ru__rail" aria-hidden="true"><span class="x-ru__bar"></span>{% if s.get('amb') %}<span class="x-ru__amb" style="--t:{{ s.amb }}"><span>{{ s.amb }} °C air around it</span></span>{% endif %}</span>
+          <span class="x-ru__out"><b>{{ s.out }}</b> {{ s.out_note }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <p class="container x-ru__foot">Catalogue rating conditions. 92% is calculated for 7 bar g. 55 °C is the limit with L-type fills. A cooling tower's outlet depends on your site's wet bulb (WB) temperature, so its cold end is drawn open.</p>
 </section>
 
 <section class="x-impact" aria-label="Win Equipments in numbers">
