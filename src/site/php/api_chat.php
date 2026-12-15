@@ -58,8 +58,8 @@ if ($quick !== null) { respond(true, $quick); }
 
 /* ── 2. language model, grounded in the catalogue data ─────────────── */
 $knowledge = @include __DIR__ . '/chat_knowledge.php';
-$apiKey = loadApiKey();
-if ($apiKey && is_string($knowledge)) {
+$keys = loadApiKeys();
+if (($keys['groq'] || $keys['gemini']) && is_string($knowledge)) {
     $system = <<<EOT
 You are the AI assistant on the Win Equipments website. Win Equipments is an industrial equipment manufacturer in Arasur, Coimbatore, India. Only if the visitor asks whether you are a person or an AI, say plainly that you are an AI assistant and that Win Equipments engineers confirm every selection and quotation. Otherwise do not mention it; the chat window already shows that you are an AI. Start directly with the answer.
 Answer questions about Win Equipments products, help visitors pick a product or model, and guide them to request a quote.
@@ -80,34 +80,40 @@ PRODUCT DATA:
 EOT;
     if ($pageTitle !== '') { $system .= "\n\nThe visitor is currently viewing the page: {$pageTitle}"; }
 
-    $contents = [];
-    foreach ($history as $m) {
-        $contents[] = ['role' => $m['role'] === 'assistant' ? 'model' : 'user', 'parts' => [['text' => $m['content']]]];
+    /* 2a. Groq (OpenAI-compatible chat completions) */
+    if ($keys['groq']) {
+        $messages = [['role' => 'system', 'content' => $system]];
+        foreach ($history as $m) { $messages[] = ['role' => $m['role'], 'content' => $m['content']]; }
+        $messages[] = ['role' => 'user', 'content' => $message];
+        foreach (['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'] as $model) {
+            $req = ['model' => $model, 'messages' => $messages, 'temperature' => 0.2, 'max_completion_tokens' => 900];
+            if (strpos($model, 'openai/gpt-oss') === 0) { $req['reasoning_effort'] = 'low'; $req['include_reasoning'] = false; }
+            [$code, $raw] = postJson('https://api.groq.com/openai/v1/chat/completions', $req, ['Authorization: Bearer ' . $keys['groq']]);
+            if ($code === 200) {
+                $text = trim(json_decode($raw, true)['choices'][0]['message']['content'] ?? '');
+                if ($text !== '') { respond(true, $text); }
+            }
+        }
     }
-    $contents[] = ['role' => 'user', 'parts' => [['text' => $message]]];
-    $payload = json_encode([
-        'systemInstruction' => ['parts' => [['text' => $system]]],
-        'contents' => $contents,
-        'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 500],
-    ]);
 
-    foreach (['gemini-3.5-flash-lite', 'gemini-3.5-flash'] as $model) {
-        $ch = curl_init("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent?key=" . urlencode($apiKey));
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => $payload,
-            CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-            CURLOPT_TIMEOUT => 12,
-            CURLOPT_CONNECTTIMEOUT => 4,
-        ]);
-        $raw = curl_exec($ch);
-        $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
-        if ($raw !== false && $code === 200) {
-            $parsed = json_decode($raw, true);
-            $text = trim($parsed['candidates'][0]['content']['parts'][0]['text'] ?? '');
-            if ($text !== '') { respond(true, $text); }
+    /* 2b. Gemini, kept as a backup */
+    if ($keys['gemini']) {
+        $contents = [];
+        foreach ($history as $m) {
+            $contents[] = ['role' => $m['role'] === 'assistant' ? 'model' : 'user', 'parts' => [['text' => $m['content']]]];
+        }
+        $contents[] = ['role' => 'user', 'parts' => [['text' => $message]]];
+        $req = [
+            'systemInstruction' => ['parts' => [['text' => $system]]],
+            'contents' => $contents,
+            'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 500],
+        ];
+        foreach (['gemini-3.5-flash-lite', 'gemini-3.5-flash'] as $model) {
+            [$code, $raw] = postJson("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", $req, ['x-goog-api-key: ' . $keys['gemini']]);
+            if ($code === 200) {
+                $text = trim(json_decode($raw, true)['candidates'][0]['content']['parts'][0]['text'] ?? '');
+                if ($text !== '') { respond(true, $text); }
+            }
         }
     }
 }
@@ -124,12 +130,30 @@ function respond(bool $ok, string $text, int $status = 200): void {
     exit;
 }
 
-function loadApiKey(): string {
+/** Keys live in secrets.php outside the web root (never in git): define('GROQ_API_KEY', '...'); define('GEMINI_API_KEY', '...'); */
+function loadApiKeys(): array {
     foreach ([dirname($_SERVER['DOCUMENT_ROOT'] ?? '') . '/secrets.php', '/home/winequipments/secrets.php', __DIR__ . '/secrets.php'] as $p) {
         if ($p && is_file($p)) { require_once $p; break; }
     }
-    if (defined('GEMINI_API_KEY') && GEMINI_API_KEY) { return GEMINI_API_KEY; }
-    return (string)(getenv('GEMINI_API_KEY') ?: '');
+    $get = fn(string $n): string => (defined($n) && constant($n)) ? (string)constant($n) : (string)(getenv($n) ?: '');
+    return ['groq' => $get('GROQ_API_KEY'), 'gemini' => $get('GEMINI_API_KEY')];
+}
+
+/** POST JSON; returns [http status, body]. */
+function postJson(string $url, array $body, array $headers): array {
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_POSTFIELDS => json_encode($body),
+        CURLOPT_HTTPHEADER => array_merge(['Content-Type: application/json'], $headers),
+        CURLOPT_TIMEOUT => 12,
+        CURLOPT_CONNECTTIMEOUT => 4,
+    ]);
+    $raw = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+    return [$code, $raw === false ? '' : $raw];
 }
 
 function quickAnswer(string $q): ?string {
