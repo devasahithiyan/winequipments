@@ -68,3 +68,57 @@
 @media(max-width:600px) {
   .selection-comparison td::before {content:attr(data-model);display:block;color:var(--muted);font-size:.75rem;margin-bottom:.2rem}
 }
+
+/* enquiry selection sheet (assets/js/sheet.mjs): success screen and /your-selection.html */
+.form-success__sheet { margin: var(--s-4) 0; }
+.form-success__sheet > h4 { margin-bottom: var(--s-2); }
+.sheet-page { max-width: 1040px; }
+.sheet-actions { margin: var(--s-4) 0 var(--s-6); }
+.sheet { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-2); padding: clamp(16px, 3vw, 32px); color: var(--ink); }
+.sheet h4 { margin: var(--s-5) 0 var(--s-2); }
+.sheet-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-bottom: 3px solid var(--brand); padding-bottom: 12px; margin-bottom: 16px; font-size: 0.8125rem; color: var(--muted); line-height: 1.45; }
+.sheet-head strong { display: block; font-size: 1.25rem; color: var(--brand-ink); }
+.sheet-rec { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px 28px; }
+.sheet-k { font-size: 0.8125rem; color: var(--muted); margin: 0; }
+.sheet-model { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1; color: var(--brand-ink); margin: 4px 0 8px; }
+.sheet-why { border-left: 4px solid var(--save); padding: 4px 12px; color: var(--ink-2); }
+.sheet-bar { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 4em; gap: 10px; align-items: center; font-size: 0.875rem; margin: 6px 0; }
+.sheet-bar i { display: block; height: 12px; border-radius: 3px; background: var(--rule-strong); }
+.sheet-bar i.is-ok { background: var(--save); }
+.sheet-bar i.is-no { background: var(--error); }
+.sheet-bar b { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-small { font-size: 0.8125rem; color: var(--muted); }
+.sheet-cond { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 16px; background: var(--brand-tint); border-radius: var(--r-2); padding: 12px 14px; margin: 16px 0 0; }
+.sheet-cond dt { font-size: 0.8125rem; color: var(--muted); }
+.sheet-cond dd { margin: 0; font-weight: 600; }
+.sheet-cond em { display: block; font-style: normal; font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
+.sheet-dia { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r-2); background: var(--surface); }
+.sheet-dia text { font-family: inherit; fill: var(--ink); font-size: 12px; }
+.sheet-dia .sd-m { fill: var(--muted); font-size: 11px; }
+.sheet-dia .sd-b { font-weight: 700; font-size: 13px; }
+.sheet-dia .sd-b-ink { fill: var(--brand-ink); }
+.sheet-dia .sd-w { fill: #fff; font-size: 10px; font-weight: 700; }
+.sheet-dia .sd-eq { fill: var(--brand-tint); stroke: var(--brand); stroke-width: 2; }
+.sheet-dia .sd-brand, .sheet-dia .sd-fill { fill: var(--brand); }
+.sheet-dia .sd-line { fill: none; stroke: var(--brand); stroke-width: 1.6; }
+.sheet-dia .sd-fins { stroke: var(--muted); stroke-width: 1.5; }
+.sheet-dia .sd-pipe { fill: none; stroke: var(--brand); stroke-width: 5; }
+.sheet-dia .sd-wet { fill: none; stroke: var(--rule-strong); stroke-width: 5; }
+.sheet-dia .sd-drain { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 3; }
+.sheet-dia-wrap { overflow-x: auto; }
+@media (max-width: 700px) { .sheet-dia { min-width: 720px; } }
+.sheet-table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.sheet-table th, .sheet-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.sheet-table th { font-size: 0.8125rem; color: var(--muted); font-weight: 600; }
+@media (max-width: 600px) {
+  .sheet-table thead { display: none; }
+  .sheet-table tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .sheet-table td { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 8px; border: 0; padding: 2px 0; }
+  .sheet-table td::before { content: attr(data-l); color: var(--muted); font-size: 0.8125rem; }
+}
+@media print {
+  .sheet-page > h1, .sheet-page > .lede, .sheet-actions { display: none !important; }
+  .sheet { border: 0; padding: 0; }
+  .sheet-dia { max-width: 100%; }
+  .sheet-bar i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

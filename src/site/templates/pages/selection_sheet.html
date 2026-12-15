@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Your selection sheet | Win Equipments{% endblock %}
+{% block description %}Your preliminary air system selection from Win Equipments: recommended dryer, filters and drain valves with a layout diagram, sized from your enquiry.{% endblock %}
+{% block robots %}<meta name="robots" content="noindex">{% endblock %}
+{% block body_class %}{% endblock %}
+{% block action_bar %}{% endblock %}
+{% block main %}
+<section class="section">
+  <div class="container sheet-page">
+    <h1>Your selection sheet</h1>
+    <p class="lede">A preliminary selection from the details you sent. An engineer from our Arasur works confirms it before we quote.</p>
+    <div class="btn-row sheet-actions"><button class="btn btn--primary" type="button" data-sheet-print>Save as PDF or print</button><a class="btn btn--secondary" href="{{ whatsapp('Hello Win Equipments, I have a question about my selection sheet.') }}" data-track="whatsapp_click"><svg aria-hidden="true"><use href="#i-wa"/></svg>Ask on WhatsApp</a></div>
+    <div data-sheet-out><p>Loading your selection…</p></div>
+  </div>
+</section>
+<script type="module">
+const {fromQuery, render} = await import('/js/sheet.mjs?v={{ js_ver }}');
+const out = document.querySelector('[data-sheet-out]');
+const val = fromQuery(location.search);
+const ref = new URLSearchParams(location.search).get('ref') || '';
+let html = '';
+if (val) { try { const D = await (await fetch('/js/sheet-data.json?v={{ js_ver }}')).json(); html = render(val, D, ref); } catch {} }
+out.innerHTML = html || '<p>We could not build a sheet from this link. Call +91 95972 28969 or WhatsApp us and an engineer will size it for you.</p>';
+document.querySelector('[data-sheet-print]').addEventListener('click', () => window.print());
+</script>
+{% endblock %}
