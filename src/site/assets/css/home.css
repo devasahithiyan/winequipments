@@ -46,7 +46,8 @@
 
 /* impact: a green rating plate, ruled, read left to right */
 .x-impact { background: var(--x-green); color: #fff; padding: 1.75rem 0; }
-.x-impact__grid { margin: 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.x-impact__grid { margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1.1fr)) minmax(0, .8fr) minmax(0, 1fr); }
+.x-impact dd { white-space: nowrap; }
 .x-impact__grid div { padding: .25rem 1.25rem; border-left: 1px solid rgba(255, 255, 255, .35); }
 .x-impact__grid div:first-child { border-left: 0; padding-left: 0; }
 .x-impact dd { margin: .2rem 0 0; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.5rem); line-height: 1; font-weight: 850; font-stretch: 75%; font-variant-numeric: tabular-nums; }
@@ -118,10 +119,14 @@
 
 
 /* clients */
-.x-clients { background: #fff; padding: 2.75rem 0; }
-.x-clients__in { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-.x-clients h2 { font-size: 1.5rem !important; font-stretch: 75% !important; color: #0c120f !important; }
-.x-clients ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 28px 40px; }
+.x-clients { padding: clamp(3rem, 2rem + 3vw, 4.5rem) 0; border-bottom: 1px solid var(--x-line); }
+.x-clients__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2rem; flex-wrap: wrap; margin-bottom: 1.8rem; }
+.x-clients h2 { font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3.2rem) !important; }
+.x-clients__head p { margin: 0 0 .4rem; color: var(--x-soft); max-width: 40ch; }
+.x-clients__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .x-clients__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .x-clients__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .x-clients__grid li { height: 70px; } }
+.x-clients__grid li { display: grid; place-items: center; height: 84px; padding: 0 18px; background: #fff; border-radius: 4px; }
 .x-clients picture { display: block; }
 .x-clients img { display: block; height: var(--h, 40px); width: auto; }
 
@@ -198,12 +203,12 @@
   .hx--scrub .hx__poster img { height: 100%; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto; }
   .hx--scrub .hx__stage .c3__canvas { bottom: 7rem; height: calc(100% - 7rem); }
   .hx--scrub .hx__cap { position: absolute; left: 0; right: 0; bottom: 0; height: 6.5rem; margin: 0; }
-  .hx--scrub .hx__steps li { position: absolute; inset: 0 0 auto; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; max-width: 52ch; }
-  .hx--scrub .hx__steps li.is-on { opacity: 1; transform: none; }
+  .hx--scrub .hx__steps li { position: absolute; inset: 0 0 auto; opacity: 0; transform: translateY(8px); transition: opacity .18s ease, transform .18s ease; max-width: 52ch; }
+  .hx--scrub .hx__steps li.is-on { opacity: 1; transform: none; transition: opacity .3s ease .2s, transform .3s ease .2s; }
   .hx--scrub .hx__steps strong { display: block; font-size: 1.5rem; font-stretch: 75%; font-weight: 850; text-transform: uppercase; letter-spacing: -.01em; margin-bottom: .2rem; color: #fff; }
   .hx--scrub .hx__meter { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--x-line); }
   .hx--scrub .hx__meter span { display: block; height: 100%; background: var(--x-go); transform-origin: left; transform: scaleX(0); }
-  .hx--scrub .hx__cue { display: block; position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; margin: 0; font-size: .875rem; color: var(--x-dim); }
+  .hx--scrub .hx__cue { display: block; position: static; text-align: center; margin: 1.2rem 0 0; font-size: .875rem; color: var(--x-dim); }
 }
 
 /* ===== hot in, cold out ===== */
@@ -740,4 +745,10 @@
 @media print {
   .page-home main, .page-home main * { background: #fff !important; color: #000 !important; border-color: #bbb !important; box-shadow: none !important; text-shadow: none !important; }
   .page-home main a { color: #000 !important; }
+}
+
+/* client logos deal in, one after another, once */
+@media (prefers-reduced-motion: no-preference) {
+  .motion .x-clients__grid li { opacity: 0; transform: translateY(10px); }
+  .motion .x-clients__grid.is-in li { animation: au-rise .5s cubic-bezier(.2, .7, .2, 1) calc(var(--i) * 45ms) both; }
 }

@@ -100,13 +100,13 @@
   <p class="container x-ru__foot">Catalogue rating conditions. 92% is calculated for 7 bar g. 55 °C is the limit with L-type fills. A cooling tower's outlet depends on your site's wet bulb (WB) temperature, so its cold end is drawn open.</p>
 </section>
 
-<section class="x-impact" aria-label="Win Equipments in numbers">
+<section class="x-impact" aria-label="What we build, by range">
   <dl class="container x-impact__grid">
-    <div><dt>Installations</dt><dd>{{ site.installations }}</dd></div>
-    <div><dt>Building since {{ site.founded }}</dt><dd>{{ years }} yrs</dd></div>
+    {% for slug, label in [('refrigerated-air-dryers', 'Air dryers'), ('industrial-process-chillers', 'Process chillers'), ('round-cooling-towers', 'Cooling towers')] %}
+    <div><dt><a href="{{ product_url(slug) }}">{{ label }}</a></dt><dd>{{ products[slug].range }}</dd></div>
+    {% endfor %}
     <div><dt>Product lines</dt><dd>{{ product_count }}</dd></div>
     <div><dt><a href="{{ rating.url }}" rel="noopener" target="_blank">{{ rating.count }} IndiaMART reviews</a></dt><dd>{{ rating.value }} / 5</dd></div>
-    <div class="x-impact__iso"><dt><a href="/certifications.html">Quality system</a></dt><dd>{{ site.certification }}</dd></div>
   </dl>
 </section>
 
@@ -150,10 +150,13 @@
 </section>
 
 <section class="x-clients" aria-labelledby="clients-title">
-  <div class="container x-clients__in">
-    <h2 id="clients-title">Plants we supply</h2>
-    <ul>
-      {% for c in site.clients %}{% set lg = logo_clean(c.file) %}<li style="--h: {{ lg[1] }}px">{{ picture(lg[0], c.name, sizes='140px') }}</li>{% endfor %}
+  <div class="container">
+    <div class="x-clients__head">
+      <h2 id="clients-title">Plants we supply</h2>
+      <p>Some of the plants running equipment built at our Arasur works.</p>
+    </div>
+    <ul class="x-clients__grid" data-reveal>
+      {% for c in site.clients %}{% set lg = logo_clean(c.file) %}<li style="--h: {{ lg[1] }}px; --i: {{ loop.index0 }}">{{ picture(lg[0], c.name, sizes='140px') }}</li>{% endfor %}
     </ul>
   </div>
 </section>
