@@ -273,7 +273,7 @@
         if (sheet && sheetSlot) {
           sheetSlot.innerHTML = '<h4>Your preliminary selection</h4>' + sheet.mod.render(sheet.v, sheet.D, ref) +
             '<div class="btn-row"><a class="btn btn--secondary" target="_blank" rel="noopener" href="/your-selection.html?' + sheet.q + (ref ? '&ref=' + encodeURIComponent(ref) : '') + '" data-track="sheet_open">Open or save as PDF</a></div>' +
-            (data.sheet_emailed ? '<p class="sheet-small">We have also emailed you a link to this sheet.</p>' : '');
+            (data.sheet_emailed ? '<p class="sheet-small">We have also emailed this selection to you.</p>' : '');
           sheetSlot.hidden = false;
           track('sheet_shown', { model: (sheet.mod.size(sheet.v, sheet.D) || {}).dryer?.model || '' });
         }
