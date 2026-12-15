@@ -240,8 +240,24 @@
       const submitLabel = btn.textContent;
       btn.setAttribute('aria-busy', 'true'); btn.disabled = true; btn.textContent = 'Sending…';
       status.className = 'form-status';
+      /* preliminary selection sheet for air-line enquiries (catalogue rules, assets/js/sheet.mjs) */
+      const sheetSlot = success && $('[data-sheet]', success);
+      let sheet = null;
+      if (sheetSlot) {
+        try {
+          const mod = await import('/js/sheet.mjs' + (document.querySelector('script[src*="/js/site.js"]')?.src.match(/\?v=\w+/) || [''])[0]);
+          const text = ['operating_parameters', 'operating_pressure', 'selection_details'].map((n) => (form.elements[n] && !form.elements[n].disabled ? form.elements[n].value : '')).join('. ');
+          const v = mod.wantsSheet((form.elements.equipment_type || {}).value || '', text);
+          if (v) {
+            const D = await (await fetch('/js/sheet-data.json')).json();
+            if (mod.size(v, D)) sheet = { mod, v, D, q: mod.query(v) };
+          }
+        } catch (err) { sheet = null; }
+      }
+      const body = new FormData(form);
+      if (sheet) body.set('selection_sheet', sheet.q);
       try {
-        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
+        const r = await fetch(form.action, { method: 'POST', body, headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' } });
         const data = await r.json().catch(() => ({}));
         if (!r.ok || data.success === false) throw new Error(data.message || 'send failed');
         const ref = data.ref_id || data.ref || data.reference || data.refId || '';
@@ -253,6 +269,13 @@
           /* plain strings, not nested template literals: the minifier drops their leading spaces */
           const msg = 'Hello Win Equipments, I just sent ' + (isDocumentRequest ? 'a document request' : 'an enquiry') + ' from the website' + (ref ? ' (reference ' + ref + ')' : '') + (product && !/^Not sure/.test(product) ? ' for ' + product : '') + '. Sharing photos and details here.';
           follow.href = `https://wa.me/919597228969?text=${encodeURIComponent(msg)}`;
+        }
+        if (sheet && sheetSlot) {
+          sheetSlot.innerHTML = '<h4>Your preliminary selection</h4>' + sheet.mod.render(sheet.v, sheet.D, ref) +
+            '<div class="btn-row"><a class="btn btn--secondary" target="_blank" rel="noopener" href="/your-selection.html?' + sheet.q + (ref ? '&ref=' + encodeURIComponent(ref) : '') + '" data-track="sheet_open">Open or save as PDF</a></div>' +
+            (data.sheet_emailed ? '<p class="sheet-small">We have also emailed you a link to this sheet.</p>' : '');
+          sheetSlot.hidden = false;
+          track('sheet_shown', { model: (sheet.mod.size(sheet.v, sheet.D) || {}).dryer?.model || '' });
         }
         form.classList.add('is-sent');
         if (success) success.focus();

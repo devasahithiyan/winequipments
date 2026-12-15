@@ -664,6 +664,16 @@ def tool_data(tid):
         "round_url": product_url("round-cooling-towers"), "square_url": product_url("square-cooling-towers")}
 
 
+def sheet_data():
+    """Catalogue rows the enquiry selection sheet needs (assets/js/sheet.mjs)."""
+    wrd = products["refrigerated-air-dryers"]
+    return {"wrd": [{k: r[k] for k in ("model", "cfm", "kw", "supply", "dims", "conn")} for r in wrd["spec"]["rows"]],
+            "factors": [t["points"] for t in wrd["selection"]["tables"]],
+            "wmf": [{k: r[k] for k in ("model", "cfm", "conn")} for r in products["compressed-air-filters"]["spec"]["rows"]],
+            "wdv": [{k: r[k] for k in ("model", "type", "capacity", "cfm_max")} for r in products["automatic-drain-valves"]["spec"]["rows"]
+                    if r.get("cfm_max") and r["pressure"] == 16 and r["type"] == "Electronic timer"]}
+
+
 def selection_products():
     result = {}
     for slug, product in products.items():
@@ -1105,6 +1115,7 @@ def main():
     env.globals["js_ver"] = hashlib.md5(b"".join((SRC / "assets" / "js" / f).read_bytes() for f in sorted(os.listdir(SRC / "assets" / "js")) if (SRC / "assets" / "js" / f).is_file())).hexdigest()[:8]
 
     build_chat_knowledge()
+    (OUT / "js" / "sheet-data.json").write_text(json.dumps(sheet_data(), ensure_ascii=False, separators=(",", ":")))
     render("pages/home.html", "/")
     for fam in families.values():
         render("pages/family.html", f"/products/{fam['slug']}.html", fam=fam)
@@ -1131,6 +1142,7 @@ def main():
     render("pages/certifications.html", "/certifications.html")
     render("pages/privacy.html", "/privacy-policy.html")
     render("pages/thanks.html", "/thank-you.html")
+    render("pages/selection_sheet.html", "/your-selection.html")
     render("pages/404.html", "/404.html")
 
     build_htaccess()
@@ -1142,7 +1154,7 @@ def main():
         m = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(), re.S)
         return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else u
     groups = {}
-    for u in [u for u in pages_written if u not in ("/404.html", "/thank-you.html")]:
+    for u in [u for u in pages_written if u not in ("/404.html", "/thank-you.html", "/your-selection.html")]:
         sec = u.strip("/").split("/")[0] if u.count("/") > 1 else "main"
         groups.setdefault(sec, []).append((u, page_title(u)))
     render("pages/sitemap.html", "/sitemap.html", groups=groups)
@@ -1155,7 +1167,7 @@ def main():
             return date.today().isoformat()
         d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *files], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         return d or date.today().isoformat()
-    urls = [u for u in pages_written if u not in ("/404.html", "/thank-you.html")]
+    urls = [u for u in pages_written if u not in ("/404.html", "/thank-you.html", "/your-selection.html")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for u in urls:
         f = OUT / (u.lstrip("/") + ("index.html" if u.endswith("/") else ""))

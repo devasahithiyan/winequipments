@@ -123,6 +123,7 @@
           <li>We call or WhatsApp you if we need any details.</li>
           <li>You receive a recommended model and quotation.</li>{% endif %}
         </ol>
+        {% if not is_document_request %}<div class="form-success__sheet" data-sheet hidden></div>{% endif %}
         <p class="form-success__fast">{{ 'Have a nameplate photo or installation layout? Share it on WhatsApp to help us identify your equipment.' if is_document_request else 'Want to speed it up? Send photos of your nameplate, site or drawings on WhatsApp.' }}</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="{{ whatsapp('Hello Win Equipments, I just sent an enquiry from the website.') }}" data-wa-follow data-track="whatsapp_followup"><svg aria-hidden="true"><use href="#i-wa"/></svg>Continue on WhatsApp</a>

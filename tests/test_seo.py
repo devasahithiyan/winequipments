@@ -9,7 +9,7 @@ import pytest
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 SITE = "https://winequipments.com"
-NOINDEX = {"404.html", "thank-you.html"}
+NOINDEX = {"404.html", "thank-you.html", "your-selection.html"}
 
 
 def pages():
