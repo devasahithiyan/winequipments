@@ -89,8 +89,8 @@ EOT;
         foreach ($history as $m) { $messages[] = ['role' => $m['role'], 'content' => $m['content']]; }
         $messages[] = ['role' => 'user', 'content' => $message];
         foreach (['openai/gpt-oss-120b', 'openai/gpt-oss-20b'] as $model) {
-            $req = ['model' => $model, 'messages' => $messages, 'temperature' => 0.2, 'max_completion_tokens' => 1200];
-            if (strpos($model, 'openai/gpt-oss') === 0) { $req['reasoning_effort'] = 'low'; $req['include_reasoning'] = false; }
+            $req = ['model' => $model, 'messages' => $messages, 'temperature' => 0.2, 'max_completion_tokens' => 2000];
+            if (strpos($model, 'openai/gpt-oss') === 0) { $req['reasoning_effort'] = 'medium'; $req['include_reasoning'] = false; }
             [$code, $raw] = postJson('https://api.groq.com/openai/v1/chat/completions', $req, ['Authorization: Bearer ' . $keys['groq']]);
             if ($code === 200) {
                 $choice = json_decode($raw, true)['choices'][0] ?? [];
