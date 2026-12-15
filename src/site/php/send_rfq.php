@@ -194,13 +194,10 @@ if ($fp) {
     fclose($fp);
 }
 
-/* ── preliminary selection sheet link (computed in the browser from catalogue rules) ── */
-// Only a strict numeric query is accepted, so the link and the customer email carry no free text.
-$sheetQuery = (string)($data['selection_sheet'] ?? '');
-$sheetUrl = '';
-if (preg_match('/^cfm=\d{1,5}(\.\d{1,2})?(&(bar|amb|inlet)=\d{1,3}(\.\d{1,2})?){0,3}$/', $sheetQuery)) {
-    $sheetUrl = SITE_URL . '/your-selection.html?' . $sheetQuery . '&ref=' . $refId;
-}
+/* ── preliminary air-line selection (sized on the server, see sheet_email.php) ── */
+require_once __DIR__ . '/sheet_email.php';
+$sheetVals = win_sheet_values((string)($data['selection_sheet'] ?? ''));
+$sheet = $sheetVals ? win_sheet_size($sheetVals) : null;
 
 /* ── compose email notification ───────────────────────────────────── */
 $cadRequested = !empty($data['cad_drawings_requested']) || !empty($data['req_cad_drawings']);
@@ -223,8 +220,8 @@ if ($cadRequested) {
 if (!empty($uploadedFileInfo)) {
     $body .= $uploadedFileInfo;
 }
-if ($sheetUrl) {
-    $body .= "Selection Sheet: shown to the customer" . ($email ? " and emailed to them" : "") . "\n  {$sheetUrl}\n";
+if ($sheet) {
+    $body .= "Selection Sheet: " . win_sheet_summary($sheet) . "\n  (shown to the customer" . ($email ? " and emailed to them" : "") . ")\n";
 }
 $body .= "\n";
 $body .= "── Customer Contact Details ──\n";
@@ -267,36 +264,23 @@ if (!$sent) {
 // Fixed template, sent only when a valid sheet exists and the customer gave an email address.
 // At most 3 customer emails per IP address per hour, so the form cannot be used to send mail to others.
 $sheetEmailed = false;
-if ($sheetUrl && $email) {
+if ($sheet && $email) {
     $rateFile = sys_get_temp_dir() . '/win_sheet_' . md5($_SERVER['REMOTE_ADDR'] ?? 'unknown');
     $recent = array_filter(array_map('intval', @file($rateFile, FILE_IGNORE_NEW_LINES) ?: []), fn($t) => $t > time() - 3600);
     if (count($recent) < 3) {
         $recent[] = time();
         @file_put_contents($rateFile, implode("\n", $recent));
-        $firstName = mb_substr(preg_replace('/[^\p{L} .\'-]/u', '', html_entity_decode($name, ENT_QUOTES, 'UTF-8')), 0, 40);
-        $safeName = htmlspecialchars($firstName, ENT_QUOTES, 'UTF-8');
-        $safeUrl = htmlspecialchars($sheetUrl, ENT_QUOTES, 'UTF-8');
-        $cSubject = "Your preliminary selection from Win Equipments [{$refId}]";
-        $cHtml = '<!DOCTYPE html><html><body style="margin:0;background:#f6f6f1;font-family:Arial,Helvetica,sans-serif;color:#151a16">'
-            . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">'
-            . '<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border:1px solid #d9dbd2;border-radius:8px">'
-            . '<tr><td style="padding:24px 28px;border-bottom:3px solid #00800f"><strong style="font-size:20px;color:#00650b">Win Equipments</strong><br><span style="font-size:13px;color:#59625b">Arasur, Coimbatore · ISO 9001:2015</span></td></tr>'
-            . '<tr><td style="padding:24px 28px;font-size:16px;line-height:1.55">'
-            . '<p style="margin:0 0 12px">Hello ' . ($safeName ?: 'there') . ',</p>'
-            . '<p style="margin:0 0 12px">Thank you for your enquiry (reference <strong>' . $refId . '</strong>). From the details you sent, we have prepared a preliminary selection: the recommended dryer, filters and drain valves, with a layout diagram of your air line.</p>'
-            . '<p style="margin:20px 0"><a href="' . $safeUrl . '" style="display:inline-block;background:#00800f;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:6px">Open your selection sheet</a></p>'
-            . '<p style="margin:0 0 12px">You can save it as a PDF from that page. An engineer from our Arasur works will contact you to confirm the figures and send a quotation.</p>'
-            . '<p style="margin:0;font-size:14px;color:#59625b">Call or WhatsApp +91 95972 28969 or +91 95972 28975, or reply to this email.</p>'
-            . '</td></tr></table></td></tr></table></body></html>';
-        $cText = "Hello " . ($firstName ?: 'there') . ",\n\nThank you for your enquiry (reference {$refId}). Your preliminary selection sheet with a layout diagram is here:\n{$sheetUrl}\n\nAn engineer from our Arasur works will contact you to confirm the figures and send a quotation.\n\nWin Equipments, Arasur, Coimbatore\n+91 95972 28969 / +91 95972 28975 | info@winequipments.com\n";
+        $plain = fn($t, $n) => mb_substr(trim(preg_replace('/[^\p{L}\p{N} .&,\'()-]/u', '', html_entity_decode($t, ENT_QUOTES, 'UTF-8'))), 0, $n);
+        [$cHtml, $cText] = win_sheet_email($sheet, $refId, $plain($name, 40), $plain($company, 60));
+        $cSubject = "Preliminary selection: {$sheet['dryer']['model']} refrigerated air dryer [{$refId}]";
         $boundary = 'win' . bin2hex(random_bytes(8));
         $cHeaders  = "From: Win Equipments <" . FROM_EMAIL . ">\r\n";
         $cHeaders .= "Reply-To: " . TO_EMAIL . "\r\n";
         $cHeaders .= "MIME-Version: 1.0\r\n";
         $cHeaders .= "Content-Type: multipart/alternative; boundary=\"{$boundary}\"\r\n";
-        $cBody  = "--{$boundary}\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n{$cText}\r\n";
-        $cBody .= "--{$boundary}\r\nContent-Type: text/html; charset=UTF-8\r\n\r\n{$cHtml}\r\n--{$boundary}--\r\n";
-        $sheetEmailed = @mail($email, $cSubject, $cBody, $cHeaders);
+        $cBody  = "--{$boundary}\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($cText)) . "\r\n";
+        $cBody .= "--{$boundary}\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($cHtml)) . "\r\n--{$boundary}--\r\n";
+        $sheetEmailed = @mail($email, '=?UTF-8?B?' . base64_encode($cSubject) . '?=', $cBody, $cHeaders);
         if (!$sheetEmailed) {
             error_log("[Win RFQ] customer sheet mail failed for ref:{$refId}");
         }
