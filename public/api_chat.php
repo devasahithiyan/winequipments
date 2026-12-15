@@ -86,12 +86,14 @@ EOT;
         foreach ($history as $m) { $messages[] = ['role' => $m['role'], 'content' => $m['content']]; }
         $messages[] = ['role' => 'user', 'content' => $message];
         foreach (['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'] as $model) {
-            $req = ['model' => $model, 'messages' => $messages, 'temperature' => 0.2, 'max_completion_tokens' => 900];
+            $req = ['model' => $model, 'messages' => $messages, 'temperature' => 0.2, 'max_completion_tokens' => 2000];
             if (strpos($model, 'openai/gpt-oss') === 0) { $req['reasoning_effort'] = 'low'; $req['include_reasoning'] = false; }
             [$code, $raw] = postJson('https://api.groq.com/openai/v1/chat/completions', $req, ['Authorization: Bearer ' . $keys['groq']]);
             if ($code === 200) {
-                $text = trim(json_decode($raw, true)['choices'][0]['message']['content'] ?? '');
-                if ($text !== '') { respond(true, $text); }
+                $choice = json_decode($raw, true)['choices'][0] ?? [];
+                $text = trim($choice['message']['content'] ?? '');
+                // a reply cut off by the token limit is not sent; try the next model instead
+                if ($text !== '' && ($choice['finish_reason'] ?? 'stop') !== 'length') { respond(true, $text); }
             }
         }
     }
