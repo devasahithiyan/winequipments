@@ -25,7 +25,25 @@
       <span class="brand__text">Air dryers, chillers &amp; cooling towers<br>Manufacturer, Coimbatore</span>
     </a>
     <nav class="nav-desktop" aria-label="Main">
-      <ul>{% for label, path, active in destinations %}<li><a class="nav-link" href="{{ path }}"{% if url == path %} aria-current="page"{% elif active %} aria-current="location"{% endif %}>{{ label }}</a></li>{% endfor %}</ul>
+      <ul>{% for label, path, active in destinations %}{% if path == '/products/' %}<li class="nm-host" data-nm>
+        <a class="nav-link" href="{{ path }}" aria-haspopup="true" aria-expanded="false" aria-controls="nm-panel"{% if url == path %} aria-current="page"{% elif active %} aria-current="location"{% endif %}>{{ label }}<svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+        <div class="nm" id="nm-panel">
+          <div class="container nm__grid">
+            {% for fam in families.values() %}
+            <div class="nm__col" style="--i:{{ loop.index0 }}">
+              <a class="nm__head" href="/products/{{ fam.slug }}.html">{{ fam.name }}<span>{{ fam.products | length }}</span></a>
+              <ul>{% for prod in fam.products %}<li><a href="{{ product_url(prod.slug) }}"{% if url == product_url(prod.slug) %} aria-current="page"{% endif %}><span class="nm__thumb">{{ picture(studio(prod.image), '', sizes='40px', max_w=80) }}</span><span class="nm__t"><strong>{{ prod.name }}</strong><em>{{ prod.range }}</em></span></a></li>{% endfor %}</ul>
+            </div>
+            {% endfor %}
+            <div class="nm__aside" style="--i:3">
+              <a class="nm__all" href="/products/">All {{ products | length }} product lines</a>
+              <p>Not sure what fits? Send your CFM, TR or water flow and our engineers will size it.</p>
+              <a class="nm__q" href="{{ quote_href }}" data-quote-link>{{ quote_label }}</a>
+              <a class="nm__tools" href="/engineering-tools/">Sizing tools</a>
+            </div>
+          </div>
+        </div>
+      </li>{% else %}<li><a class="nav-link" href="{{ path }}"{% if url == path %} aria-current="page"{% elif active %} aria-current="location"{% endif %}>{{ label }}</a></li>{% endif %}{% endfor %}</ul>
     </nav>
     <div class="header-actions">
       <a class="btn btn--ghost btn--icon header-call" href="tel:{{ site.phones[0].tel }}" data-track="call_click" aria-label="Call {{ site.phones[0].display }}"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="btn__label">{{ site.phones[0].display }}</span></a>

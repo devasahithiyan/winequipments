@@ -677,3 +677,17 @@ if ('serviceWorker' in navigator) {
   shelf.addEventListener('wheel', () => { resume = performance.now() + 2000; }, { passive: true });
   new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (seen) run(); }).observe(shelf);
 })();
+
+/* Products dropdown: opens on hover and keyboard focus (CSS); Escape closes it, and so does a click outside */
+(() => {
+  const host = document.querySelector('[data-nm]');
+  if (!host) return;
+  const link = host.querySelector('.nav-link');
+  const sync = () => link.setAttribute('aria-expanded', String(host.matches(':hover, :focus-within') && !host.classList.contains('is-shut')));
+  host.addEventListener('mouseenter', () => { host.classList.remove('is-shut'); sync(); });
+  host.addEventListener('mouseleave', () => { host.classList.remove('is-shut'); setTimeout(sync, 250); });
+  host.addEventListener('focusin', (e) => { if (e.target !== link || !host.classList.contains('is-shut')) host.classList.remove('is-shut'); sync(); });
+  host.addEventListener('focusout', () => setTimeout(sync, 0));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && host.matches(':hover, :focus-within')) { host.classList.add('is-shut'); if (host.contains(document.activeElement)) link.focus(); sync(); } });
+  host.querySelector('.nm').addEventListener('click', (e) => { if (e.target.closest('a')) host.classList.add('is-shut'); });
+})();
