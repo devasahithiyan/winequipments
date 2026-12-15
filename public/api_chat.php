@@ -80,18 +80,23 @@ PRODUCT DATA:
 EOT;
     if ($pageTitle !== '') { $system .= "\n\nThe visitor is currently viewing the page: {$pageTitle}"; }
 
-    /* 2a. Groq (OpenAI-compatible chat completions) */
+    /* 2a. Groq (OpenAI-compatible chat completions). The free tier allows 8,000 tokens a minute,
+       so Groq gets only the catalogue sections that match the question, not the whole catalogue. */
     if ($keys['groq']) {
-        $messages = [['role' => 'system', 'content' => $system]];
+        $query = $message . ' ' . $pageTitle . ' ' . implode(' ', array_column(array_slice($history, -2), 'content'));
+        $groqSystem = str_replace($knowledge, relevantKnowledge($knowledge, $query, 12000), $system);
+        $messages = [['role' => 'system', 'content' => $groqSystem]];
         foreach ($history as $m) { $messages[] = ['role' => $m['role'], 'content' => $m['content']]; }
         $messages[] = ['role' => 'user', 'content' => $message];
-        foreach (['openai/gpt-oss-120b', 'llama-3.3-70b-versatile'] as $model) {
-            $req = ['model' => $model, 'messages' => $messages, 'temperature' => 0.2, 'max_completion_tokens' => 900];
+        foreach (['openai/gpt-oss-120b', 'openai/gpt-oss-20b'] as $model) {
+            $req = ['model' => $model, 'messages' => $messages, 'temperature' => 0.2, 'max_completion_tokens' => 1200];
             if (strpos($model, 'openai/gpt-oss') === 0) { $req['reasoning_effort'] = 'low'; $req['include_reasoning'] = false; }
             [$code, $raw] = postJson('https://api.groq.com/openai/v1/chat/completions', $req, ['Authorization: Bearer ' . $keys['groq']]);
             if ($code === 200) {
-                $text = trim(json_decode($raw, true)['choices'][0]['message']['content'] ?? '');
-                if ($text !== '') { respond(true, $text); }
+                $choice = json_decode($raw, true)['choices'][0] ?? [];
+                $text = trim($choice['message']['content'] ?? '');
+                // a reply cut off by the token limit is not sent; try the next model instead
+                if ($text !== '' && ($choice['finish_reason'] ?? 'stop') !== 'length') { header('X-Win-Model: ' . $model); respond(true, $text); }
             }
         }
     }
@@ -106,13 +111,14 @@ EOT;
         $req = [
             'systemInstruction' => ['parts' => [['text' => $system]]],
             'contents' => $contents,
-            'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 500],
+            'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 2000],
         ];
         foreach (['gemini-3.5-flash-lite', 'gemini-3.5-flash'] as $model) {
             [$code, $raw] = postJson("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", $req, ['x-goog-api-key: ' . $keys['gemini']]);
             if ($code === 200) {
-                $text = trim(json_decode($raw, true)['candidates'][0]['content']['parts'][0]['text'] ?? '');
-                if ($text !== '') { respond(true, $text); }
+                $cand = json_decode($raw, true)['candidates'][0] ?? [];
+                $text = trim(implode('', array_map(fn($p) => empty($p['thought']) ? ($p['text'] ?? '') : '', $cand['content']['parts'] ?? [])));
+                if ($text !== '' && ($cand['finishReason'] ?? 'STOP') === 'STOP') { header('X-Win-Model: ' . $model); respond(true, $text); }
             }
         }
     }
@@ -154,6 +160,39 @@ function postJson(string $url, array $body, array $headers): array {
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     return [$code, $raw === false ? '' : $raw];
+}
+
+/**
+ * Cut the catalogue down to what the question needs: the company block, a one-line index of every
+ * product, and the best-matching product sections, within $budget characters.
+ */
+function relevantKnowledge(string $kb, string $query, int $budget): string {
+    $parts = preg_split('/^(?=### )/m', $kb);
+    $head = array_shift($parts);
+    $index = [];
+    foreach ($parts as $sec) { $index[] = '- ' . trim(substr(strtok($sec, "\n"), 4)); }
+    $words = array_unique(array_filter(preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($query)), fn($w) => mb_strlen($w) >= 3 || preg_match('/\d/', $w)));
+    $stop = ['the', 'and', 'for', 'what', 'which', 'with', 'you', 'your', 'can', 'how', 'does', 'need', 'want', 'have', 'about', 'this', 'that', 'win', 'equipments'];
+    $words = array_diff($words, $stop);
+    $scored = [];
+    foreach ($parts as $i => $sec) {
+        $title = mb_strtolower(strtok($sec, "\n"));
+        $body = mb_strtolower($sec);
+        $score = 0;
+        foreach ($words as $w) {
+            if (mb_strpos($title, $w) !== false) { $score += 5; }
+            $score += min(3, substr_count($body, $w));
+        }
+        $scored[$i] = $score;
+    }
+    arsort($scored);
+    $out = trim(preg_replace('/^## .*$/m', '', $head)) . "\n\nALL PRODUCTS (name, range, page):\n" . implode("\n", $index) . "\n\nDETAILS OF THE MOST RELEVANT PRODUCTS:\n";
+    foreach ($scored as $i => $score) {
+        if ($score === 0 && mb_strlen($out) > 3000) { break; }
+        if (mb_strlen($out) + mb_strlen($parts[$i]) > $budget) { continue; }
+        $out .= trim($parts[$i]) . "\n\n";
+    }
+    return $out . "(Other products: details not loaded. Give the range and page link from the list above.)";
 }
 
 function quickAnswer(string $q): ?string {
