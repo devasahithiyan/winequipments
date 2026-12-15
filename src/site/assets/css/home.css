@@ -189,9 +189,9 @@
 
 @media (min-width: 1024px) {
   .hx__grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 3rem; }
-  /* scroll-scrubbed: the banner pins while the chiller opens and runs */
-  .hx--scrub .hx__scroll { height: 330vh; }
-  .hx--scrub .hx__pin { position: sticky; top: var(--header-h, 72px); height: calc(100vh - var(--header-h, 72px)); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  /* the banner no longer pins: the chiller runs its cycle by itself, and the page scrolls freely */
+  .hx--scrub .hx__scroll { height: auto; }
+  .hx--scrub .hx__pin { position: relative; min-height: min(calc(100vh - var(--header-h, 72px)), 820px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
   .hx--scrub .hx__stage { height: min(68vh, 640px); }
   .hx--scrub .hx__poster { position: absolute; inset: 0 0 7rem; display: flex; align-items: center; justify-content: center; }
   .hx--scrub .hx__poster picture { height: 100%; }

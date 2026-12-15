@@ -188,7 +188,8 @@
 
   /* ---------- large screens: the viewer pins while you scroll through the section, and the scroll opens the unit ---------- */
   const scrubMQ = matchMedia('(min-width: 1024px) and (min-height: 720px) and (hover: hover) and (prefers-reduced-motion: no-preference)');
-  const scrubbing = () => can3d && scrubMQ.matches && !location.search.includes('static') && !section.hasAttribute('data-c3-noscrub');
+  /* the pinned scroll-scrub made the page feel stuck, so it is off unless a page asks for it with data-c3-scrub */
+  const scrubbing = () => can3d && scrubMQ.matches && section.hasAttribute('data-c3-scrub') && !location.search.includes('static');
   let oriented = false;
   const scrollPosition = () => {
     const r = scroller.getBoundingClientRect(), top = parseFloat(getComputedStyle(grid).top) || 0;
@@ -276,9 +277,9 @@
   };
   window.addEventListener('pointerup', end);
   window.addEventListener('pointercancel', end);
-  /* wheel zooms only with ctrl/cmd held, or once the stage has focus, so page scrolling is never taken over */
+  /* wheel zooms only with ctrl/cmd held (pinch on a trackpad), so page scrolling is never taken over */
   stage.addEventListener('wheel', (e) => {
-    if (!view3d || state !== 'ready' || !(e.ctrlKey || e.metaKey || document.activeElement === stage)) return;
+    if (!view3d || state !== 'ready' || !(e.ctrlKey || e.metaKey)) return;
     e.preventDefault();
     setZoom(zoom * (1 + Math.max(-0.2, Math.min(0.2, e.deltaY * 0.0015))));
   }, { passive: false });
