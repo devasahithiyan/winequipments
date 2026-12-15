@@ -15,7 +15,8 @@
 {% block title %}Chiller & Cooling Tower Service and Repair | Win{% endblock %}
 {% block og_image %}{{ image_url('images/works/hero-shop-floor-control-panel.jpg') }}{% endblock %}
 {% block description %}Breakdown repair, servicing and spares for industrial chillers, cooling towers and air dryers, from our works in Arasur, Coimbatore. Book a visit.{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="/css/services.css?v={{ css_ver }}">{% endblock %}
+{% block body_class %}has-action-bar page-home page-svc{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
 {% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs), {
   "@type": "Service", "@id": site.url ~ "/services.html#service", "url": site.url ~ "/services.html",
   "name": "Chiller and cooling tower service and repair",
@@ -30,181 +31,147 @@
   ]}
 }, faq_ld(svc_faqs)]}) }}{% endblock %}
 {% block main %}
+{% set kinds = [
+  {"id": "chillers", "tag": "Process chillers", "img": "images/works/chiller-twin-circuit-open.jpg", "alt": "A twin-circuit process chiller with its panel open",
+   "h": "Chiller repair and service", "p": "Air-cooled and water-cooled process chillers, including our WCP chillers from 0.5 to 20 TR and special-duty units.", "link": product_url('industrial-process-chillers'), "link_t": "WCP process chillers",
+   "items": ["Breakdown diagnosis: trips, alarms, poor cooling", "Refrigerant pressure checks and gas charging", "Condenser cleaning, air-cooled and water-cooled", "Compressor, fan, pump and mechanical seal replacement", "Controller, contactor and overload checks", "Tank and water circuit cleaning"]},
+  {"id": "towers", "tag": "Cooling towers", "img": "images/works/pvc-fills-blue.jpg", "alt": "Blue PVC honeycomb cooling tower fills",
+   "h": "Cooling tower repair and service", "p": "Round and square FRP towers and coil cooling towers. Our WCT towers are rated for outlet water at wet bulb + 4 °C.", "link": product_url('round-cooling-towers'), "link_t": "WCT cooling towers",
+   "items": ["Fill replacement: PVC fills and PP rings", "Drift eliminator replacement", "Rotary sprinkler and spray nozzle repair", "Fan and motor repair or replacement", "Basin cleaning and FRP body repair", "Performance check against design outlet temperature"]},
+  {"id": "air", "tag": "Compressed air", "img": "images/works/drain-valve-low-discharge.jpg", "alt": "An automatic drain valve on a compressed air line",
+   "h": "Air dryer and compressed air service", "p": "Commissioning and after-sales service for the air dryers, filters and drains we supply.", "link": product_url('refrigerated-air-dryers'), "link_t": "Refrigerated air dryers",
+   "items": ["High dew point and water-in-line diagnosis", "Condenser deep clean and refrigerant checks", "Hot gas bypass valve check and adjustment", "Drain valve and strainer repair", "Filter elements, replaced at 0.7 bar differential", "Bypass valve setting after service"]}
+] %}
+{% set signs = [
+  ("Chiller", "c", "Trips on high pressure", "Usually a blocked or dirty condenser, or a failed condenser fan."),
+  ("Chiller", "c", "Water not reaching set temperature", "Condenser fouling, a refrigerant problem, or a heat load above the chiller's rating."),
+  ("Cooling tower", "t", "Outlet water too warm", "Scaled or broken fills, blocked nozzles or a slow fan: the tower no longer reaches its design outlet temperature."),
+  ("Cooling tower", "t", "Water channelling or drifting out", "Water running through in streams points to damaged fills; spray carried out with the air points to drift eliminators."),
+  ("Air dryer", "a", "Water downstream of the dryer", "A drain not discharging, an open bypass valve, or a dryer overloaded for the actual air flow."),
+  ("Air dryer", "a", "High dew point or frosting", "A dirty condenser, hot inlet air, or a hot gas bypass valve that needs adjustment.")
+] %}
+<div class="sv">
 {{ m.breadcrumb(crumbs) }}
-
-<section class="masthead sv-hero" aria-labelledby="sv-title">
-
-  <div class="container sv-hero__grid">
-    <div class="sv-hero__copy">
-
-      <h1 id="sv-title" data-split>Service and repair for chillers and cooling towers</h1>
-      <p class="sv-hero__lede" data-intro style="--d:2">Breakdowns, routine servicing, fill replacement and spares, from the team that designs and builds this equipment at our own works. Tell us what you see and we will tell you what it needs.</p>
-      <div class="btn-row" data-intro style="--d:3">
-        <a class="btn btn--primary btn--lg" href="#quote" data-quote-link>Request service</a>
-        <a class="btn btn--secondary btn--lg" href="{{ whatsapp('Hello Win Equipments, I need service or repair. Equipment, model and fault: ') }}" data-track="whatsapp_click"><svg aria-hidden="true"><use href="#i-wa"/></svg>Send a photo of the fault</a>
+<section class="sv-top" aria-labelledby="sv-title">
+  <div class="container sv-top__grid">
+    <div class="sv-top__copy">
+      <h1 id="sv-title">Service and repair</h1>
+      <p class="sv-top__sub">Process chillers, cooling towers and air dryers</p>
+      <p class="sv-top__lede">Breakdowns, routine servicing, fill replacement and spares, from the team that designs and builds this equipment at our own works. Tell us what you see and we will tell you what it needs.</p>
+      <div class="x-btns">
+        <a class="x-btn x-btn--go" href="#quote" data-quote-link>Request service</a>
+        <a class="x-btn x-btn--line" href="{{ whatsapp('Hello Win Equipments, I need service or repair. Equipment, model and fault: ') }}" data-track="whatsapp_click">Send a photo of the fault</a>
       </div>
-      <ul class="sv-hero__chips" data-intro style="--d:4">
-        <li><a href="#chillers">Process chillers</a></li>
-        <li><a href="#towers">Cooling towers</a></li>
-        <li><a href="#air">Air dryers</a></li>
-        <li><a href="#spares">Spares</a></li>
-      </ul>
     </div>
-    <div class="sv-hero__media" data-intro style="--d:1">
-      <div class="sv-hero__photo">{{ picture('images/works/hero-shop-floor-control-panel.jpg', 'A Win Equipments technician working on a chiller control panel', sizes='(min-width: 960px) 46vw, 100vw', eager=True, max_w=1280) }}</div>
-      <div class="sv-hero__card">
-        <p class="sv-hero__card-title"><svg aria-hidden="true"><use href="#i-wrench"/></svg>To book a visit, send us</p>
-        <ol>
-          <li>Equipment type, make and model</li>
-          <li>A photo of the nameplate</li>
-          <li>What you see: alarm, trip, temperature or leak</li>
-          <li>Your site location</li>
-        </ol>
-      </div>
+    <figure class="sv-top__photo">
+      {{ picture('images/works/hero-shop-floor-control-panel.jpg', 'A Win Equipments technician working on a chiller control panel', sizes='(min-width: 960px) 55vw, 92vw', eager=True, max_w=1400) }}
+      <figcaption>Wiring a chiller control panel at our Arasur works</figcaption>
+    </figure>
+  </div>
+  <div class="container">
+    <div class="sv-book">
+      <p class="sv-book__h">To book a visit, send us</p>
+      <ol>
+        <li style="--i:0"><span>01</span>Equipment type, make and model</li>
+        <li style="--i:1"><span>02</span>A photo of the nameplate</li>
+        <li style="--i:2"><span>03</span>What you see: alarm, trip, temperature or leak</li>
+        <li style="--i:3"><span>04</span>Your site location</li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section class="sv-section" aria-labelledby="what-title">
+<section class="sv-kinds" aria-labelledby="what-title">
   <div class="container">
-    <div class="sv-head" data-reveal>
-
-      <h2 id="what-title">One team for the equipment that keeps your plant cool and dry</h2>
-    </div>
-    <div class="sv-cards">
-      <article class="sv-card" id="chillers" data-reveal>
-        <div class="sv-card__img">{{ picture('images/works/chiller-twin-circuit-open.jpg', 'A twin-circuit process chiller with its panel open', sizes='(min-width: 960px) 30vw, 100vw', max_w=760) }}<span class="sv-card__tag">Process chillers</span></div>
-        <div class="sv-card__body">
-          <h3>Chiller repair and service</h3>
-          <p>Air-cooled and water-cooled process chillers, including <a href="{{ product_url('industrial-process-chillers') }}">WCP chillers from 0.5 to 20 TR</a> and special-duty units.</p>
-          <ul class="sv-list">
-            <li>Breakdown diagnosis: trips, alarms, poor cooling</li>
-            <li>Refrigerant pressure checks and gas charging</li>
-            <li>Condenser cleaning, air-cooled and water-cooled</li>
-            <li>Compressor, fan, pump and mechanical seal replacement</li>
-            <li>Controller, contactor and overload checks</li>
-            <li>Tank and water circuit cleaning</li>
-          </ul>
-        </div>
-      </article>
-      <article class="sv-card" id="towers" data-reveal style="--d:1">
-        <div class="sv-card__img">{{ picture('images/works/pvc-fills-blue.jpg', 'Blue PVC honeycomb cooling tower fills', sizes='(min-width: 960px) 30vw, 100vw', max_w=760) }}<span class="sv-card__tag">Cooling towers</span></div>
-        <div class="sv-card__body">
-          <h3>Cooling tower repair and service</h3>
-          <p>Round and square FRP towers and coil cooling towers, rated for outlet water at wet bulb + 4 °C on our <a href="{{ product_url('round-cooling-towers') }}">WCT towers</a>.</p>
-          <ul class="sv-list">
-            <li><a href="{{ product_url('cooling-tower-fills') }}">Fill replacement</a>: PVC fills and PP rings</li>
-            <li>Drift eliminator replacement</li>
-            <li>Rotary sprinkler and spray nozzle repair</li>
-            <li>Fan and motor repair or replacement</li>
-            <li>Basin cleaning and FRP body repair</li>
-            <li>Performance check against design outlet temperature</li>
-          </ul>
-        </div>
-      </article>
-      <article class="sv-card" id="air" data-reveal style="--d:2">
-        <div class="sv-card__img">{{ picture('images/works/drain-valve-low-discharge.jpg', 'An automatic drain valve on a compressed air line', sizes='(min-width: 960px) 30vw, 100vw', max_w=760) }}<span class="sv-card__tag">Compressed air</span></div>
-        <div class="sv-card__body">
-          <h3>Air dryer and compressed air service</h3>
-          <p>Commissioning and after-sales service for the <a href="{{ product_url('refrigerated-air-dryers') }}">air dryers</a>, filters and drains we supply.</p>
-          <ul class="sv-list">
-            <li>High dew point and water-in-line diagnosis</li>
-            <li>Condenser deep clean and refrigerant checks</li>
-            <li>Hot gas bypass valve check and adjustment</li>
-            <li>Drain valve and strainer repair</li>
-            <li>Filter elements, replaced at 0.7 bar differential</li>
-            <li>Bypass valve setting after service</li>
-          </ul>
-        </div>
-      </article>
-    </div>
+    <div class="au-head"><h2 id="what-title">What we service</h2><p>One team for the equipment that keeps your plant cool and dry. <a href="#chillers">Chillers</a> · <a href="#towers">Cooling towers</a> · <a href="#air">Air dryers</a> · <a href="#spares">Spares</a></p></div>
+    {% for k in kinds %}
+    <article class="sv-kind" id="{{ k.id }}" data-reveal>
+      <div class="sv-kind__img">{{ picture(k.img, k.alt, sizes='(min-width: 960px) 30vw, 92vw', max_w=760) }}</div>
+      <div class="sv-kind__head">
+        <span class="sv-kind__tag">{{ '%02d' % loop.index }} · {{ k.tag }}</span>
+        <h3>{{ k.h }}</h3>
+        <p>{{ k.p }}</p>
+        <a href="{{ k.link }}">{{ k.link_t }}</a>
+      </div>
+      <ul class="sv-kind__list">{% for it in k['items'] %}<li style="--i:{{ loop.index0 }}">{{ it }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
   </div>
 </section>
 
 <section class="sv-signs" aria-labelledby="signs-title">
   <div class="container">
-    <div class="sv-head sv-head--dark" data-reveal>
-
-      <h2 id="signs-title">Signs your equipment needs a service</h2>
-      <p>What operators usually notice first, and what it most often points to.</p>
-    </div>
-    <ul class="sv-signs__grid">
-      <li data-reveal><span class="sv-signs__k">Chiller</span><strong>Trips on high pressure</strong><p>Usually a blocked or dirty condenser, or a failed condenser fan.</p></li>
-      <li data-reveal style="--d:1"><span class="sv-signs__k">Chiller</span><strong>Water not reaching set temperature</strong><p>Condenser fouling, a refrigerant problem, or a heat load above the chiller's rating.</p></li>
-      <li data-reveal style="--d:2"><span class="sv-signs__k sv-signs__k--tower">Cooling tower</span><strong>Outlet water too warm</strong><p>Scaled or broken fills, blocked nozzles or a slow fan: the tower no longer reaches its design outlet temperature.</p></li>
-      <li data-reveal style="--d:3"><span class="sv-signs__k sv-signs__k--tower">Cooling tower</span><strong>Water channelling or drifting out</strong><p>Water running through in streams points to damaged fills; spray carried out with the air points to drift eliminators.</p></li>
-      <li data-reveal style="--d:4"><span class="sv-signs__k sv-signs__k--air">Air dryer</span><strong>Water downstream of the dryer</strong><p>A drain not discharging, an open bypass valve, or a dryer overloaded for the actual air flow.</p></li>
-      <li data-reveal style="--d:5"><span class="sv-signs__k sv-signs__k--air">Air dryer</span><strong>High dew point or frosting</strong><p>A dirty condenser, hot inlet air, or a hot gas bypass valve that needs adjustment.</p></li>
-    </ul>
+    <div class="au-head"><h2 id="signs-title">What you see, and what it usually means</h2><p>What operators notice first, and what it most often points to. Call us if it keeps happening.</p></div>
+    <table class="sv-dx" data-reveal>
+      <thead><tr><th scope="col">Equipment</th><th scope="col">What you see</th><th scope="col">What it usually means</th></tr></thead>
+      <tbody>
+        {% for eq, c, see, means in signs %}
+        <tr style="--i:{{ loop.index0 }}"><td><span class="sv-dx__k sv-dx__k--{{ c }}">{{ eq }}</span></td><th scope="row">{{ see }}</th><td>{{ means }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section class="sv-section" aria-labelledby="how-title">
+<section class="x-build" aria-labelledby="how-title">
   <div class="container">
-    <div class="sv-head" data-reveal>
-
-      <h2 id="how-title">From your first message to a running unit</h2>
-    </div>
-    <ol class="sv-steps">
-      <li data-reveal><span class="sv-steps__n">01</span><h3>Send the details</h3><p>Equipment, make and model, a nameplate photo, the fault and your site location, by WhatsApp, phone, email or the form.</p></li>
-      <li data-reveal style="--d:1"><span class="sv-steps__n">02</span><h3>We diagnose and quote</h3><p>Our engineers review the details, tell you what is likely wrong and quote for the visit and any parts.</p></li>
-      <li data-reveal style="--d:2"><span class="sv-steps__n">03</span><h3>Service visit</h3><p>Our technicians carry out the repair or service, with spares from our works in Arasur, Coimbatore.</p></li>
-      <li data-reveal style="--d:3"><span class="sv-steps__n">04</span><h3>Back to running</h3><p>We run the unit, check its readings and tell you what we found and replaced.</p></li>
+    <div class="au-head"><h2 id="how-title">From your message to a running unit</h2><p>Four steps, one team, spares from our own works.</p></div>
+    <ol class="x-steps sv-steps4" data-reveal>
+      {% for t, d in [("Send the details", "Equipment, make and model, a nameplate photo, the fault and your site location, by WhatsApp, phone, email or the form."), ("We diagnose and quote", "Our engineers review the details, tell you what is likely wrong and quote for the visit and any parts."), ("Service visit", "Our technicians carry out the repair or service, with spares from our works in Arasur, Coimbatore."), ("Back to running", "We run the unit, check its readings and tell you what we found and replaced.")] %}
+      <li style="--i:{{ loop.index0 }}"><span class="x-steps__n" aria-hidden="true">{{ '%02d' % loop.index }}</span><strong>{{ t }}</strong><p>{{ d }}</p></li>
+      {% endfor %}
     </ol>
   </div>
 </section>
 
 <section class="sv-spares" id="spares" aria-labelledby="spares-title">
   <div class="container sv-spares__grid">
-    <div class="sv-spares__copy" data-reveal>
-
+    <div>
       <h2 id="spares-title">Spare parts we supply</h2>
       <p>{{ spares.lede }}</p>
-      <div class="btn-row">
-        <a class="btn btn--secondary" href="{{ product_url('spare-parts-consumables') }}">All spares<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--secondary" href="{{ product_url('cooling-tower-fills') }}">Cooling tower fills<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="x-btns">
+        <a class="x-btn x-btn--line" href="{{ product_url('spare-parts-consumables') }}">All spares</a>
+        <a class="x-btn x-btn--line" href="{{ product_url('cooling-tower-fills') }}">Cooling tower fills</a>
+      </div>
+      <div class="sv-spares__photos">
+        {{ picture('images/works/drift-eliminator-pvc.jpg', 'PVC drift eliminators', sizes='(min-width: 960px) 13vw, 30vw', max_w=480) }}
+        {{ picture('images/works/cooling-tower-fan-blades.jpg', 'Cooling tower fan blades', sizes='(min-width: 960px) 13vw, 30vw', max_w=480) }}
+        {{ picture('images/works/air-filters-pre-moisture.jpg', 'Compressed air filter housings', sizes='(min-width: 960px) 13vw, 30vw', max_w=480) }}
       </div>
     </div>
-    <div class="sv-spares__groups">
+    <div class="sv-spares__groups" data-reveal>
       {% for g in spares.spare_groups %}
-      <div class="sv-spares__group" data-reveal style="--d:{{ loop.index }}">
+      <div>
         <h3>{{ g.name }}</h3>
-        <ul>{% for it in g['items'] %}<li>{{ it }}</li>{% endfor %}</ul>
+        <ul>{% for it in g['items'] %}<li style="--i:{{ loop.index0 }}">{{ it }}</li>{% endfor %}</ul>
       </div>
       {% endfor %}
-    </div>
-    <div class="sv-spares__photos" aria-hidden="true">
-      {{ picture('images/works/drift-eliminator-pvc.jpg', '', sizes='(min-width: 960px) 16vw, 33vw', max_w=480) }}
-      {{ picture('images/works/cooling-tower-fan-blades.jpg', '', sizes='(min-width: 960px) 16vw, 33vw', max_w=480) }}
-      {{ picture('images/works/air-filters-pre-moisture.jpg', '', sizes='(min-width: 960px) 16vw, 33vw', max_w=480) }}
     </div>
   </div>
 </section>
 
-<section class="sv-section" aria-labelledby="guides-title">
+<section class="sv-guides" aria-labelledby="guides-title">
   <div class="container">
-    <div class="sv-head" data-reveal>
-
-      <h2 id="guides-title">Maintenance and troubleshooting guides</h2>
-    </div>
-    <ul class="sv-guides">
-      <li data-reveal><a href="/blog/troubleshooting-common-problems.html"><span>Air dryers</span><strong>Troubleshooting a refrigerated air dryer</strong><em>Water in lines, high dew point, tripping</em><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li data-reveal style="--d:1"><a href="/blog/maintenance-tips-hot-climates.html"><span>Air dryers</span><strong>Air dryer maintenance in hot, dusty plants</strong><em>Every shift, week, month and year</em><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li data-reveal style="--d:2"><a href="{{ product_url('cooling-tower-fills') }}"><span>Cooling towers</span><strong>Cooling tower fills and drift eliminators</strong><em>Sizes, types and when to replace</em><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li data-reveal style="--d:3"><a href="/blog/installing-servicing-tamil-nadu.html"><span>Air dryers</span><strong>Installing a compressed air dryer</strong><em>Placement, piping, bypass and drains</em><svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    <div class="au-head"><h2 id="guides-title">Maintenance guides</h2><p>Do the first checks yourself before you call.</p></div>
+    <ul class="sv-guides__list" data-reveal>
+      <li style="--i:0"><a href="/blog/troubleshooting-common-problems.html"><span>Air dryers</span><strong>Troubleshooting a refrigerated air dryer</strong><em>Water in lines, high dew point, tripping</em></a></li>
+      <li style="--i:1"><a href="/blog/maintenance-tips-hot-climates.html"><span>Air dryers</span><strong>Air dryer maintenance in hot, dusty plants</strong><em>Every shift, week, month and year</em></a></li>
+      <li style="--i:2"><a href="{{ product_url('cooling-tower-fills') }}"><span>Cooling towers</span><strong>Cooling tower fills and drift eliminators</strong><em>Sizes, types and when to replace</em></a></li>
+      <li style="--i:3"><a href="/blog/installing-servicing-tamil-nadu.html"><span>Air dryers</span><strong>Installing a compressed air dryer</strong><em>Placement, piping, bypass and drains</em></a></li>
     </ul>
   </div>
 </section>
 
-<section class="sv-section sv-section--faq" aria-labelledby="faq-title">
-  <div class="container sv-faq">
-    <div class="sv-head" data-reveal>
-
-      <h2 id="faq-title">Service and repair FAQs</h2>
+<section class="x-faq" aria-labelledby="faq-title">
+  <div class="container x-faq__grid">
+    <div>
+      <h2 id="faq-title">Service questions</h2>
+      <p>Can't find your answer? <a href="{{ whatsapp('Hello Win Equipments, I have a service question.') }}">Ask us on WhatsApp</a>.</p>
     </div>
     {{ m.faq(svc_faqs) }}
   </div>
 </section>
+</div>
 
 {% set heading = 'Request service' %}
 {% set intro = 'Tell us the equipment, the model and what you see. Attach a nameplate photo if you can, and an engineer from our Arasur works will reply.' %}
