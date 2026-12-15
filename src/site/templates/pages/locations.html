@@ -4,6 +4,8 @@
 {% block title %}Areas We Supply Across India | Win Equipments{% endblock %}
 {% block description %}Win Equipments builds air dryers, chillers, cooling towers and heat exchangers in Coimbatore and supplies plants across India. Find your city.{% endblock %}
 {% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs)]}) }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
+{% block body_class %}has-action-bar page-home page-dk page-dk-locations{% endblock %}
 {% block main %}
 {{ m.breadcrumb(crumbs) }}
 <section class="masthead page-head">

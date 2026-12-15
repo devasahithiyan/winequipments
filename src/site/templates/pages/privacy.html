@@ -2,11 +2,13 @@
 {% import "partials/macros.html" as m %}
 {# Describes only what the site's code does: send_rfq.php (enquiry form), api_chat.php + chat.js (assistant),
    base.html (GA4), selection.js (sessionStorage), the Maps embeds on about/contact. Update this page when any of those change. #}
-{% set updated = "2026-12-14" %}
+{% set updated = "2026-12-15" %}
 {% set crumbs = [('Home', '/'), ('Privacy policy', '/privacy-policy.html')] %}
 {% block title %}Privacy Policy | Win Equipments{% endblock %}
 {% block description %}What the Win Equipments website collects when you send an enquiry, use the equipment assistant or browse, why we collect it and how to contact us.{% endblock %}
 {% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs), {"@type": "WebPage", "name": "Privacy policy", "url": site.url ~ "/privacy-policy.html", "dateModified": updated, "publisher": {"@id": site.url ~ "/#org"}}]}) }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
+{% block body_class %}has-action-bar page-home page-dk page-dk-privacy{% endblock %}
 {% block main %}
 {{ m.breadcrumb(crumbs) }}
 <section class="masthead page-head">
@@ -34,7 +36,7 @@
       <p>We use these details to reply to your enquiry: to understand your requirement, prepare a recommendation or quotation, and contact you by phone, WhatsApp or email about it. We do not sell your details or pass them to other companies for their marketing.</p>
 
       <h2>Equipment assistant (chat)</h2>
-      <p>If you use the "Ask the equipment assistant" chat, your message, the last few messages of the conversation and the page you are on are sent to our server. To write the reply, our server sends them to Google's Gemini language model service. Please do not type personal or confidential information into the chat. To limit misuse, our server keeps a short-lived count of messages per IP address for about ten minutes.</p>
+      <p>If you use the Win AI assistant chat, your message, the last few messages of the conversation and the page you are on are sent to our server. To write the reply, our server sends them to Groq's language model service, or to Google's Gemini service if Groq is unavailable. Please do not type personal or confidential information into the chat. To limit misuse, our server keeps a short-lived count of messages per IP address for about ten minutes.</p>
       <p>Your browser keeps the conversation in its session storage so it survives moving between pages; it is cleared when you close the tab.</p>
 
       <h2>Sizing tools</h2>

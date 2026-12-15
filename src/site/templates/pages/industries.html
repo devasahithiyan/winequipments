@@ -4,6 +4,8 @@
 {% block title %}Industries We Serve | Win Equipments, Coimbatore{% endblock %}
 {% block description %}Air dryers, process chillers and cooling towers for plastics, textile, automotive, food, pharma, hospital, power and cement plants.{% endblock %}
 {% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs)]}) }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
+{% block body_class %}has-action-bar page-home page-dk page-dk-industries{% endblock %}
 {% block main %}
 {{ m.breadcrumb(crumbs) }}
 <section class="masthead page-head">

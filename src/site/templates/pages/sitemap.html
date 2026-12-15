@@ -5,6 +5,8 @@
 {% block title %}Sitemap | Win Equipments{% endblock %}
 {% block description %}Every page on the Win Equipments website: products, industries, sizing tools, articles, locations and company information.{% endblock %}
 {% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs)]}) }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
+{% block body_class %}has-action-bar page-home page-dk page-dk-sitemap{% endblock %}
 {% block main %}
 {{ m.breadcrumb(crumbs) }}
 <section class="masthead page-head"><div class="container"><h1>Sitemap</h1></div></section>

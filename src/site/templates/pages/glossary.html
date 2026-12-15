@@ -5,6 +5,8 @@
 {% block title %}Compressed Air & Cooling Glossary | Win Equipments{% endblock %}
 {% block description %}Plain definitions of pressure dew point, FAD, TR, range, approach, wet bulb, ISO 8573-1 and other compressed air and cooling terms.{% endblock %}
 {% block schema %}{% set ns = namespace(items=[]) %}{% for g in glossary %}{% set ns.items = ns.items + [{"@type": "DefinedTerm", "@id": site.url ~ "/blog/glossary.html#" ~ model_id(g.term), "name": g.term, "description": g.def, "url": site.url ~ "/blog/glossary.html#" ~ model_id(g.term), "inDefinedTermSet": {"@id": site.url ~ "/blog/glossary.html#terms"}}] %}{% endfor %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs), {"@type": "DefinedTermSet", "@id": site.url ~ "/blog/glossary.html#terms", "name": "Compressed air and cooling glossary", "url": site.url ~ "/blog/glossary.html", "publisher": {"@id": site.url ~ "/#org"}, "hasDefinedTerm": ns.items}]}) }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
+{% block body_class %}has-action-bar page-home page-dk page-dk-glossary{% endblock %}
 {% block main %}
 {{ m.breadcrumb(crumbs) }}
 <section class="masthead page-head">

@@ -11,6 +11,8 @@
 {% block og_image %}{{ image_url('images/works/hero-shop-floor-assembly.jpg') }}{% endblock %}
 {% block description %}Contact Win Equipments, Coimbatore: call or WhatsApp +91 95972 28969, email info@winequipments.com, or visit our Arasur works.{% endblock %}
 {% block schema %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs), {"@type": "ContactPage", "url": site.url ~ "/contactus.html", "about": {"@id": site.url ~ "/#org"}}, faq_ld(faqs)]}) }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
+{% block body_class %}has-action-bar page-home page-dk page-dk-contact{% endblock %}
 {% block main %}
 {{ m.breadcrumb(crumbs) }}
 <section class="masthead page-head" aria-labelledby="ct-title">
