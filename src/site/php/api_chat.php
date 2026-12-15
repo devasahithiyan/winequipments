@@ -93,7 +93,7 @@ EOT;
                 $choice = json_decode($raw, true)['choices'][0] ?? [];
                 $text = trim($choice['message']['content'] ?? '');
                 // a reply cut off by the token limit is not sent; try the next model instead
-                if ($text !== '' && ($choice['finish_reason'] ?? 'stop') !== 'length') { respond(true, $text); }
+                if ($text !== '' && ($choice['finish_reason'] ?? 'stop') !== 'length') { header('X-Win-Model: ' . $model); respond(true, $text); }
             }
         }
     }
@@ -108,13 +108,14 @@ EOT;
         $req = [
             'systemInstruction' => ['parts' => [['text' => $system]]],
             'contents' => $contents,
-            'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 500],
+            'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 2000],
         ];
         foreach (['gemini-3.5-flash-lite', 'gemini-3.5-flash'] as $model) {
             [$code, $raw] = postJson("https://generativelanguage.googleapis.com/v1beta/models/{$model}:generateContent", $req, ['x-goog-api-key: ' . $keys['gemini']]);
             if ($code === 200) {
-                $text = trim(json_decode($raw, true)['candidates'][0]['content']['parts'][0]['text'] ?? '');
-                if ($text !== '') { respond(true, $text); }
+                $cand = json_decode($raw, true)['candidates'][0] ?? [];
+                $text = trim(implode('', array_map(fn($p) => empty($p['thought']) ? ($p['text'] ?? '') : '', $cand['content']['parts'] ?? [])));
+                if ($text !== '' && ($cand['finishReason'] ?? 'STOP') === 'STOP') { header('X-Win-Model: ' . $model); respond(true, $text); }
             }
         }
     }
