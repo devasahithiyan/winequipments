@@ -3,27 +3,44 @@
 {% set crumbs = [('Home', '/'), ('Sizing tools', '/engineering-tools/')] %}
 {% block title %}Sizing Calculators: Dryers, Chillers, Towers | Win{% endblock %}
 {% block description %}Free calculators to size a compressed air dryer, process chiller or cooling tower from your duty, using the ratings in Win Equipments catalogues.{% endblock %}
+{% block body_class %}page-home page-tools{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/css/home.css?v={{ css_ver }}">{% endblock %}
 {% block schema %}{% set ns = namespace(items=[]) %}{% for t in tools %}{% set ns.items = ns.items + [{"@type": "ListItem", "position": loop.index, "name": t.name, "url": site.url ~ t.url}] %}{% endfor %}{{ jsonld({"@context": "https://schema.org", "@graph": [org_schema(), crumbs_ld(crumbs), {"@type": "CollectionPage", "name": "Sizing tools", "url": site.url ~ "/engineering-tools/", "mainEntity": {"@type": "ItemList", "itemListElement": ns.items}}]}) }}{% endblock %}
 {% block main %}
+{% set io = {
+  "dryer": {"in": ["Compressor CFM or HP", "Inlet and ambient temperature", "Pressure and dew point"], "out": "WRD or WHD model, with the correction factors applied", "fig": "÷ C1 C2 C3 C4"},
+  "chiller": {"in": ["Water flow (LPM) and temperature rise", "or a known heat load in kW", "Outlet water and ambient temperature"], "out": "Heat load in TR and kW, and a WCP model", "fig": "LPM × ΔT ÷ 50.4"},
+  "tower": {"in": ["Circulating flow (m³/hr)", "Hot and cold water temperature", "Site wet bulb"], "out": "Heat load, approach, fill type, water loss and a WCT model", "fig": "m³/hr × range × 1000 ÷ 3024"}
+} %}
+<div class="tl">
 {{ m.breadcrumb(crumbs) }}
-<section class="masthead page-head">
+<section class="tl-top" aria-labelledby="tl-title">
   <div class="container">
-    <h1 data-split>Sizing tools</h1>
-    <p class="lede">Size the equipment from your own figures. Every calculator uses the ratings and correction factors printed in our catalogues, and links to the matching model.</p>
+    <h1 id="tl-title">Sizing tools</h1>
+    <p class="tl-top__lede">Size the equipment from your own figures. Every calculator uses the ratings and correction factors printed in our catalogues, and points you to the matching model. Our engineers confirm every selection before quoting.</p>
   </div>
 </section>
-<section class="section section--rule" aria-label="Calculators">
+<section class="tl-list" aria-label="Calculators">
   <div class="container">
-    <ul class="t-hub">
-      {% for t in tools %}
-      <li data-reveal style="--d:{{ loop.index0 }}"><a href="{{ t.url }}">
-        <span class="t-hub__img">{{ picture(studio(products[t.product].image), '', sizes='(min-width: 900px) 30vw, 90vw', max_w=640) }}</span>
-        <strong>{{ t.name }}</strong><span>{{ t.card }}</span><em>Open calculator<svg aria-hidden="true"><use href="#i-arrow"/></svg></em>
-      </a></li>
+    <ol class="tl-rows" data-reveal>
+      {% for t in tools %}{% set d = io[t.id] %}
+      <li class="tl-row" style="--i:{{ loop.index0 }}">
+        <a href="{{ t.url }}">
+          <span class="tl-row__n">{{ '%02d' % loop.index }}</span>
+          <span class="tl-row__main">
+            <strong>{{ t.name }}</strong>
+            <span class="tl-row__fig">{{ d.fig }}</span>
+            <span class="tl-row__io"><span><em>You enter</em>{% for x in d['in'] %}<span>{{ x }}</span>{% endfor %}</span><span><em>You get</em><span>{{ d.out }}</span></span></span>
+            <span class="tl-row__go">Open calculator<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+          <span class="tl-row__img">{{ picture(studio(products[t.product].image), '', sizes='(min-width: 900px) 22vw, 60vw', max_w=520) }}</span>
+        </a>
+      </li>
       {% endfor %}
-    </ul>
-    <p class="t-hub__note">Need something else sized, such as a filter set, air receiver or a special chiller? Send us your duty and our engineers will select it.</p>
+    </ol>
+    <p class="tl-note">Need something else sized, such as a filter set, an air receiver or a special chiller? <a href="#quote">Send us your duty</a> and our engineers will select it.</p>
   </div>
 </section>
+</div>
 {% include "partials/enquiry.html" %}
 {% endblock %}
