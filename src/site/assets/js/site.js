@@ -409,21 +409,25 @@
   });
 })();
 
-/* chat launcher: load the assistant on first tap */
+/* chat launchers (floating button, footer button): load the assistant on the first tap of either */
 (() => {
-  const btn = document.querySelector('[data-chat-src]');
-  if (!btn) return;
-  const load = () => {
-    btn.removeEventListener('click', load);
-    btn.setAttribute('aria-busy', 'true');
+  const btns = Array.from(document.querySelectorAll('[data-chat-src]'));
+  if (!btns.length) return;
+  let loading = false;
+  const load = (e) => {
+    const btn = e.currentTarget;
+    if (window.WinChat && window.WinChat.ready) return;
+    if (loading) return;
+    loading = true;
+    btns.forEach((b) => b.setAttribute('aria-busy', 'true'));
     const sc = document.createElement('script');
     sc.src = btn.dataset.chatSrc;
-    sc.onload = () => { btn.removeAttribute('aria-busy'); window.WinChat.init(btn); };
-    sc.onerror = () => { btn.removeAttribute('aria-busy'); location.href = 'https://wa.me/919597228969'; };
+    sc.onload = () => { btns.forEach((b) => { b.removeAttribute('aria-busy'); b.removeEventListener('click', load); }); window.WinChat.init(btn, btns); };
+    sc.onerror = () => { location.href = 'https://wa.me/919597228969'; };
     document.head.appendChild(sc);
     (window.dataLayer = window.dataLayer || []).push({ event: 'chat_open', page: location.pathname });
   };
-  btn.addEventListener('click', load);
+  btns.forEach((b) => b.addEventListener('click', load));
 })();
 
 /* photo rails + lightbox */

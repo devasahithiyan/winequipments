@@ -11,7 +11,7 @@ window.WinChat = (() => {
     : ['Which dryer suits a 30 HP compressor?', 'Refrigerated or desiccant dryer?', 'Chiller for 100 LPM with 5 °C rise', 'Round or square cooling tower?'];
   const quoteHref = document.getElementById('quote') ? '#quote' : '/contactus.html#quote';
 
-  let panel, log, form, input, sendBtn, launcher;
+  let panel, log, form, input, sendBtn, launcher, launchers = [];
   let history = [];
   let busy = false;
 
@@ -89,7 +89,7 @@ window.WinChat = (() => {
     if (on && !t) {
       t = document.createElement('div');
       t.className = 'chat__row chat__row--bot chat__thinking';
-      t.innerHTML = '<span class="chat__avatar is-busy" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><div class="chat__msg chat__msg--bot"><span class="chat__shimmer">Thinking</span><span class="chat__dots"><i></i><i></i><i></i></span></div>';
+      t.innerHTML = '<span class="chat__avatar" aria-hidden="true"><svg><use href="#i-spark"/></svg></span><div class="chat__msg chat__msg--bot"><span class="chat__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="chat__wait">Checking our catalogues</span></div>';
       t.setAttribute('role', 'status');
       log.appendChild(t);
       scroll();
@@ -140,7 +140,7 @@ window.WinChat = (() => {
       : "Hi, I'm the Win Equipments AI assistant. Ask me about our air dryers, chillers and cooling towers, or give me your compressor HP, water flow or heat load and I'll suggest a model.");
     const s = document.createElement('div');
     s.className = 'chat__suggest';
-    s.innerHTML = '<p>Try asking</p>';
+    s.innerHTML = '<p>Common questions</p>';
     SUGGEST.forEach((q) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -169,7 +169,7 @@ window.WinChat = (() => {
     panel.innerHTML = `
       <header class="chat__head">
         <span class="chat__badge" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
-        <div class="chat__title"><strong>Win AI assistant</strong><span><i class="chat__live" aria-hidden="true"></i>AI · answers from our catalogues</span></div>
+        <div class="chat__title"><strong>Win AI assistant</strong><span>Answers from our catalogues. Engineers confirm every quote.</span></div>
         <button type="button" class="chat__icon" data-chat-reset aria-label="Start a new chat" title="New chat"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
         <button type="button" class="chat__icon" data-chat-close aria-label="Close chat"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
       </header>
@@ -180,7 +180,7 @@ window.WinChat = (() => {
           <input id="chat-input" class="chat__input" type="text" maxlength="600" autocomplete="off" enterkeyhint="send" placeholder="Ask about a product, model or sizing">
           <button type="submit" class="chat__send" aria-label="Send"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
-        <p class="chat__note">AI-generated answers can be wrong. Our engineers confirm every selection and quotation.</p>
+        <p class="chat__note">AI answers can be wrong. Prefer a person? <a href="${WA}" target="_blank" rel="noopener" data-track="whatsapp_click">WhatsApp an engineer</a></p>
       </form>`;
     document.body.appendChild(panel);
     log = panel.querySelector('.chat__log');
@@ -201,18 +201,18 @@ window.WinChat = (() => {
   const open = () => {
     if (!panel) build();
     panel.classList.add('is-open');
-    launcher.setAttribute('aria-expanded', 'true');
+    launchers.forEach((b) => b.setAttribute('aria-expanded', 'true'));
     document.body.classList.add('chat-open');
     scroll();
     setTimeout(() => input.focus(), 50);
   };
   const close = (refocus = true) => {
     panel.classList.remove('is-open');
-    launcher.setAttribute('aria-expanded', 'false');
+    launchers.forEach((b) => b.setAttribute('aria-expanded', 'false'));
     document.body.classList.remove('chat-open');
     if (refocus) launcher.focus();
   };
   const toggle = () => (panel && panel.classList.contains('is-open') ? close() : open());
 
-  return { init(btn) { launcher = btn; btn.addEventListener('click', toggle); open(); } };
+  return { ready: false, init(btn, all) { launchers = all && all.length ? all : [btn]; launchers.forEach((b) => b.addEventListener('click', (e) => { launcher = e.currentTarget; toggle(); })); launcher = btn; this.ready = true; open(); } };
 })();

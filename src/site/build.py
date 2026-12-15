@@ -945,7 +945,10 @@ def copy_static():
     try:
         import rjsmin
         for f in (OUT / "js").glob("*.js"):
-            f.write_text(rjsmin.jsmin(f.read_text()))
+            src_js = f.read_text()
+            if "`" in src_js:
+                continue  # rjsmin does not understand template literals and collapses the spaces inside them
+            f.write_text(rjsmin.jsmin(src_js))
     except ImportError:
         print("rjsmin not installed: JS left unminified (pip install rjsmin)")
     for f in (SRC / "static").glob("*"):
