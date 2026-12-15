@@ -924,3 +924,22 @@ html.has-subnav { scroll-padding-top: calc(var(--header-h) + var(--subnav-h) + v
 :root .subnav { background: #090e0b; border-bottom: 1px solid #24312a; }
 :root .subnav a { color: #b9c6be; }
 :root .subnav a:hover, :root .subnav a[aria-current], :root .subnav a.is-active { color: #fff; }
+
+/* spec tables must fit their box on desktop: tighter cells, headers wrap, no forced column widths */
+@media (min-width: 768px) {
+  :root .spec-table { font-size: .875rem; font-variant-numeric: tabular-nums; }
+  :root .spec-table th, :root .spec-table td { padding: .6rem .55rem; }
+  :root .spec-table th:first-child, :root .spec-table td:first-child { padding-left: 1rem; }
+  :root .spec-table th:last-child, :root .spec-table td:last-child { padding-right: 1rem; }
+  :root .spec-table thead th { min-width: 0; font-size: .75rem; hyphens: manual; }
+  :root .spec-table td { white-space: nowrap; }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root .spec-table { font-size: .8125rem; }
+  :root .spec-table th, :root .spec-table td { padding: .55rem .4rem; }
+  :root .spec-table td { white-space: normal; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root .spec-table th, :root .spec-table td { padding: .5rem .3rem; }
+  :root .spec-table thead th { font-size: .6875rem; }
+}
