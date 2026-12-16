@@ -943,3 +943,14 @@ html.has-subnav { scroll-padding-top: calc(var(--header-h) + var(--subnav-h) + v
   :root .spec-table th, :root .spec-table td { padding: .5rem .3rem; }
   :root .spec-table thead th { font-size: .6875rem; }
 }
+
+/* UI audit 16 Dec 2026 ------------------------------------------------ */
+/* Condensed display type with negative tracking closed up the word gaps ("OFFOUR LINE"): open them again. */
+.page-home main h2, .x-hero h1, .hx h1, .au-top h1, .pl-top h1, .sv-top h1, .tl-top h1, .sv-hero h1,
+.p-stage .p-hero__title, .p-stage .masthead h1, .p-section .section-head h2, .p-section h2[id],
+.mx__model, .sv-kind h3, .tl-row strong, .hx--scrub .hx__steps strong, .au-do__list dt { word-spacing: .14em; }
+/* Four correction-factor charts sit 2 x 2 instead of 3 + 1 orphan */
+.fcharts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+/* Touch targets: footer contacts and price-guide model links were 15-32px tall */
+.footer-contact a, .site-footer .footer-brand a { min-height: 40px; display: inline-flex; align-items: center; }
+.pg__table td a, .pg__table th a { display: inline-block; padding-block: 12px; }
