@@ -244,3 +244,9 @@ html:not(.js) .c3__part > ul { display: block; }
 .c3__tower [data-state="evaporating"] { background: #36d1ff; color: #0e2a33; }
 .c3__tower [data-state="compressing"] { background: #f3a08f; color: #3d0f06; }
 .c3__tower [data-state="condensing"] { background: #c9341f; color: #fff; }
+
+/* UI audit 16 Dec 2026: the how-it-works caption card kept a white background after the dark redesign, so its (now light) text was unreadable */
+.c3__flow { background: rgba(12, 18, 14, 0.94); border-color: #24312a; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); }
+.c3__flow-n { color: #6fdc7f; }
+.c3__dot::before { background: #56665c; }
+.c3__tower [data-state]:not([data-state="drying"]):not([data-state="regenerating"]):not([data-state="repressurising"]):not([data-state="switching"]):not([data-state="warm"]):not([data-state="cooling"]):not([data-state="chilled"]):not([data-state="evaporating"]):not([data-state="compressing"]):not([data-state="condensing"]) { background: #2a362f; color: #cfd8d2; }

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Local-only browser tool that captures the 3D viewer posters (and previews the model) using the current renderer source.
 
-Usage: python3 src/site/tools/render_model_posters.py [dryer|tower]   then open http://127.0.0.1:8087/
+Usage: python3 src/site/tools/render_model_posters.py [dryer|tower|wrd]   then open http://127.0.0.1:8087/
 """
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[3]
 MODELS = {
     'dryer': {'js': 'dryer3d.js', 'ry': 28, 'rx': -12},
     'tower': {'js': 'tower3d.js', 'ry': 20, 'rx': -10},
+    'wrd': {'js': 'wrd3d.js', 'ry': 30, 'rx': -13},
 }
 MODEL = sys.argv[1] if len(sys.argv) > 1 else 'dryer'
 if MODEL not in MODELS:
